@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Work &amp; Video Samples — Opareex Studio</title>
+  <meta name="description" content="Explore Opareex video editing samples, Concept Demos, and Practice Projects in 3D curved view or grid view." />
+  <link rel="canonical" href="https://opareex.netlify.app/work.html" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/opareex-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/opareex.css" />
+
+  <style>
+    .work-top {
+      position: relative; z-index: 2; max-width: 1340px; margin: 0 auto;
+      padding: 110px var(--pad) 24px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px;
+    }
+    .mode-switch {
+      display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px;
+      background: var(--surface-solid); border: 1px solid var(--border);
+    }
+    .mode-switch button {
+      padding: 8px 16px; border-radius: 999px; font-family: 'DM Mono', monospace;
+      font-size: 12px; color: var(--muted); transition: all 0.2s ease;
+    }
+    .mode-switch button[aria-pressed="true"] { background: var(--lime); color: var(--lime-ink); font-weight: 700; }
+
+    .disclosure { position: relative; z-index: 2; max-width: 1340px; margin: 0 auto 22px; padding: 0 var(--pad); }
+    .disclosure-inner {
+      padding: 14px 18px; border-radius: 14px; background: rgba(201, 243, 0, 0.05);
+      border: 1px solid var(--lime-border); font-size: 13.5px; color: var(--muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    }
+
+    /* 3D Curved Shelf */
+    .arc-view { position: relative; z-index: 2; padding-bottom: 36px; }
+    .arc-view.hidden { display: none; }
+    .shelf-viewport {
+      position: relative; width: 100%; height: clamp(340px, 48vh, 480px);
+      perspective: 1400px; overflow: hidden; touch-action: pan-y; cursor: grab;
+    }
+    .shelf-viewport.grabbing { cursor: grabbing; }
+    .shelf-stage { position: absolute; left: 50%; top: 48%; width: 0; height: 0; transform-style: preserve-3d; }
+    .tape-item { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; cursor: pointer; }
+    .tape-face {
+      position: absolute; border-radius: 10px; overflow: hidden;
+      border: 1px solid rgba(244, 243, 238, 0.22); backface-visibility: hidden; background: #101216;
+    }
+    .tape-spine { display: flex; flex-direction: column; justify-content: space-between; padding: 14px 6px; align-items: center; background: #13161d; }
+    .tape-spine span { writing-mode: vertical-rl; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); }
+    .tape-cover { box-shadow: 0 30px 60px -20px rgba(0,0,0,0.85); border-color: var(--lime-border); }
+    .tape-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .tape-shade { position: absolute; inset: 0; background: rgba(0,0,0,var(--shade,0)); pointer-events: none; }
+
+    .arc-caption {
+      max-width: 840px; margin: 10px auto 0; padding: 0 var(--pad);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: center;
+    }
+    .arc-arrow { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-solid); display: grid; place-items: center; flex-shrink: 0; }
+    .arc-arrow:hover { border-color: var(--lime); color: var(--lime); }
+    .arc-title { font-family: 'Archivo Black', sans-serif; font-size: clamp(24px, 3.4vw, 44px); line-height: 1; margin: 0; }
+    .arc-sub { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--lime); letter-spacing: 0.12em; margin-top: 8px; }
+
+    /* Grid View */
+    .grid-view { position: relative; z-index: 2; max-width: 1340px; margin: 0 auto; padding: 0 var(--pad) 50px; display: none; }
+    .grid-view.active { display: block; }
+    .pill-btn { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-solid); color: var(--muted); font-family: 'DM Mono', monospace; font-size: 12px; text-transform: uppercase; }
+    .pill-btn[aria-pressed="true"] { background: var(--lime); color: var(--lime-ink); border-color: var(--lime); font-weight: 700; }
+    .cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 22px; }
+    .grid-card { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px; cursor: pointer; }
+    .grid-thumb { aspect-ratio: 16 / 11; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #090b0f; position: relative; }
+    .grid-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* =====================================================
+       DYNAMIC VIDEO SAMPLES REEL (DRIVEN BY projects-data.js)
+    ===================================================== */
+    .video-section {
+      position: relative; z-index: 2; max-width: 1340px; margin: 24px auto 72px; padding: 0 var(--pad);
+    }
+    .video-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 24px;
+    }
+    .video-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      padding: 20px; display: flex; flex-direction: column; gap: 14px;
+      transition: border-color 0.25s ease;
+    }
+    .video-card:hover { border-color: var(--lime-border); }
+    .video-frame {
+      position: relative; width: 100%; border-radius: 14px; overflow: hidden;
+      background: #060709; border: 1px solid var(--border); aspect-ratio: 16 / 9;
+    }
+    .video-frame.vertical { aspect-ratio: 9 / 16; max-height: 440px; margin: 0 auto; width: auto; }
+    .video-frame video, .video-frame iframe {
+      width: 100%; height: 100%; display: block; border: 0; object-fit: cover;
+    }
+
+    /* Detail Modal */
+    .detail-sheet {
+      position: fixed; inset: 0; z-index: 85; background: #0a0c10; display: none;
+      align-items: center; justify-content: center; padding: clamp(24px, 5vw, 64px); overflow-y: auto;
+    }
+    .detail-sheet.open { display: grid; }
+    .detail-grid { max-width: 1120px; width: 100%; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+    .detail-close { position: fixed; top: 24px; right: 28px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--lime-border); background: rgba(10,12,16,0.9); color: var(--lime); font-family: 'DM Mono', monospace; font-size: 12px; }
+    .detail-poster { border-radius: 18px; overflow: hidden; border: 1px solid var(--lime-border); aspect-ratio: 4 / 5; max-height: 70vh; background: #07080a; }
+    .detail-poster img { width: 100%; height: 100%; object-fit: cover; }
+
+    @media (max-width: 960px) {
+      .cards-grid, .video-grid, .detail-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="op-cursor-dot" id="op-cursor-dot" aria-hidden="true"></div>
+  <div class="op-cursor-ring" id="op-cursor-ring" aria-hidden="true"></div>
+  <canvas id="op-ambient-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <a class="brand-link" href="index.html" aria-label="Opareex Home">
+      <img class="brand-mark" src="assets/images/opareex-mark.svg" alt="Opareex Logo" />
+      <span class="brand-name">OPAREEX</span>
+      <span class="brand-sub">creative, web &amp; AI studio</span>
+    </a>
+    <nav class="nav-pill-bar" aria-label="Main navigation">
+      <a href="index.html" data-scramble>Home</a>
+      <a href="services.html" data-scramble>Services</a>
+      <a href="work.html" aria-current="page" data-scramble>Work</a>
+      <a href="about.html" data-scramble>About</a>
+      <a href="contact.html" data-scramble>Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="cta-pill desktop-only" href="contact.html">Let’s Work Together →</a>
+      <button class="burger-btn" id="burger-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <button class="drawer-close" id="drawer-close" type="button" aria-label="Close menu">✕</button>
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="work.html" aria-current="page">Work</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Let’s Work Together</a>
+  </div>
+
+  <main>
+    <section class="work-top">
+      <div>
+        <span class="op-badge"><span class="op-dot"></span>Work &amp; Video Samples</span>
+        <h1 class="disp" style="font-size:clamp(40px,5.2vw,76px);margin:14px 0 0;">
+          VIDEO REELS &amp; <span class="serif-italic" style="color:var(--lime);text-transform:none;">CONCEPT ARCHIVE</span>
+        </h1>
+      </div>
+      <div class="mode-switch" role="group" aria-label="View mode">
+        <button id="btn-arc-view" aria-pressed="true" type="button">3D Curved Shelf</button>
+        <button id="btn-grid-view" aria-pressed="false" type="button">Flat Grid</button>
+      </div>
+    </section>
+
+    <div class="disclosure">
+      <div class="disclosure-inner">
+        <span><strong style="color:var(--lime);">DISCLOSURE:</strong> Concept Demos &amp; Practice Projects are clearly labeled. Add or swap your own video samples anytime by editing <code>assets/js/projects-data.js</code>.</span>
+      </div>
+    </div>
+
+    <!-- 3D CURVED SHELF -->
+    <section class="arc-view" id="arc-view">
+      <div class="shelf-viewport" id="shelf-viewport"><div class="shelf-stage" id="shelf-stage"></div></div>
+      <div class="arc-caption">
+        <button class="arc-arrow" id="arc-prev" type="button" aria-label="Previous">←</button>
+        <div>
+          <h2 class="arc-title" id="arc-title">BOUTIQUE FAQ CONCIERGE</h2>
+          <div class="arc-sub" id="arc-sub">CONCEPT DEMO // CLICK CENTER CARD TO INSPECT</div>
+        </div>
+        <button class="arc-arrow" id="arc-next" type="button" aria-label="Next">→</button>
+      </div>
+    </section>
+
+    <!-- FLAT GRID -->
+    <section class="grid-view" id="grid-view">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;" id="grid-filters">
+        <button class="pill-btn" data-cat="all" aria-pressed="true" type="button">All</button>
+        <button class="pill-btn" data-cat="ai" aria-pressed="false" type="button">AI &amp; Automation</button>
+        <button class="pill-btn" data-cat="web" aria-pressed="false" type="button">Websites</button>
+        <button class="pill-btn" data-cat="media" aria-pressed="false" type="button">Video &amp; Social</button>
+      </div>
+      <div class="cards-grid" id="cards-grid"></div>
+    </section>
+
+    <!-- DYNAMIC VIDEO SAMPLES SHOWCASE (READS assets/js/projects-data.js) -->
+    <section class="video-section reveal" id="videos">
+      <span class="op-badge"><span class="op-dot"></span>Video &amp; Motion Samples</span>
+      <h2 class="disp" style="font-size:clamp(30px,3.6vw,52px);margin:14px 0 8px;">
+        SHOWCASE <span class="serif-italic" style="color:var(--lime);text-transform:none;">VIDEO REELS</span>
+      </h2>
+      <p style="color:var(--muted);max-width:58ch;margin:0;">Playable 16:9 edits and 9:16 Reels/Shorts loaded directly from <code>assets/js/projects-data.js</code>.</p>
+      <div class="video-grid" id="video-grid"></div>
+    </section>
+  </main>
+
+  <div class="detail-sheet" id="detail-sheet" role="dialog" aria-modal="true">
+    <button class="detail-close" id="detail-close" type="button">CLOSE [ESC] ✕</button>
+    <div class="detail-grid" id="detail-grid"></div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <a class="brand-link" href="index.html"><img class="brand-mark" src="assets/images/opareex-mark.svg" alt="Opareex Logo" /><span class="brand-name">OPAREEX</span></a>
+        <p style="color:var(--muted);font-size:14px;max-width:34ch;margin:14px 0 16px;">Independent Creative, Web &amp; AI Automation Studio.</p>
+        <a class="mono" style="color:var(--lime);font-size:13.5px;" href="mailto:opareexinfo@gmail.com">opareexinfo@gmail.com ↗</a>
+      </div>
+      <div><span class="footer-title">Pages</span><div class="footer-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></div>
+      <div><span class="footer-title">Social</span><div class="footer-links"><a href="https://facebook.com/opareex" target="_blank" rel="noopener noreferrer">Facebook: @opareex</a><a href="https://instagram.com/oparexx" target="_blank" rel="noopener noreferrer">Instagram: @oparexx</a></div></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 OPAREEX STUDIO. ALL RIGHTS RESERVED.</span><span>HTTPS://OPAREEX.NETLIFY.APP</span></div>
+  </footer>
+
+  <script src="assets/js/projects-data.js"></script>
+  <script src="assets/js/opareex-core.js"></script>
+  <script>
+    const DATA = window.OPAREEX_WORK_DATA || { videos: [], projects: [] };
+    const PROJECTS = DATA.projects;
+    const VIDEOS = DATA.videos;
+
+    // 1. Render Dynamic Video Samples (MP4 or YouTube/Shorts)
+    function toYouTubeEmbed(url) {
+      try {
+        const u = new URL(url);
+        let id = u.searchParams.get('v');
+        if (!id && u.pathname.includes('/shorts/')) id = u.pathname.split('/shorts/')[1].split('/')[0];
+        if (!id && u.hostname === 'youtu.be') id = u.pathname.slice(1);
+        return id ? `https://www.youtube.com/embed/${id}?rel=0` : url;
+      } catch { return url; }
+    }
+
+    const videoGrid = document.getElementById('video-grid');
+    VIDEOS.forEach((v) => {
+      const card = document.createElement('article');
+      card.className = 'video-card tilt-card';
+      const isVertical = v.aspect === '9:16';
+      let mediaHtml = '';
+      if (v.type === 'youtube') {
+        mediaHtml = `<iframe src="${toYouTubeEmbed(v.src)}" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+      } else {
+        mediaHtml = `<video controls playsinline preload="metadata" ${v.poster ? `poster="${v.poster}"` : ''} src="${v.src}"></video>`;
+      }
+      card.innerHTML = `
+        <div class="video-frame ${isVertical ? 'vertical' : ''}">${mediaHtml}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-family:'DM Mono',monospace;font-size:11px;color:var(--lime);">
+          <span>${v.category}</span><span>${v.aspect || '16:9'}</span>
+        </div>
+        <h3 style="font-family:'Archivo Black',sans-serif;font-size:20px;margin:0;">${v.title}</h3>
+        <p style="font-size:14px;color:var(--muted);margin:0;">${v.note || ''}</p>
+      `;
+      videoGrid.appendChild(card);
+    });
+
+    // 2. Mode Toggle + Grid + 3D Curved Shelf
+    const arcView = document.getElementById('arc-view');
+    const gridView = document.getElementById('grid-view');
+    const btnArc = document.getElementById('btn-arc-view');
+    const btnGrid = document.getElementById('btn-grid-view');
+    btnArc.addEventListener('click', () => {
+      btnArc.setAttribute('aria-pressed', 'true'); btnGrid.setAttribute('aria-pressed', 'false');
+      arcView.classList.remove('hidden'); gridView.classList.remove('active');
+    });
+    btnGrid.addEventListener('click', () => {
+      btnArc.setAttribute('aria-pressed', 'false'); btnGrid.setAttribute('aria-pressed', 'true');
+      arcView.classList.add('hidden'); gridView.classList.add('active');
+    });
+
+    const cardsGrid = document.getElementById('cards-grid');
+    PROJECTS.forEach((p, idx) => {
+      const el = document.createElement('article');
+      el.className = 'grid-card tilt-card';
+      el.dataset.cat = p.cat;
+      el.innerHTML = `
+        <div class="grid-thumb"><img crossorigin="anonymous" src="${p.img}" alt="${p.title}" /><span class="op-badge" style="position:absolute;left:10px;bottom:10px;background:rgba(7,8,10,0.88);">${p.badge}</span></div>
+        <div><span class="mono" style="font-size:11px;color:var(--lime);">${p.sub}</span><h3 style="font-family:'Archivo Black',sans-serif;font-size:20px;margin:4px 0;">${p.title}</h3><p style="font-size:14px;color:var(--muted);margin:0;">${p.desc}</p></div>
+      `;
+      el.addEventListener('click', () => openDetail(idx));
+      cardsGrid.appendChild(el);
+    });
+
+    document.querySelectorAll('#grid-filters .pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.cat;
+        document.querySelectorAll('#grid-filters .pill-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        document.querySelectorAll('.grid-card').forEach((c) => { c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none'; });
+      });
+    });
+
+    // 3D Curved Shelf (reads dynamically from PROJECTS)
+    const shelfStage = document.getElementById('shelf-stage');
+    const shelfViewport = document.getElementById('shelf-viewport');
+    const arcTitle = document.getElementById('arc-title');
+    const arcSub = document.getElementById('arc-sub');
+    const N = PROJECTS.length || 1;
+    const TOTAL = N * 3;
+    const tapes = [];
+    for (let v = 0; v < TOTAL; v++) {
+      const p = PROJECTS[v % N];
+      const box = document.createElement('div');
+      box.className = 'tape-item';
+      box.innerHTML = `<div class="tape-face tape-spine"><span>${p.id}</span><span>${p.short}</span><div class="tape-shade"></div></div><div class="tape-face tape-cover"><img crossorigin="anonymous" src="${p.img}" alt="${p.title}" /><div class="tape-shade"></div></div>`;
+      box.addEventListener('click', () => {
+        if (didDrag) return;
+        const r = rel(v, s);
+        if (Math.abs(r) < 0.35) openDetail(v % N); else T = Math.round(T + r);
+      });
+      shelfStage.appendChild(box);
+      tapes.push({ box, sp: box.querySelector('.tape-spine'), cv: box.querySelector('.tape-cover'), shSp: box.querySelector('.tape-spine .tape-shade'), shCv: box.querySelector('.tape-cover .tape-shade') });
+    }
+    let s = N, T = N, lastActive = -1, dragging = false, didDrag = false, dragX0 = 0, dragT0 = 0;
+    function rel(v, pos) { let r = ((v - pos) % TOTAL + TOTAL) % TOTAL; if (r >= TOTAL / 2) r -= TOTAL; return r; }
+    function smoothstep(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+    document.getElementById('arc-prev').addEventListener('click', () => { T -= 1; });
+    document.getElementById('arc-next').addEventListener('click', () => { T += 1; });
+    shelfViewport.addEventListener('pointerdown', (e) => { dragging = true; didDrag = false; dragX0 = e.clientX; dragT0 = T; shelfViewport.classList.add('grabbing'); shelfViewport.setPointerCapture(e.pointerId); });
+    shelfViewport.addEventListener('pointermove', (e) => { if (!dragging) return; const dx = e.clientX - dragX0; if (Math.abs(dx) > 6) didDrag = true; if (didDrag) T = dragT0 - dx / 130; });
+    shelfViewport.addEventListener('pointerup', () => { if (!dragging) return; dragging = false; shelfViewport.classList.remove('grabbing'); T = Math.round(T); });
+
+    let lastT = performance.now();
+    function tick(now) {
+      requestAnimationFrame(tick);
+      const dt = Math.min((now - lastT) / 1000, 0.05); lastT = now;
+      s += (T - s) * (1 - Math.exp((dragging ? -18 : -6.2) * dt));
+      const activeIdx = ((Math.round(s) % N) + N) % N;
+      if (activeIdx !== lastActive && PROJECTS[activeIdx]) {
+        lastActive = activeIdx;
+        arcTitle.textContent = PROJECTS[activeIdx].title.toUpperCase();
+        arcSub.textContent = `${PROJECTS[activeIdx].badge.toUpperCase()} // ${PROJECTS[activeIdx].sub}`;
+      }
+      const H = Math.min(320, Math.max(210, shelfViewport.clientHeight * 0.78)), ws = H * 0.22, d = H * 0.78, gap = H * 0.05, U = H * 1.45, P = 1400;
+      tapes.forEach((tp, v) => {
+        const r = rel(v, s), o = smoothstep(Math.max(0, 1 - Math.abs(r)));
+        const B = Math.abs(r) < 1 ? (r + Math.sin(Math.PI * r) / Math.PI) * 0.5 : Math.sign(r) * 0.5;
+        const u = r * (ws + gap) + (d - ws + 1.4 * gap) * B;
+        if (Math.abs(u) > U * 2.1) { tp.box.style.display = 'none'; return; }
+        tp.box.style.display = 'block';
+        const sc = 1 / (1 + Math.pow(Math.abs(u) / U, 1.55)), inv = 1 / sc;
+        const z = P * (1 - inv) + o * H * 0.14, x = u * sc * 0.88 * inv, y = (H * 0.42 * (1 - sc) * 0.42 - o * H * 0.04) * inv;
+        const ry = Math.sign(u) * Math.min(1, Math.abs(u) / U) * 26 * (1 - o) - 90 * o;
+        tp.sp.style.width = ws + 'px'; tp.sp.style.height = H + 'px'; tp.sp.style.top = -H/2 + 'px'; tp.sp.style.left = -ws/2 + 'px'; tp.sp.style.transform = `translateZ(${d/2}px)`;
+        tp.cv.style.width = d + 'px'; tp.cv.style.height = H + 'px'; tp.cv.style.top = -H/2 + 'px'; tp.cv.style.left = -d/2 + 'px'; tp.cv.style.transform = `rotateY(90deg) translateZ(${ws/2}px)`;
+        tp.box.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${ry}deg)`;
+        tp.box.style.zIndex = String(Math.round(3000 + z));
+        tp.shSp.style.setProperty('--shade', String(Math.min(0.65, o * 0.55 + (1 - sc) * 0.4)));
+        tp.shCv.style.setProperty('--shade', String((1 - o) * 0.85));
+      });
+    }
+    requestAnimationFrame(tick);
+
+    const detailSheet = document.getElementById('detail-sheet'), detailGrid = document.getElementById('detail-grid');
+    function openDetail(idx) {
+      const p = PROJECTS[idx]; if (!p) return;
+      detailGrid.innerHTML = `<div><span class="op-badge">${p.badge} // ${p.sub}</span><h2 class="disp" style="font-size:clamp(32px,4.2vw,60px);margin:16px 0 14px;">${p.title}</h2><p style="color:var(--muted);line-height:1.65;margin:0 0 20px;">${p.desc}</p><ul style="margin:0 0 28px;padding-left:20px;line-height:1.8;">${p.points.map(pt => `<li>${pt}</li>`).join('')}</ul><a class="cta-pill" href="contact.html">Request Similar →</a></div><div class="detail-poster"><img crossorigin="anonymous" src="${p.img}" alt="${p.title}" /></div>`;
+      detailSheet.classList.add('open');
+    }
+    document.getElementById('detail-close').addEventListener('click', () => detailSheet.classList.remove('open'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') detailSheet.classList.remove('open'); });
+  </script>
+</body>
+</html>
