@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Contact — Opareex | Let's Work Together</title>
+  <meta name="description" content="Build your project scope with Opareex. Pick services, target platforms, timeline, and budget—or reach us directly at opareexinfo@gmail.com." />
+  <link rel="canonical" href="https://opareex.netlify.app/contact.html" />
+  <meta property="og:site_name" content="Opareex" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Contact — Opareex Studio" />
+  <meta property="og:description" content="Submit your project brief via Netlify Forms or reach opareexinfo@gmail.com directly." />
+  <meta property="og:url" content="https://opareex.netlify.app/contact.html" />
+  <meta property="og:image" content="https://opareex.netlify.app/assets/images/opareex-mark.svg" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/opareex-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/opareex.css" />
+
+  <style>
+    .contact-hero {
+      position: relative;
+      z-index: 2;
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 120px var(--pad) 34px;
+    }
+    .contact-layout {
+      position: relative;
+      z-index: 2;
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0 var(--pad) 90px;
+      display: grid;
+      grid-template-columns: 1.4fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Stride-Inspired 3-Slot Active Scope Builder */
+    .scope-slots {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0 22px;
+    }
+    .scope-slot {
+      min-height: 92px;
+      border-radius: 16px;
+      border: 1.5px dashed rgba(244, 243, 238, 0.24);
+      background: rgba(255, 255, 255, 0.02);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: all 0.28s var(--ease);
+    }
+    .scope-slot.filled {
+      border-style: solid;
+      border-color: var(--lime-border);
+      background: linear-gradient(155deg, rgba(201, 243, 0, 0.11), rgba(17, 19, 24, 0.96));
+      animation: slotPop 0.42s var(--ease);
+    }
+    @keyframes slotPop {
+      from { opacity: 0; transform: translateY(-10px) scale(0.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .slot-remove {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(7, 8, 10, 0.8);
+      font-size: 11px;
+      display: none;
+      place-items: center;
+    }
+    .scope-slot.filled .slot-remove { display: grid; }
+    .slot-remove:hover { border-color: var(--lime); color: var(--lime); }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pick-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--muted);
+      font-size: 13px;
+      transition: all 0.2s ease;
+    }
+    .pick-pill:hover { border-color: var(--lime-border); color: var(--ink); transform: translateY(-1px); }
+    .pick-pill[aria-pressed="true"] {
+      background: var(--lime);
+      color: var(--lime-ink);
+      border-color: var(--lime);
+      font-weight: 700;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .field input, .field textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 15px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(7, 8, 10, 0.84);
+      color: var(--ink);
+      transition: border-color 0.2s ease;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--lime); outline: none; }
+    .field textarea { min-height: 124px; resize: vertical; }
+
+    .status-banner {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .status-banner.show { display: block; }
+    .status-banner.err { background: rgba(255, 86, 86, 0.14); border: 1px solid rgba(255, 86, 86, 0.55); color: #ffd4d4; }
+    .status-banner.ok { background: rgba(201, 243, 0, 0.12); border: 1px solid var(--lime-border); color: var(--lime); }
+
+    .direct-box {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .direct-box small {
+      display: block;
+      font-family: 'DM Mono', monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .direct-box strong { color: var(--lime); font-size: 14.5px; }
+
+    @media (max-width: 960px) {
+      .contact-layout, .form-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .scope-slots { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="op-cursor-dot" id="op-cursor-dot" aria-hidden="true"></div>
+  <div class="op-cursor-ring" id="op-cursor-ring" aria-hidden="true"></div>
+  <canvas id="op-ambient-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <a class="brand-link" href="index.html" aria-label="Opareex Home">
+      <img class="brand-mark" src="assets/images/opareex-mark.svg" alt="Opareex Logo" />
+      <span class="brand-name">OPAREEX</span>
+      <span class="brand-sub">creative, web &amp; AI studio</span>
+    </a>
+    <nav class="nav-pill-bar" aria-label="Main navigation">
+      <a href="index.html" data-scramble>Home</a>
+      <a href="services.html" data-scramble>Services</a>
+      <a href="work.html" data-scramble>Work</a>
+      <a href="about.html" data-scramble>About</a>
+      <a href="contact.html" aria-current="page" data-scramble>Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="cta-pill desktop-only" href="contact.html">Let’s Work Together →</a>
+      <button class="burger-btn" id="burger-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <button class="drawer-close" id="drawer-close" type="button" aria-label="Close menu">✕</button>
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="work.html">Work</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" aria-current="page">Let’s Work Together</a>
+  </div>
+
+  <main>
+    <section class="contact-hero">
+      <span class="op-badge"><span class="op-dot"></span>Project Inquiry // Direct Builder Intake</span>
+      <h1 class="disp" style="font-size:clamp(44px,5.8vw,84px);margin:14px 0 12px;">
+        LET’S WORK <span class="serif-italic" style="color:var(--lime);text-transform:none;">TOGETHER.</span>
+      </h1>
+      <p style="font-size:17px;color:var(--muted);max-width:58ch;margin:0;">
+        Build your project scope below and submit directly through Netlify Forms—or contact us on Gmail, Facebook, or Instagram.
+      </p>
+    </section>
+
+    <section class="contact-layout">
+      <!-- Left: Interactive Scope Builder + Netlify Form -->
+      <div class="glass-panel">
+        <form id="inquiry-form" name="project-intake" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="project-intake" />
+          <p style="display:none"><label>Leave blank: <input name="bot-field" /></label></p>
+          <input type="hidden" name="services" id="h-services" value="" />
+          <input type="hidden" name="platforms" id="h-platforms" value="" />
+          <input type="hidden" name="timeline" id="h-timeline" value="" />
+          <input type="hidden" name="budget" id="h-budget" value="" />
+
+          <!-- Stride-Style Priority Scope Slots -->
+          <div>
+            <span class="mono" style="font-size:11.5px;color:var(--lime);text-transform:uppercase;letter-spacing:0.1em;">01. Active Scope Builder (Pick Services Below) *</span>
+            <div class="scope-slots" id="scope-slots">
+              <div class="scope-slot" data-slot="0"><span class="mono" style="font-size:10.5px;color:var(--dim);">SLOT 01</span><span style="font-size:13px;color:var(--muted);">Select a service</span><button class="slot-remove" type="button" aria-label="Remove slot 1">✕</button></div>
+              <div class="scope-slot" data-slot="1"><span class="mono" style="font-size:10.5px;color:var(--dim);">SLOT 02</span><span style="font-size:13px;color:var(--muted);">Optional</span><button class="slot-remove" type="button" aria-label="Remove slot 2">✕</button></div>
+              <div class="scope-slot" data-slot="2"><span class="mono" style="font-size:10.5px;color:var(--dim);">SLOT 03</span><span style="font-size:13px;color:var(--muted);">Optional</span><button class="slot-remove" type="button" aria-label="Remove slot 3">✕</button></div>
+            </div>
+            <div class="pill-row" id="service-picks">
+              <button class="pick-pill" data-val="AI & Workflow Automation" aria-pressed="false" type="button">AI &amp; Workflow Automation</button>
+              <button class="pick-pill" data-val="Customer Support & Message Management" aria-pressed="false" type="button">Customer Support &amp; Messaging</button>
+              <button class="pick-pill" data-val="Website & Landing Page Development" aria-pressed="false" type="button">Website &amp; Landing Pages</button>
+              <button class="pick-pill" data-val="Video Editing & Content Repurposing" aria-pressed="false" type="button">Video Editing &amp; Repurposing</button>
+              <button class="pick-pill" data-val="Social Media Design & Content Support" aria-pressed="false" type="button">Social Media Design</button>
+              <button class="pick-pill" data-val="Brand Collaboration Support" aria-pressed="false" type="button">Brand Collaboration Support</button>
+              <button class="pick-pill" data-val="Custom AI-Powered Digital Solutions" aria-pressed="false" type="button">Custom AI Solutions</button>
+            </div>
+          </div>
+
+          <!-- Platform Selection -->
+          <div style="margin-top:24px;">
+            <span class="mono" style="display:block;font-size:11.5px;color:var(--lime);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;">02. Target Platforms / APIs (Optional)</span>
+            <div class="pill-row" id="platform-picks">
+              <button class="pick-pill" data-val="Website / Web App" aria-pressed="false" type="button">Website / Web App</button>
+              <button class="pick-pill" data-val="Instagram Official API" aria-pressed="false" type="button">Instagram (Official API)</button>
+              <button class="pick-pill" data-val="WhatsApp Business API" aria-pressed="false" type="button">WhatsApp Business API</button>
+              <button class="pick-pill" data-val="YouTube Data API" aria-pressed="false" type="button">YouTube</button>
+              <button class="pick-pill" data-val="Discord Bot API" aria-pressed="false" type="button">Discord</button>
+              <button class="pick-pill" data-val="Notion / Airtable / CRM" aria-pressed="false" type="button">Notion / Airtable / CRM</button>
+            </div>
+          </div>
+
+          <!-- Timeline & Budget -->
+          <div class="form-grid">
+            <div>
+              <span class="mono" style="display:block;font-size:11.5px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;">03. Desired Timeline *</span>
+              <div class="pill-row" id="timeline-picks">
+                <button class="pick-pill" data-val="1-2 Weeks" aria-pressed="false" type="button">1–2 Weeks</button>
+                <button class="pick-pill" data-val="3-4 Weeks" aria-pressed="false" type="button">3–4 Weeks</button>
+                <button class="pick-pill" data-val="Flexible (1-2+ Months)" aria-pressed="false" type="button">Flexible</button>
+              </div>
+            </div>
+            <div>
+              <span class="mono" style="display:block;font-size:11.5px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;">04. Estimated Budget</span>
+              <div class="pill-row" id="budget-picks">
+                <button class="pick-pill" data-val="Under $1,000" aria-pressed="false" type="button">&lt; $1,000</button>
+                <button class="pick-pill" data-val="$1,000 - $3,000" aria-pressed="false" type="button">$1k – $3k</button>
+                <button class="pick-pill" data-val="$3,000 - $7,500" aria-pressed="false" type="button">$3k – $7.5k</button>
+                <button class="pick-pill" data-val="$7,500+" aria-pressed="false" type="button">$7.5k+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Inputs -->
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-name">Full Name *</label>
+              <input id="f-name" name="name" type="text" placeholder="Your full name" required />
+            </div>
+            <div class="field">
+              <label for="f-email">Email Address *</label>
+              <input id="f-email" name="email" type="email" placeholder="you@company.com" required />
+            </div>
+            <div class="field">
+              <label for="f-org">Company / Handle</label>
+              <input id="f-org" name="organization" type="text" placeholder="Brand or @handle" />
+            </div>
+            <div class="field">
+              <label for="f-link">Website / Channel URL</label>
+              <input id="f-link" name="reference_link" type="url" placeholder="https://..." />
+            </div>
+            <div class="field full">
+              <label for="f-desc">Project Description *</label>
+              <textarea id="f-desc" name="description" placeholder="Tell us what you're launching, automating, or fixing..." required></textarea>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px;">
+            <button class="cta-pill" id="btn-submit" type="submit">Submit Project Brief →</button>
+            <button class="outline-pill" id="btn-copy" type="button">Copy Brief Text</button>
+            <a class="outline-pill" id="btn-mailto" href="mailto:opareexinfo@gmail.com">Open Email App</a>
+          </div>
+
+          <div class="status-banner" id="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <!-- Right: Direct Studio Info -->
+      <aside class="glass-panel" style="display:flex;flex-direction:column;gap:16px;">
+        <span class="op-badge" style="align-self:flex-start;"><span class="op-dot"></span>Direct Channels</span>
+        <div class="direct-box">
+          <div>
+            <small>Gmail</small>
+            <strong><a href="mailto:opareexinfo@gmail.com">opareexinfo@gmail.com</a></strong>
+          </div>
+          <button class="outline-pill" id="copy-email" type="button" style="height:32px;padding:0 12px;font-size:12px;">Copy</button>
+        </div>
+        <div class="direct-box">
+          <div>
+            <small>Facebook</small>
+            <strong><a href="https://facebook.com/opareex" target="_blank" rel="noopener noreferrer">@opareex</a></strong>
+          </div>
+          <a class="outline-pill" href="https://facebook.com/opareex" target="_blank" rel="noopener noreferrer" style="height:32px;padding:0 12px;font-size:12px;">Open ↗</a>
+        </div>
+        <div class="direct-box">
+          <div>
+            <small>Instagram</small>
+            <strong><a href="https://instagram.com/oparexx" target="_blank" rel="noopener noreferrer">@oparexx</a></strong>
+          </div>
+          <a class="outline-pill" href="https://instagram.com/oparexx" target="_blank" rel="noopener noreferrer" style="height:32px;padding:0 12px;font-size:12px;">Open ↗</a>
+        </div>
+
+        <div style="padding-top:12px;border-top:1px solid var(--border);font-size:14px;color:var(--muted);line-height:1.65;">
+          <strong style="color:var(--ink);display:block;margin-bottom:6px;">What happens next?</strong>
+          We review every inquiry directly within 24 hours with honest feasibility notes, official API permission requirements (if applicable), and a clear milestone estimate.
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <a class="brand-link" href="index.html">
+          <img class="brand-mark" src="assets/images/opareex-mark.svg" alt="Opareex Logo" />
+          <span class="brand-name">OPAREEX</span>
+        </a>
+        <p style="color:var(--muted);font-size:14px;max-width:34ch;margin:14px 0 16px;">
+          Independent Creative, Web &amp; AI Automation Studio crafting websites, motion content, and official-API systems.
+        </p>
+        <a class="mono" style="color:var(--lime);font-size:13.5px;" href="mailto:opareexinfo@gmail.com">opareexinfo@gmail.com ↗</a>
+      </div>
+      <div>
+        <span class="footer-title">Services</span>
+        <div class="footer-links">
+          <a href="services.html#suite-01">AI &amp; Workflow Automation</a>
+          <a href="services.html#suite-02">Customer Support &amp; Messaging</a>
+          <a href="services.html#suite-03">Website &amp; Landing Pages</a>
+          <a href="services.html#suite-04">Video Editing &amp; Repurposing</a>
+          <a href="services.html#suite-05">Social Media Design</a>
+          <a href="services.html#suite-06">Brand Collaboration Support</a>
+          <a href="services.html#suite-07">Custom AI Solutions</a>
+        </div>
+      </div>
+      <div>
+        <span class="footer-title">Pages</span>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="work.html">Work</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <span class="footer-title">Social</span>
+        <div class="footer-links">
+          <a href="https://facebook.com/opareex" target="_blank" rel="noopener noreferrer">Facebook: @opareex</a>
+          <a href="https://instagram.com/oparexx" target="_blank" rel="noopener noreferrer">Instagram: @oparexx</a>
+          <a href="mailto:opareexinfo@gmail.com">Gmail: opareexinfo@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 OPAREEX STUDIO. ALL RIGHTS RESERVED.</span>
+      <span>HTTPS://OPAREEX.NETLIFY.APP</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/opareex-core.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById('inquiry-form');
+      const serviceBtns = document.querySelectorAll('#service-picks .pick-pill');
+      const platformBtns = document.querySelectorAll('#platform-picks .pick-pill');
+      const timelineBtns = document.querySelectorAll('#timeline-picks .pick-pill');
+      const budgetBtns = document.querySelectorAll('#budget-picks .pick-pill');
+      const slotEls = document.querySelectorAll('.scope-slot');
+
+      const hServices = document.getElementById('h-services');
+      const hPlatforms = document.getElementById('h-platforms');
+      const hTimeline = document.getElementById('h-timeline');
+      const hBudget = document.getElementById('h-budget');
+
+      const nameEl = document.getElementById('f-name');
+      const emailEl = document.getElementById('f-email');
+      const orgEl = document.getElementById('f-org');
+      const linkEl = document.getElementById('f-link');
+      const descEl = document.getElementById('f-desc');
+
+      const submitBtn = document.getElementById('btn-submit');
+      const copyBtn = document.getElementById('btn-copy');
+      const mailtoBtn = document.getElementById('btn-mailto');
+      const copyEmailBtn = document.getElementById('copy-email');
+      const statusEl = document.getElementById('form-status');
+
+      const selectedServices = [];
+      const selectedPlatforms = new Set();
+      let selectedTimeline = '';
+      let selectedBudget = '';
+
+      function renderSlots() {
+        slotEls.forEach((slot, i) => {
+          const val = selectedServices[i];
+          const labelSpan = slot.querySelector('span:nth-child(2)');
+          if (val) {
+            slot.classList.add('filled');
+            labelSpan.textContent = val;
+            labelSpan.style.color = 'var(--ink)';
+            labelSpan.style.fontWeight = '600';
+          } else {
+            slot.classList.remove('filled');
+            labelSpan.textContent = i === 0 ? 'Select a service' : 'Optional';
+            labelSpan.style.color = 'var(--muted)';
+            labelSpan.style.fontWeight = '400';
+          }
+        });
+        serviceBtns.forEach((b) => {
+          b.setAttribute('aria-pressed', String(selectedServices.includes(b.dataset.val)));
+        });
+        syncBrief();
+      }
+
+      slotEls.forEach((slot, i) => {
+        const rm = slot.querySelector('.slot-remove');
+        rm.addEventListener('click', () => {
+          if (selectedServices[i]) {
+            selectedServices.splice(i, 1);
+            renderSlots();
+          }
+        });
+      });
+
+      serviceBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.val;
+          const idx = selectedServices.indexOf(val);
+          if (idx > -1) selectedServices.splice(idx, 1);
+          else selectedServices.push(val);
+          renderSlots();
+        });
+      });
+
+      platformBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.val;
+          if (selectedPlatforms.has(val)) selectedPlatforms.delete(val);
+          else selectedPlatforms.add(val);
+          btn.setAttribute('aria-pressed', String(selectedPlatforms.has(val)));
+          syncBrief();
+        });
+      });
+
+      timelineBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedTimeline = btn.dataset.val;
+          timelineBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          syncBrief();
+        });
+      });
+
+      budgetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedBudget = btn.dataset.val;
+          budgetBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          syncBrief();
+        });
+      });
+
+      function compileBrief() {
+        return [
+          'OPAREEX PROJECT BRIEF',
+          'Services: ' + (selectedServices.join(', ') || 'Not specified'),
+          'Platforms: ' + (Array.from(selectedPlatforms).join(', ') || 'Not specified'),
+          'Timeline: ' + (selectedTimeline || 'Not specified'),
+          'Budget: ' + (selectedBudget || 'Not specified'),
+          'Name: ' + (nameEl.value.trim() || '-'),
+          'Email: ' + (emailEl.value.trim() || '-'),
+          'Company/Handle: ' + (orgEl.value.trim() || '-'),
+          'Reference URL: ' + (linkEl.value.trim() || '-'),
+          '',
+          'Description:',
+          descEl.value.trim() || '-'
+        ].join('\n');
+      }
+
+      function syncBrief() {
+        hServices.value = selectedServices.join(', ');
+        hPlatforms.value = Array.from(selectedPlatforms).join(', ');
+        hTimeline.value = selectedTimeline;
+        hBudget.value = selectedBudget;
+        mailtoBtn.href = `mailto:opareexinfo@gmail.com?subject=${encodeURIComponent('Opareex Project Inquiry')}&body=${encodeURIComponent(compileBrief())}`;
+      }
+
+      [nameEl, emailEl, orgEl, linkEl, descEl].forEach((el) => el.addEventListener('input', syncBrief));
+
+      // Pre-fill ?service= from services.html
+      const qService = new URLSearchParams(window.location.search).get('service');
+      if (qService) {
+        serviceBtns.forEach((b) => {
+          if (b.dataset.val.toLowerCase() === qService.toLowerCase() && !selectedServices.includes(b.dataset.val)) {
+            selectedServices.push(b.dataset.val);
+          }
+        });
+        renderSlots();
+      }
+
+      function showStatus(msg, ok) {
+        statusEl.textContent = msg;
+        statusEl.className = 'status-banner show ' + (ok ? 'ok' : 'err');
+      }
+
+      copyBtn.addEventListener('click', () => {
+        if (!navigator.clipboard) { showStatus('Clipboard unavailable. Please use "Open Email App".', false); return; }
+        navigator.clipboard.writeText(compileBrief()).then(() => {
+          const prev = copyBtn.textContent;
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => { copyBtn.textContent = prev; }, 1800);
+        });
+      });
+
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', () => {
+          if (!navigator.clipboard) return;
+          navigator.clipboard.writeText('opareexinfo@gmail.com').then(() => {
+            copyEmailBtn.textContent = 'Copied!';
+            setTimeout(() => { copyEmailBtn.textContent = 'Copy'; }, 1800);
+          });
+        });
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        syncBrief();
+
+        if (selectedServices.length === 0) {
+          showStatus('Please pick at least one service in Step 01.', false);
+          return;
+        }
+        if (!selectedTimeline) {
+          showStatus('Please select your desired timeline in Step 03.', false);
+          return;
+        }
+        if (!nameEl.value.trim()) {
+          showStatus('Please enter your full name.', false);
+          nameEl.focus();
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) {
+          showStatus('Please enter a valid email address.', false);
+          emailEl.focus();
+          return;
+        }
+        if (descEl.value.trim().length < 10) {
+          showStatus('Please describe your project (at least 10 characters).', false);
+          descEl.focus();
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+
+        try {
+          const res = await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(new FormData(form)).toString()
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          showStatus('Brief received! Opareex got your submission via Netlify Forms and will reply within 24 hours.', true);
+          form.reset();
+          selectedServices.length = 0;
+          selectedPlatforms.clear();
+          selectedTimeline = '';
+          selectedBudget = '';
+          [...platformBtns, ...timelineBtns, ...budgetBtns].forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          renderSlots();
+        } catch (err) {
+          showStatus(
+            'Could not submit automatically (' + err.message + '). On Netlify production this posts to Netlify Forms; locally please click "Open Email App" (opareexinfo@gmail.com) or "Copy Brief Text".',
+            false
+          );
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit Project Brief →';
+        }
+      });
+
+      renderSlots();
+    })();
+  </script>
+</body>
+</html>

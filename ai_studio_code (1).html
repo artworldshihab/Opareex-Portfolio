@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Services — Opareex | Creative, Web &amp; AI Automation Studio</title>
+  <meta name="description" content="Explore Opareex's 7 disciplines: AI workflow automation, customer support &amp; messaging, bespoke websites, video editing, social design, brand collaboration support, and custom AI solutions." />
+  <link rel="canonical" href="https://opareex.netlify.app/services.html" />
+  <meta property="og:site_name" content="Opareex" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Services — Opareex Studio" />
+  <meta property="og:description" content="Seven focused disciplines with clear deliverables, official API boundaries, and interactive scope tools." />
+  <meta property="og:url" content="https://opareex.netlify.app/services.html" />
+  <meta property="og:image" content="https://opareex.netlify.app/assets/images/opareex-mark.svg" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/opareex-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/opareex.css" />
+
+  <style>
+    .page-hero {
+      padding: 126px var(--pad) 48px;
+      max-width: 1340px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: clamp(28px, 4vw, 60px);
+      align-items: center;
+      margin-top: 18px;
+    }
+    .page-title {
+      font-size: clamp(44px, 5.8vw, 88px);
+      margin: 0 0 18px;
+    }
+
+    /* Stride-Inspired 3D Flipping Service Specimen */
+    .flip-stage {
+      perspective: 1400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .flip-card {
+      width: min(100%, 340px);
+      height: 450px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.78s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+      cursor: pointer;
+    }
+    .flip-card.is-flipped { transform: rotateY(180deg) rotateZ(-4deg); }
+    .flip-card:not(.is-flipped) { transform: rotateY(0deg) rotateZ(4deg); }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 26px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--lime-border);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
+    }
+    .flip-front {
+      background: linear-gradient(155deg, #171b14 0%, #0d0f13 65%, #14171d 100%);
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: #f4f3ee;
+      color: #111318;
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+    .spec-panel {
+      background: #fff;
+      border: 1.5px solid #111318;
+      border-radius: 14px;
+      padding: 14px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+    }
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(17, 19, 24, 0.14);
+    }
+    .spec-row:last-child { border-bottom: 0; }
+    .barcode {
+      height: 28px;
+      border-radius: 6px;
+      background: repeating-linear-gradient(90deg, #111318 0 3px, transparent 3px 5px, #111318 5px 6px, transparent 6px 10px);
+      opacity: 0.85;
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0 36px;
+    }
+    .pill-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: all 0.22s var(--ease);
+    }
+    .pill-btn:hover { border-color: var(--lime-border); color: var(--ink); transform: translateY(-1px); }
+    .pill-btn[aria-pressed="true"], .pill-btn.active {
+      background: var(--lime);
+      color: var(--lime-ink);
+      border-color: var(--lime);
+      font-weight: 600;
+    }
+
+    /* Service Suites */
+    .suites-list { display: flex; flex-direction: column; gap: 26px; }
+    .suite-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: clamp(24px, 3vw, 40px);
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .suite-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11.5px;
+      color: var(--lime);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 10px;
+    }
+    .suite-card h2 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(24px, 2.5vw, 38px);
+      line-height: 1.02;
+      margin: 0 0 14px;
+    }
+    .suite-desc { font-size: 15.5px; color: var(--muted); margin: 0 0 16px; }
+    .problem-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 2px solid var(--lime);
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .problem-box strong { color: var(--ink); }
+    .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+    .mini-box {
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+    }
+    .mini-box small {
+      display: block;
+      font-family: 'DM Mono', monospace;
+      font-size: 10.5px;
+      color: var(--lime);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+    .mini-box ul { margin: 0; padding-left: 16px; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+    .mini-box p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+
+    /* Visual Showcase inside Suites */
+    .visual-box {
+      border-radius: 18px;
+      background: linear-gradient(150deg, #0b0d12 0%, #141821 100%);
+      border: 1px solid var(--border);
+      padding: 20px;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .flow-dash { stroke-dasharray: 6 6; animation: flowMove 1.4s linear infinite; }
+    @keyframes flowMove { to { stroke-dashoffset: -24; } }
+
+    /* Interactive Official API Feasibility Tool */
+    .api-tool {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.2fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .api-tab-list { display: flex; flex-direction: column; gap: 10px; }
+    .api-tab {
+      text-align: left;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14.5px;
+      transition: all 0.2s ease;
+    }
+    .api-tab[aria-selected="true"] {
+      background: var(--lime);
+      color: var(--lime-ink);
+      border-color: var(--lime);
+      font-weight: 700;
+    }
+    .api-output {
+      background: var(--surface-solid);
+      border: 1px solid var(--lime-border);
+      border-radius: 18px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .api-output h3 { font-family: 'Archivo Black', sans-serif; font-size: 24px; margin: 0; }
+    .api-output ul { margin: 0; padding-left: 18px; font-size: 14.5px; color: var(--muted); line-height: 1.7; }
+
+    @media (max-width: 960px) {
+      .hero-split, .suite-card, .api-tool { grid-template-columns: 1fr; }
+      .spec-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="op-cursor-dot" id="op-cursor-dot" aria-hidden="true"></div>
+  <div class="op-cursor-ring" id="op-cursor-ring" aria-hidden="true"></div>
+  <canvas id="op-ambient-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <a class="brand-link" href="index.html" aria-label="Opareex Home">
+      <img class="brand-mark" src="assets/images/opareex-mark.svg" alt="Opareex Logo" />
+      <span class="brand-name">OPAREEX</span>
+      <span class="brand-sub">creative, web &amp; AI studio</span>
+    </a>
+    <nav class="nav-pill-bar" aria-label="Main navigation">
+      <a href="index.html" data-scramble>Home</a>
+      <a href="services.html" aria-current="page" data-scramble>Services</a>
+      <a href="work.html" data-scramble>Work</a>
+      <a href="about.html" data-scramble>About</a>
+      <a href="contact.html" data-scramble>Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="cta-pill desktop-only" href="contact.html">Let’s Work Together →</a>
+      <button class="burger-btn" id="burger-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <button class="drawer-close" id="drawer-close" type="button" aria-label="Close menu">✕</button>
+    <a href="index.html">Home</a>
+    <a href="services.html" aria-current="page">Services</a>
+    <a href="work.html">Work</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Let’s Work Together</a>
+  </div>
+
+  <main>
+    <!-- HERO + STRIDE-INSPIRED 3D FLIPPING SPECIMEN -->
+    <section class="page-hero">
+      <span class="op-badge"><span class="op-dot"></span>07 Studio Disciplines // Transparent Scope</span>
+      <div class="hero-split">
+        <div>
+          <h1 class="page-title disp">
+            <span class="line-mask"><span class="line-rise">SEVEN</span></span>
+            <span class="line-mask"><span class="line-rise d1"><span class="serif-italic" style="color:var(--lime);text-transform:none;">Disciplines.</span></span></span>
+            <span class="line-mask"><span class="line-rise d2">ONE STUDIO.</span></span>
+          </h1>
+          <p style="font-size:17px;color:var(--muted);max-width:52ch;margin:0 0 24px;">
+            Every Opareex service defines the exact problem solved, concrete deliverables, relevant platforms, and honest official API permission boundaries.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a class="cta-pill" href="contact.html">Start a Project Brief →</a>
+            <button class="outline-pill" id="flip-trigger" type="button">Flip 3D Studio Spec (180°)</button>
+          </div>
+        </div>
+
+        <!-- Stride-Style Interactive 180° Flipping Card -->
+        <div class="flip-stage">
+          <div class="flip-card" id="stride-flip-card" role="button" tabindex="0" aria-label="Flip 3D Opareex Studio Spec Card" data-cursor-label="FLIP">
+            <div class="flip-face flip-front">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="mono" style="color:var(--lime);font-size:11px;">OPAREEX // SPECIMEN</span>
+                <span class="mono" style="font-size:11px;color:var(--muted);">FRONT · 0°</span>
+              </div>
+              <div style="text-align:center;">
+                <img src="assets/images/opareex-mark.svg" alt="Opareex Mark" style="width:86px;height:86px;margin:0 auto 16px;" />
+                <div class="disp" style="font-size:32px;line-height:0.95;">PRESSED,<br /><span style="color:var(--lime);">NOT TEMPLATED.</span></div>
+                <p class="mono" style="font-size:11.5px;color:var(--muted);margin:12px 0 0;">CREATIVE · WEB · AI AUTOMATION</p>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);" class="mono">
+                <span>CLICK TO FLIP 180°</span>
+                <span style="color:var(--lime);">07 DISCIPLINES</span>
+              </div>
+            </div>
+
+            <div class="flip-face flip-back">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="mono" style="font-weight:700;font-size:11px;">OPAREEX STUDIO · SPEC</span>
+                <span class="mono" style="font-size:11px;">BACK · 180°</span>
+              </div>
+              <div class="spec-panel">
+                <div style="font-family:'Archivo Black',sans-serif;font-size:16px;margin-bottom:4px;">STUDIO NUTRITION</div>
+                <div style="font-size:10px;opacity:0.7;padding-bottom:6px;border-bottom:2px solid #111318;">Direct builder delivery per sprint</div>
+                <div class="spec-row"><strong>Code Ownership</strong><span>100%</span></div>
+                <div class="spec-row"><strong>Defect Support</strong><span>14 Days</span></div>
+                <div class="spec-row"><strong>Official APIs</strong><span>Verified</span></div>
+                <div class="spec-row"><strong>Middlemen / Bloat</strong><span>0%</span></div>
+                <div class="spec-row"><strong>Response Target</strong><span>&lt; 24h</span></div>
+              </div>
+              <div>
+                <div class="barcode"></div>
+                <div class="mono" style="font-size:10px;text-align:center;margin-top:6px;">OPAREEXINFO@GMAIL.COM · @OPAREEX</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL 7 SERVICES + FILTER -->
+    <section class="container" style="padding-bottom:48px;">
+      <div class="filter-bar" id="srv-filters" role="group" aria-label="Filter services">
+        <button class="pill-btn" data-cat="all" aria-pressed="true" type="button">All (07)</button>
+        <button class="pill-btn" data-cat="ai" aria-pressed="false" type="button">AI &amp; Automation (03)</button>
+        <button class="pill-btn" data-cat="web" aria-pressed="false" type="button">Websites (01)</button>
+        <button class="pill-btn" data-cat="media" aria-pressed="false" type="button">Video &amp; Social (02)</button>
+        <button class="pill-btn" data-cat="collab" aria-pressed="false" type="button">Brand Collab (01)</button>
+      </div>
+
+      <div class="suites-list" id="suites-list">
+        <!-- 01 -->
+        <article class="suite-card tilt-card reveal" data-cat="ai" id="suite-01">
+          <div>
+            <div class="suite-head"><span>01 // AI &amp; Workflow Automation</span><span>Operations</span></div>
+            <h2>AI &amp; Workflow Automation</h2>
+            <p class="suite-desc">Deterministic pipelines connecting lead forms, CRMs, spreadsheets, and permitted AI steps—complete with schema validation, retry logic, and human checkpoints.</p>
+            <div class="problem-box"><strong>Problem Addressed:</strong> Eliminates manual copy-pasting between disconnected tools and prevents silent automation failures.</div>
+            <div class="spec-grid">
+              <div class="mini-box">
+                <small>Deliverables</small>
+                <ul>
+                  <li>Mapped trigger &amp; routing logic</li>
+                  <li>Error alerts &amp; retry paths</li>
+                  <li>Walkthrough video &amp; docs</li>
+                </ul>
+              </div>
+              <div class="mini-box">
+                <small>Relevant Platforms</small>
+                <p>n8n, Make, Zapier, Notion, Airtable, Slack, HubSpot, OpenAI / Anthropic APIs, Webhooks.</p>
+              </div>
+            </div>
+            <a class="cta-pill" href="contact.html?service=AI%20%26%20Workflow%20Automation">Scope Automation →</a>
+          </div>
+          <div class="visual-box" aria-hidden="true">
+            <span class="mono" style="font-size:11px;color:var(--lime)">// WORKFLOW GRAPH</span>
+            <svg viewBox="0 0 360 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path class="flow-dash" d="M74 78H142" stroke="#c9f300" stroke-width="2" />
+              <path class="flow-dash" d="M218 65L278 36" stroke="#c9f300" stroke-width="2" />
+              <path class="flow-dash" d="M218 92L278 120" stroke="rgba(244,243,238,0.45)" stroke-width="2" />
+              <rect x="8" y="54" width="68" height="48" rx="10" fill="#181b22" stroke="rgba(244,243,238,0.22)" />
+              <text x="42" y="82" fill="#f4f3ee" font-family="DM Mono" font-size="10" text-anchor="middle">INPUT</text>
+              <rect x="142" y="54" width="76" height="48" rx="10" fill="#17200d" stroke="#c9f300" />
+              <text x="180" y="82" fill="#c9f300" font-family="DM Mono" font-size="10" text-anchor="middle">PARSE</text>
+              <rect x="278" y="14" width="74" height="44" rx="10" fill="#c9f300" />
+              <text x="315" y="40" fill="#111500" font-family="DM Mono" font-size="10" font-weight="700" text-anchor="middle">CRM</text>
+              <rect x="278" y="98" width="74" height="44" rx="10" fill="#181b22" stroke="rgba(244,243,238,0.22)" />
+              <text x="315" y="124" fill="#f4f3ee" font-family="DM Mono" font-size="10" text-anchor="middle">ALERT</text>
+            </svg>
+            <span class="mono" style="font-size:11px;color:var(--muted)">Fallback logging &amp; human approval nodes</span>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="suite-card tilt-card reveal" data-cat="ai" id="suite-02">
+          <div>
+            <div class="suite-head"><span>02 // Customer Support &amp; Message Management</span><span>Official APIs</span></div>
+            <h2>Customer Support &amp; Message Management</h2>
+            <p class="suite-desc">Grounded FAQ assistants, inquiry tagging, and inbox triage built strictly through official developer APIs and approved help documentation—with instant human escalation.</p>
+            <div class="problem-box"><strong>Problem Addressed:</strong> Speeds up repetitive FAQ responses while protecting brand accuracy and platform compliance.</div>
+            <div class="spec-grid">
+              <div class="mini-box">
+                <small>Deliverables</small>
+                <ul>
+                  <li>Scoped knowledge base &amp; guardrails</li>
+                  <li>Human handoff escalation rules</li>
+                  <li>OAuth &amp; webhook setup guide</li>
+                </ul>
+              </div>
+              <div class="mini-box">
+                <small>Relevant Platforms</small>
+                <p>Website Chat, WhatsApp Business Platform, Instagram Messaging API, Discord Bot API, Helpdesk.</p>
+              </div>
+            </div>
+            <a class="cta-pill" href="contact.html?service=Customer%20Support%20%26%20Message%20Management">Scope Support System →</a>
+          </div>
+          <div class="visual-box" aria-hidden="true">
+            <span class="mono" style="font-size:11px;color:var(--lime)">// GUARDRAIL &amp; HANDOFF</span>
+            <svg viewBox="0 0 360 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="12" width="210" height="40" rx="10" fill="#181b22" stroke="rgba(244,243,238,0.2)" />
+              <rect x="24" y="28" width="140" height="7" rx="3.5" fill="#f4f3ee" />
+              <rect x="108" y="64" width="242" height="50" rx="10" fill="#17200d" stroke="#c9f300" />
+              <rect x="124" y="80" width="180" height="7" rx="3.5" fill="#c9f300" />
+              <rect x="124" y="95" width="120" height="6" rx="3" fill="rgba(244,243,238,0.65)" />
+              <rect x="10" y="124" width="190" height="24" rx="12" fill="rgba(201,243,0,0.12)" stroke="#c9f300" />
+              <text x="105" y="140" fill="#c9f300" font-family="DM Mono" font-size="9.5" text-anchor="middle">ESCALATE TO HUMAN</text>
+            </svg>
+            <span class="mono" style="font-size:11px;color:var(--muted)">No unofficial scrapers or universal auto-DM claims</span>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="suite-card tilt-card reveal" data-cat="web" id="suite-03">
+          <div>
+            <div class="suite-head"><span>03 // Website &amp; Landing Page Development</span><span>Web Engineering</span></div>
+            <h2>Website &amp; Landing Page Development</h2>
+            <p class="suite-desc">Bespoke, responsive websites and launch pages built with semantic HTML5, modern CSS, interactive WebGL/motion, clean SEO metadata, and validated contact forms.</p>
+            <div class="problem-box"><strong>Problem Addressed:</strong> Replaces slow generic templates with an original, authoritative flagship tailored to convert.</div>
+            <div class="spec-grid">
+              <div class="mini-box">
+                <small>Deliverables</small>
+                <ul>
+                  <li>Responsive multi-page or launch build</li>
+                  <li>SEO, Open Graph &amp; custom 404</li>
+                  <li>Netlify deploy + repo transfer</li>
+                </ul>
+              </div>
+              <div class="mini-box">
+                <small>Relevant Platforms</small>
+                <p>HTML5, CSS, Vanilla JS, Three.js / WebGL, Tailwind, Astro, Next.js, Netlify.</p>
+              </div>
+            </div>
+            <a class="cta-pill" href="contact.html?service=Website%20%26%20Landing%20Page%20Development">Build Your Website →</a>
+          </div>
+          <div class="visual-box" aria-hidden="true">
+            <span class="mono" style="font-size:11px;color:var(--lime)">// FLAGSHIP ARCHITECTURE</span>
+            <svg viewBox="0 0 360 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="12" width="248" height="132" rx="10" fill="#090b0f" stroke="rgba(244,243,238,0.22)" />
+              <rect x="24" y="34" width="140" height="14" rx="4" fill="#f4f3ee" />
+              <rect x="24" y="56" width="106" height="10" rx="4" fill="#c9f300" />
+              <rect x="24" y="106" width="84" height="22" rx="11" fill="#c9f300" />
+              <rect x="272" y="28" width="76" height="116" rx="12" fill="#181b22" stroke="#c9f300" />
+              <rect x="284" y="48" width="52" height="10" rx="3" fill="#f4f3ee" />
+              <rect x="284" y="114" width="52" height="16" rx="8" fill="#c9f300" />
+            </svg>
+            <span class="mono" style="font-size:11px;color:var(--muted)">120fps motion · Accessible &amp; responsive</span>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="suite-card tilt-card reveal" data-cat="media" id="suite-04">
+          <div>
+            <div class="suite-head"><span>04 // Video Editing &amp; Content Repurposing</span><span>Motion Suite</span></div>
+            <h2>Video Editing &amp; Content Repurposing</h2>
+            <p class="suite-desc">Sharp editing for YouTube mastercuts, product explainers, and repurposed 9:16 vertical clips with clean pacing, audio balancing, and synced captions.</p>
+            <div class="problem-box"><strong>Problem Addressed:</strong> Turns long recordings into structured, publish-ready horizontal and vertical clips consistently.</div>
+            <div class="spec-grid">
+              <div class="mini-box">
+                <small>Deliverables</small>
+                <ul>
+                  <li>16:9 edits &amp; sound/color polish</li>
+                  <li>9:16 Reels/Shorts with captions</li>
+                  <li>Clean platform-ready exports</li>
+                </ul>
+              </div>
+              <div class="mini-box">
+                <small>Relevant Platforms</small>
+                <p>YouTube (16:9 &amp; Shorts), Instagram Reels, TikTok, LinkedIn Video, X Video.</p>
+              </div>
+            </div>
+            <a class="cta-pill" href="contact.html?service=Video%20Editing%20%26%20Content%20Repurposing">Book Video Editing →</a>
+          </div>
+          <div class="visual-box" aria-hidden="true">
+            <span class="mono" style="font-size:11px;color:var(--lime)">// 16:9 TO 9:16 REPURPOSING</span>
+            <svg viewBox="0 0 360 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="12" width="188" height="94" rx="8" fill="#090b0f" stroke="rgba(244,243,238,0.22)" />
+              <polygon points="94,44 122,59 94,74" fill="#c9f300" />
+              <rect x="212" y="12" width="60" height="94" rx="8" fill="#17200d" stroke="#c9f300" />
+              <text x="242" y="63" fill="#c9f300" font-family="DM Mono" font-size="10" text-anchor="middle">9:16</text>
+              <rect x="286" y="12" width="62" height="94" rx="8" fill="#181b22" stroke="rgba(244,243,238,0.2)" />
+              <text x="317" y="63" fill="#f4f3ee" font-family="DM Mono" font-size="10" text-anchor="middle">1:1</text>
+              <rect x="10" y="122" width="338" height="12" rx="4" fill="#1c2029" />
+              <rect x="22" y="122" width="124" height="12" rx="4" fill="#c9f300" />
+            </svg>
+            <span class="mono" style="font-size:11px;color:var(--muted)">Tight cuts, motion callouts &amp; readable captions</span>
+          </div>
+        </article>
+
+        <!-- 05 -->
+        <article class="suite-card tilt-card reveal" data-cat="media" id="suite-05">
+          <div>
+            <div class="suite-head"><span>05 // Social Media Design &amp; Content Support</span><span>Visual Systems</span></div>
+            <h2>Social Media Design &amp; Content Support</h2>
+            <p class="suite-desc">Cohesive social design systems, multi-slide LinkedIn and Instagram carousels, YouTube thumbnails, and editable Figma templates.</p>
+            <div class="problem-box"><strong>Problem Addressed:</strong> Eliminates inconsistent feed aesthetics by creating repeatable templates that match your brand.</div>
+            <div class="spec-grid">
+              <div class="mini-box">
+                <small>Deliverables</small>
+                <ul>
+                  <li>Carousel &amp; post frameworks</li>
+                  <li>Thumbnail &amp; banner templates</li>
+                  <li>Editable Figma source kit</li>
+                </ul>
+              </div>
+              <div class="mini-box">
+                <small>Relevant Platforms</small>
+                <p>Instagram, LinkedIn, X (Twitter), YouTube (Thumbnails &amp; Art), Figma.</p>
+              </div>
+            </div>
+            <a class="cta-pill" href="contact.html?service=Social%20Media%20Design%20%26%20Content%20Support">Request Social Kit →</a>
+          </div>
+          <div class="visual-box" aria-hidden="true">
+            <span class="mono" style="font-size:11px;color:var(--lime)">// CAROUSEL ARCHITECTURE</span>
+            <div style="display:flex;gap:10px;justify-content:center;align-items:center;height:150px;">
+              <div style="width:31%;height:130px;border-radius:10px;background:#181b22;border:1px solid var(--border);padding:10px;transform:rotate(-5deg);">
+                <span class="mono" style="font-size:9px;color:var(--lime);">01 HOOK</span>
+              </div>
+              <div style="width:31%;height:138px;border-radius:10px;background:#17200d;border:1px solid var(--lime-border);padding:10px;">
+                <span class="mono" style="font-size:9px;color:var(--lime);">02 CORE</span>
+              </div>
+              <div style="width:31%;height:130px;border-radius:10px;background:#181b22;border:1px solid var(--border);padding:10px;transform:rotate(5deg);">
+                <span class="mono" style="font-size:9px;color:var(--muted);">03 CTA</span>
+              </div>
+            </div>
+            <span class="mono" style="font-size:11px;color:var(--muted)">Consistent grids &amp; reusable Figma files</span>
+          </div>
+        </article>
+
+        <!-- 06 -->
+        <article class="suite-card tilt-card reveal" data-cat="collab" id="suite-06">
+          <div>
+            <div class="suite-head"><span>06 // Brand Collaboration Support</span><span>Media Kits &amp; Pitch Assets</span></div>
+            <h2>Brand Collaboration Support</h2>
+            <p class="suite-desc">Interactive or PDF media kits, sponsor pitch decks, rate-card architecture, and Notion/Airtable outreach trackers. (Design &amp; tooling only—we never guarantee third-party sponsorships.)</p>
+            <div class="problem-box"><strong>Problem Addressed:</strong> Organizes unstructured outreach into polished presentation materials and clean partner tracking.</div>
+            <div class="spec-grid">
+              <div class="mini-box">
+                <small>Deliverables</small>
+                <ul>
+                  <li>Interactive or PDF media kit</li>
+                  <li>Rate-card &amp; pitch deck template</li>
+                  <li>Notion / Airtable outreach tracker</li>
+                </ul>
+              </div>
+              <div class="mini-box">
+                <small>Relevant Platforms</small>
+                <p>Web Media Kit, Figma / PDF, YouTube Data API (owner stats), Notion / Airtable.</p>
+              </div>
+            </div>
+            <a class="cta-pill" href="contact.html?service=Brand%20Collaboration%20Support">Inquire About Media Kits →</a>
+          </div>
+          <div class="visual-box" aria-hidden="true">
+            <span class="mono" style="font-size:11px;color:var(--lime)">// HONEST PARTNERSHIP KIT</span>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="padding:10px 12px;border-radius:8px;background:#090b0f;border:1px solid var(--border);font-size:12px;">01. Verified Channel Overview</div>
+              <div style="padding:10px 12px;border-radius:8px;background:#090b0f;border:1px solid var(--border);font-size:12px;">02. Sponsorship Tiers &amp; Usage Rights</div>
+              <div style="padding:10px 12px;border-radius:8px;background:#17200d;border:1px solid var(--lime-border);font-size:12px;color:var(--lime);">03. Creative Tooling Only · Zero False Guarantees</div>
+            </div>
+            <span class="mono" style="font-size:11px;color:var(--muted)">Uses your real verified channel analytics</span>
+          </div>
+        </article>
+
+        <!-- 07 -->
+        <article class="suite-card tilt-card reveal" data-cat="ai" id="suite-07">
+          <div>
+            <div class="suite-head"><span>07 // Custom AI-Powered Digital Solutions</span><span>Bespoke Systems</span></div>
+            <h2>Custom AI-Powered Digital Solutions</h2>
+            <p class="suite-desc">Internal knowledge search utilities, bespoke web apps, content-prep tools, and official API bridges engineered cleanly around your team's permissions.</p>
+            <div class="problem-box"><strong>Problem Addressed:</strong> Solves custom workflow challenges where off-the-shelf SaaS tools don't fit your rules.</div>
+            <div class="spec-grid">
+              <div class="mini-box">
+                <small>Deliverables</small>
+                <ul>
+                  <li>Technical feasibility spec first</li>
+                  <li>Custom frontend + API integration</li>
+                  <li>Full repo &amp; setup docs</li>
+                </ul>
+              </div>
+              <div class="mini-box">
+                <small>Relevant Platforms</small>
+                <p>Web Apps, OpenAI &amp; Anthropic APIs, Vector Stores, Official Platform APIs.</p>
+              </div>
+            </div>
+            <a class="cta-pill" href="contact.html?service=Custom%20AI-Powered%20Digital%20Solutions">Scope Custom Tool →</a>
+          </div>
+          <div class="visual-box">
+            <span class="mono" style="font-size:11px;color:var(--lime)">// LIVE SCOPE PREVIEW (CLICK TO SWITCH)</span>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;" id="sim-tabs">
+              <button class="pill-btn active" data-sim="0" type="button">Docs Search</button>
+              <button class="pill-btn" data-sim="1" type="button">API Bridge</button>
+              <button class="pill-btn" data-sim="2" type="button">Content Prep</button>
+            </div>
+            <div class="mono" id="sim-out" style="padding:12px;border-radius:10px;background:#07080a;border:1px solid var(--border);font-size:11.5px;line-height:1.6;color:var(--ink);">
+              &gt; TOOL: Internal Docs Concierge<br />
+              &gt; ACCESS: Role-scoped web interface<br />
+              &gt; GUARDRAIL: Cites source pages; refuses guesses.
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE OFFICIAL API FEASIBILITY CHECKER -->
+    <section class="container section-pad">
+      <div class="glass-panel reveal">
+        <span class="op-badge"><span class="op-dot"></span>Capability Accuracy Tool</span>
+        <h2 class="disp" style="font-size:clamp(30px,3.6vw,50px);margin:14px 0 8px;">
+          OFFICIAL APIs &amp; <span class="serif-italic" style="color:var(--lime);text-transform:none;">PERMISSIONS</span>
+        </h2>
+        <p style="color:var(--muted);max-width:66ch;margin:0;">
+          Select a platform below to inspect exact official API requirements. We never simulate unconnected platforms, bypass rate limits, or promise universal auto-DM handling.
+        </p>
+
+        <div class="api-tool">
+          <div class="api-tab-list" role="tablist" aria-label="Platform API Requirements">
+            <button class="api-tab" data-api="ig" role="tab" aria-selected="true" type="button"><span>Instagram Official API</span><span>→</span></button>
+            <button class="api-tab" data-api="wa" role="tab" aria-selected="false" type="button"><span>WhatsApp Business Platform</span><span>→</span></button>
+            <button class="api-tab" data-api="yt" role="tab" aria-selected="false" type="button"><span>YouTube Data API v3</span><span>→</span></button>
+            <button class="api-tab" data-api="dc" role="tab" aria-selected="false" type="button"><span>Discord Bot API &amp; OAuth2</span><span>→</span></button>
+          </div>
+
+          <div class="api-output" id="api-output">
+            <div>
+              <span class="op-badge" style="margin-bottom:12px;">Meta Graph &amp; Messaging API</span>
+              <h3>Instagram Official Integration</h3>
+              <ul style="margin-top:12px;">
+                <li>Requires an Instagram Professional (Business or Creator) account linked to a Facebook Page.</li>
+                <li>Requires explicit OAuth login and Meta App Review for live multi-user permissions.</li>
+                <li>Automated messaging applies strictly to permitted comment/DM webhooks—no unofficial scraping or personal-account automation.</li>
+              </ul>
+            </div>
+            <a class="cta-pill" style="align-self:flex-start;" href="contact.html">Discuss Permitted Integration →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <a class="brand-link" href="index.html">
+          <img class="brand-mark" src="assets/images/opareex-mark.svg" alt="Opareex Logo" />
+          <span class="brand-name">OPAREEX</span>
+        </a>
+        <p style="color:var(--muted);font-size:14px;max-width:34ch;margin:14px 0 16px;">
+          Independent Creative, Web &amp; AI Automation Studio crafting websites, motion content, and official-API systems.
+        </p>
+        <a class="mono" style="color:var(--lime);font-size:13.5px;" href="mailto:opareexinfo@gmail.com">opareexinfo@gmail.com ↗</a>
+      </div>
+      <div>
+        <span class="footer-title">Services</span>
+        <div class="footer-links">
+          <a href="#suite-01">AI &amp; Workflow Automation</a>
+          <a href="#suite-02">Customer Support &amp; Messaging</a>
+          <a href="#suite-03">Website &amp; Landing Pages</a>
+          <a href="#suite-04">Video Editing &amp; Repurposing</a>
+          <a href="#suite-05">Social Media Design</a>
+          <a href="#suite-06">Brand Collaboration Support</a>
+          <a href="#suite-07">Custom AI Solutions</a>
+        </div>
+      </div>
+      <div>
+        <span class="footer-title">Pages</span>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="work.html">Work</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <span class="footer-title">Social</span>
+        <div class="footer-links">
+          <a href="https://facebook.com/opareex" target="_blank" rel="noopener noreferrer">Facebook: @opareex</a>
+          <a href="https://instagram.com/oparexx" target="_blank" rel="noopener noreferrer">Instagram: @oparexx</a>
+          <a href="mailto:opareexinfo@gmail.com">Gmail: opareexinfo@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 OPAREEX STUDIO. ALL RIGHTS RESERVED.</span>
+      <span>HTTPS://OPAREEX.NETLIFY.APP</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/opareex-core.js"></script>
+  <script>
+    // 1. Stride-Style 3D Card Flip
+    const flipCard = document.getElementById('stride-flip-card');
+    const flipBtn = document.getElementById('flip-trigger');
+    function toggleFlip() { flipCard && flipCard.classList.toggle('is-flipped'); }
+    if (flipCard) {
+      flipCard.addEventListener('click', toggleFlip);
+      flipCard.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFlip(); }
+      });
+    }
+    if (flipBtn) flipBtn.addEventListener('click', toggleFlip);
+
+    // 2. Service Filter Pills
+    const filterBtns = document.querySelectorAll('#srv-filters .pill-btn');
+    const suiteCards = document.querySelectorAll('#suites-list .suite-card');
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.cat;
+        filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        suiteCards.forEach((c) => {
+          c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+        });
+      });
+    });
+
+    // 3. Suite 07 AI Scope Simulator
+    const simTabs = document.querySelectorAll('#sim-tabs .pill-btn');
+    const simOut = document.getElementById('sim-out');
+    const sims = [
+      '&gt; TOOL: Internal Docs Concierge<br />&gt; ACCESS: Role-scoped web interface<br />&gt; GUARDRAIL: Cites source pages; refuses guesses.',
+      '&gt; TOOL: Official API Webhook Bridge<br />&gt; ACCESS: Owner-authorized OAuth2 credentials<br />&gt; GUARDRAIL: Schema checks + failure alerts.',
+      '&gt; TOOL: Creator Content-Prep Assistant<br />&gt; ACCESS: Transcript -&gt; structured outlines &amp; Notion sync<br />&gt; GUARDRAIL: Human editor approves every draft.'
+    ];
+    simTabs.forEach((t) => {
+      t.addEventListener('click', () => {
+        simTabs.forEach((x) => x.classList.toggle('active', x === t));
+        simOut.innerHTML = sims[Number(t.dataset.sim)];
+      });
+    });
+
+    // 4. Official API Feasibility Explorer
+    const apiTabs = document.querySelectorAll('.api-tab');
+    const apiOut = document.getElementById('api-output');
+    const apiSpecs = {
+      ig: {
+        badge: 'Meta Graph & Messaging API',
+        title: 'Instagram Official Integration',
+        points: [
+          'Requires an Instagram Professional (Business or Creator) account linked to a Facebook Page.',
+          'Requires explicit OAuth login and Meta App Review for live multi-user permissions.',
+          'Automated replies operate only within permitted comment/DM webhooks—zero unofficial scraping.'
+        ]
+      },
+      wa: {
+        badge: 'WhatsApp Business Platform',
+        title: 'WhatsApp Official Cloud API',
+        points: [
+          'Connects via Meta WhatsApp Cloud API or an approved Business Solution Provider (BSP).',
+          'Messages sent outside the 24-hour customer service window require Meta-approved message templates.',
+          'Business verification and display-name approval are required for production scaling.'
+        ]
+      },
+      yt: {
+        badge: 'Google Cloud // YouTube Data API v3',
+        title: 'YouTube Official Integration',
+        points: [
+          'Channel analytics sync and metadata prep operate via Google OAuth 2.0 consent.',
+          'Subject to daily YouTube Data API unit quotas and Google verification for sensitive scopes.',
+          'Never bypasses YouTube terms or automates spam comments.'
+        ]
+      },
+      dc: {
+        badge: 'Discord Developer Portal',
+        title: 'Discord Official Bot & OAuth2',
+        points: [
+          'Runs via server-authorized bots, slash commands, and webhooks configured by a server admin.',
+          'Message Content or Server Members intents require Discord approval for verified bots over 100 servers.',
+          'Clean role-scoped support ticket channels and human moderator escalations.'
+        ]
+      }
+    };
+    apiTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const d = apiSpecs[tab.dataset.api];
+        apiTabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+        apiOut.innerHTML = `
+          <div>
+            <span class="op-badge" style="margin-bottom:12px;">${d.badge}</span>
+            <h3>${d.title}</h3>
+            <ul style="margin-top:12px;">${d.points.map((p) => `<li>${p}</li>`).join('')}</ul>
+          </div>
+          <a class="cta-pill" style="align-self:flex-start;" href="contact.html">Discuss Permitted Integration →</a>
+        `;
+      });
+    });
+  </script>
+</body>
+</html>

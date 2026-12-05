@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>404 — Page Not Found | Opareex Studio</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/opareex-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/opareex.css" />
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="op-cursor-dot" id="op-cursor-dot" aria-hidden="true"></div>
+  <div class="op-cursor-ring" id="op-cursor-ring" aria-hidden="true"></div>
+  <canvas id="op-ambient-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <a class="brand-link" href="index.html" aria-label="Opareex Home">
+      <img class="brand-mark" src="assets/images/opareex-mark.svg" alt="Opareex Logo" />
+      <span class="brand-name">OPAREEX</span>
+    </a>
+    <a class="cta-pill" href="contact.html">Let’s Work Together →</a>
+  </header>
+
+  <main style="position:relative;z-index:2;min-height:calc(100vh - 120px);display:grid;place-items:center;padding:120px var(--pad) 60px;text-align:center;">
+    <div style="max-width:640px;display:flex;flex-direction:column;align-items:center;gap:18px;">
+      <span class="op-badge"><span class="op-dot"></span>Error 404 // Route Not Found</span>
+      <h1 class="disp" style="font-size:clamp(48px,8vw,104px);margin:0;">
+        PAGE NOT <span class="serif-italic" style="color:var(--lime);text-transform:none;">Found.</span>
+      </h1>
+      <p style="color:var(--muted);font-size:17px;margin:0;">
+        The page you requested may have moved. Jump back into the studio pages below.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px;">
+        <a class="cta-pill" href="index.html">Back to Home →</a>
+        <a class="outline-pill" href="services.html">Explore Services</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" style="margin-top:0;">
+    <div class="footer-bottom" style="border-top:0;padding-top:0;width:100%;">
+      <span>© 2026 OPAREEX STUDIO. ALL RIGHTS RESERVED.</span>
+      <a href="mailto:opareexinfo@gmail.com" style="color:var(--lime);">opareexinfo@gmail.com</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/opareex-core.js"></script>
+</body>
+</html>

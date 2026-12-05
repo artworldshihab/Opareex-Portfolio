@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>About — Opareex | Creative, Web &amp; AI Automation Studio</title>
+  <meta name="description" content="Learn about Opareex: our story, mission, vision, working philosophy, quality &amp; communication standards, and interactive 3D studio values sphere." />
+  <link rel="canonical" href="https://opareex.netlify.app/about.html" />
+  <meta property="og:site_name" content="Opareex" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="About — Opareex Studio" />
+  <meta property="og:description" content="Our story, mission, vision, working philosophy, and transparent engineering standards." />
+  <meta property="og:url" content="https://opareex.netlify.app/about.html" />
+  <meta property="og:image" content="https://opareex.netlify.app/assets/images/opareex-mark.svg" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/opareex-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/opareex.css" />
+
+  <style>
+    /* Ethan Vale-Inspired 3D Fibonacci Sphere Hero */
+    .sphere-hero {
+      position: relative;
+      z-index: 2;
+      height: clamp(500px, 76svh, 760px);
+      padding-top: 76px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .sphere-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      perspective: var(--persp, 1100px);
+      perspective-origin: 50% 50%;
+      overflow: hidden;
+      touch-action: pan-y;
+      cursor: grab;
+      --hw: min(62vw, 620px);
+    }
+    .sphere-stage.grabbing { cursor: grabbing; }
+    #world {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    #orb {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+    }
+    #headline {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--hw);
+      margin-left: calc(var(--hw) / -2);
+      text-align: center;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(24px, 3.6vw, 54px);
+      line-height: 1.02;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      text-shadow: 0 4px 36px rgba(0, 0, 0, 0.78);
+      pointer-events: none;
+      user-select: none;
+    }
+    #headline .inner {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      transform: translateY(-50%);
+    }
+    #headline .serif-italic { color: var(--lime); font-size: 1.15em; }
+
+    .sphere-card {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #101216;
+      border: 1px solid rgba(201, 243, 0, 0.25);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      backface-visibility: visible;
+    }
+    .sphere-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.9;
+    }
+    .sphere-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, var(--d, 0));
+      pointer-events: none;
+    }
+    .sphere-card-label {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      z-index: 2;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(7, 8, 10, 0.85);
+      border: 1px solid var(--lime-border);
+      font-family: 'DM Mono', monospace;
+      font-size: 9.5px;
+      color: var(--lime);
+      text-transform: uppercase;
+    }
+
+    .sphere-cue {
+      position: absolute;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(7, 8, 10, 0.8);
+      border: 1px solid var(--border);
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    /* Story, Mission, Vision & Standards */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .mv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .mv-box {
+      padding: 20px;
+      border-radius: 16px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+    }
+    .mv-box small {
+      display: block;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--lime);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .mv-box p { margin: 0; font-size: 14.5px; color: var(--muted); }
+
+    .standards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 26px;
+    }
+    .std-card {
+      padding: 22px;
+      border-radius: 18px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .std-card span { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--lime); }
+    .std-card strong { font-size: 17px; }
+    .std-card p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    /* Interactive Process Tabs */
+    .proc-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .pill-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    .pill-btn[aria-selected="true"] { background: var(--lime); color: var(--lime-ink); border-color: var(--lime); font-weight: 700; }
+    .proc-panel {
+      padding: 28px;
+      border-radius: 20px;
+      background: var(--surface-solid);
+      border: 1px solid var(--lime-border);
+    }
+    .proc-panel h3 { font-family: 'Archivo Black', sans-serif; font-size: 24px; margin: 0 0 8px; }
+    .proc-panel p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+    .proc-panel ul { margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.75; }
+
+    @media (max-width: 960px) {
+      .story-grid, .mv-grid { grid-template-columns: 1fr; }
+      .standards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .sphere-stage { --hw: min(86vw, 340px); }
+      .standards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="op-cursor-dot" id="op-cursor-dot" aria-hidden="true"></div>
+  <div class="op-cursor-ring" id="op-cursor-ring" aria-hidden="true"></div>
+  <canvas id="op-ambient-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <a class="brand-link" href="index.html" aria-label="Opareex Home">
+      <img class="brand-mark" src="assets/images/opareex-mark.svg" alt="Opareex Logo" />
+      <span class="brand-name">OPAREEX</span>
+      <span class="brand-sub">creative, web &amp; AI studio</span>
+    </a>
+    <nav class="nav-pill-bar" aria-label="Main navigation">
+      <a href="index.html" data-scramble>Home</a>
+      <a href="services.html" data-scramble>Services</a>
+      <a href="work.html" data-scramble>Work</a>
+      <a href="about.html" aria-current="page" data-scramble>About</a>
+      <a href="contact.html" data-scramble>Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="cta-pill desktop-only" href="contact.html">Let’s Work Together →</a>
+      <button class="burger-btn" id="burger-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <button class="drawer-close" id="drawer-close" type="button" aria-label="Close menu">✕</button>
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="work.html">Work</a>
+    <a href="about.html" aria-current="page">About</a>
+    <a href="contact.html">Let’s Work Together</a>
+  </div>
+
+  <main>
+    <!-- ETHAN VALE-INSPIRED 3D FIBONACCI SPHERE -->
+    <section class="sphere-hero" aria-label="Interactive 3D Opareex Studio Sphere">
+      <div class="sphere-stage" id="sphere-stage" data-cursor-label="DRAG">
+        <div id="world">
+          <div id="orb"></div>
+          <h1 id="headline"><span class="inner">ENGINEERED<br /><span class="serif-italic">With Restraint</span></span></h1>
+        </div>
+        <div class="sphere-cue">Drag to rotate 3D sphere</div>
+      </div>
+    </section>
+
+    <!-- STORY, MISSION, VISION & PHILOSOPHY -->
+    <section class="container section-pad">
+      <div class="story-grid reveal">
+        <div class="glass-panel">
+          <span class="op-badge"><span class="op-dot"></span>Our Story</span>
+          <h2 class="disp" style="font-size:clamp(30px,3.6vw,50px);margin:14px 0 16px;">
+            CREATIVE CRAFT MEETS <span class="serif-italic" style="color:var(--lime);text-transform:none;">SYSTEMS.</span>
+          </h2>
+          <p style="font-size:16px;color:var(--muted);margin:0 0 14px;">
+            Most businesses are forced to split their digital presence across disconnected agencies, generic template builders, and brittle automation scripts. Great design loses power without dependable engineering—and automation fails when built without thoughtful UX or realistic API rules.
+          </p>
+          <p style="font-size:15.5px;color:var(--muted);margin:0;">
+            Opareex was built as a lean, transparent studio where web engineering, motion &amp; social creative, and official-API AI workflows operate under one uncompromising standard. You talk directly with the makers executing your project.
+          </p>
+
+          <div class="mv-grid">
+            <div class="mv-box">
+              <small>Mission</small>
+              <p>Deliver high-craft websites, cohesive visual media, and practical AI automations with honest boundaries and zero agency bloat.</p>
+            </div>
+            <div class="mv-box">
+              <small>Vision</small>
+              <p>Be the go-to independent creative-technical partner for founders and creators building durable digital systems.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:22px;">
+          <div style="text-align:center;padding:16px 0;">
+            <img src="assets/images/opareex-mark.svg" alt="Opareex Emblem" style="width:92px;height:92px;margin:0 auto 18px;" />
+            <h3 class="disp" style="font-size:28px;margin:0 0 10px;">WORKING PHILOSOPHY</h3>
+            <p class="serif-italic" style="font-size:24px;color:var(--lime);margin:0;">
+              “Good work feels effortless to the user and stays maintainable for the owner.”
+            </p>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:18px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--muted);" class="mono">
+            <div style="display:flex;justify-content:space-between;"><span>EMAIL</span><a href="mailto:opareexinfo@gmail.com" style="color:var(--lime);">opareexinfo@gmail.com</a></div>
+            <div style="display:flex;justify-content:space-between;"><span>FACEBOOK</span><a href="https://facebook.com/opareex" target="_blank" rel="noopener noreferrer" style="color:var(--ink);">@opareex</a></div>
+            <div style="display:flex;justify-content:space-between;"><span>INSTAGRAM</span><a href="https://instagram.com/oparexx" target="_blank" rel="noopener noreferrer" style="color:var(--ink);">@oparexx</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUALITY & COMMUNICATION STANDARDS -->
+    <section class="container section-pad" style="padding-top:0;">
+      <div class="reveal">
+        <span class="op-badge"><span class="op-dot"></span>Quality &amp; Transparency</span>
+        <h2 class="disp" style="font-size:clamp(30px,3.6vw,50px);margin:14px 0 0;">
+          HONEST <span class="serif-italic" style="color:var(--lime);text-transform:none;">STANDARDS</span>
+        </h2>
+      </div>
+
+      <div class="standards-grid reveal">
+        <div class="std-card tilt-card">
+          <span>01 // COMMUNICATION</span>
+          <strong>24h Response Target</strong>
+          <p>Direct updates from the builder working on your files—never hiding technical limits or delays.</p>
+        </div>
+        <div class="std-card tilt-card">
+          <span>02 // OWNERSHIP</span>
+          <strong>100% Client IP</strong>
+          <p>Complete handover of source code, Figma templates, and final media exports upon completion.</p>
+        </div>
+        <div class="std-card tilt-card">
+          <span>03 // WARRANTY</span>
+          <strong>14-Day Defect Support</strong>
+          <p>Zero-cost bug fixes and layout/logic adjustments for 14 calendar days after launch.</p>
+        </div>
+        <div class="std-card tilt-card">
+          <span>04 // COMPLIANCE</span>
+          <strong>Official APIs Only</strong>
+          <p>Instagram, WhatsApp, YouTube, and Discord workflows strictly respect official OAuth and App Review rules.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-STEP PROCESS -->
+    <section class="container section-pad" style="padding-top:0;">
+      <div class="glass-panel reveal">
+        <span class="op-badge"><span class="op-dot"></span>Process</span>
+        <h2 class="disp" style="font-size:clamp(28px,3.2vw,44px);margin:14px 0 22px;">
+          FOUR STEPS FROM <span class="serif-italic" style="color:var(--lime);text-transform:none;">BRIEF TO LAUNCH</span>
+        </h2>
+
+        <div class="proc-tabs" id="proc-tabs" role="tablist" aria-label="Execution steps">
+          <button class="pill-btn" data-s="0" role="tab" aria-selected="true" type="button">01. Discover</button>
+          <button class="pill-btn" data-s="1" role="tab" aria-selected="false" type="button">02. Create</button>
+          <button class="pill-btn" data-s="2" role="tab" aria-selected="false" type="button">03. Refine</button>
+          <button class="pill-btn" data-s="3" role="tab" aria-selected="false" type="button">04. Deliver</button>
+        </div>
+        <div class="proc-panel" id="proc-panel">
+          <h3>01. Discover &amp; Feasibility</h3>
+          <p>We review your project goals, audit existing tools, and verify official API permissions before starting the build.</p>
+          <ul>
+            <li>Clear deliverable &amp; timeline alignment</li>
+            <li>Platform permission &amp; OAuth feasibility check</li>
+            <li>No exaggerated outcomes or hidden fees</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="container section-pad" style="padding-top:0;">
+      <div class="glass-panel reveal" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;">
+        <h2 class="disp" style="font-size:clamp(34px,4.5vw,64px);margin:0;">READY TO BUILD <span class="serif-italic" style="color:var(--lime);text-transform:none;">TOGETHER?</span></h2>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
+          <a class="cta-pill" href="contact.html">Let’s Work Together →</a>
+          <a class="outline-pill" href="services.html">Explore Services</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <a class="brand-link" href="index.html">
+          <img class="brand-mark" src="assets/images/opareex-mark.svg" alt="Opareex Logo" />
+          <span class="brand-name">OPAREEX</span>
+        </a>
+        <p style="color:var(--muted);font-size:14px;max-width:34ch;margin:14px 0 16px;">
+          Independent Creative, Web &amp; AI Automation Studio crafting websites, motion content, and official-API systems.
+        </p>
+        <a class="mono" style="color:var(--lime);font-size:13.5px;" href="mailto:opareexinfo@gmail.com">opareexinfo@gmail.com ↗</a>
+      </div>
+      <div>
+        <span class="footer-title">Services</span>
+        <div class="footer-links">
+          <a href="services.html#suite-01">AI &amp; Workflow Automation</a>
+          <a href="services.html#suite-02">Customer Support &amp; Messaging</a>
+          <a href="services.html#suite-03">Website &amp; Landing Pages</a>
+          <a href="services.html#suite-04">Video Editing &amp; Repurposing</a>
+          <a href="services.html#suite-05">Social Media Design</a>
+          <a href="services.html#suite-06">Brand Collaboration Support</a>
+          <a href="services.html#suite-07">Custom AI Solutions</a>
+        </div>
+      </div>
+      <div>
+        <span class="footer-title">Pages</span>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="work.html">Work</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <span class="footer-title">Social</span>
+        <div class="footer-links">
+          <a href="https://facebook.com/opareex" target="_blank" rel="noopener noreferrer">Facebook: @opareex</a>
+          <a href="https://instagram.com/oparexx" target="_blank" rel="noopener noreferrer">Instagram: @oparexx</a>
+          <a href="mailto:opareexinfo@gmail.com">Gmail: opareexinfo@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 OPAREEX STUDIO. ALL RIGHTS RESERVED.</span>
+      <span>HTTPS://OPAREEX.NETLIFY.APP</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/opareex-core.js"></script>
+  <script>
+    // 1. Ethan Vale-Inspired Interactive 3D Fibonacci Sphere
+    (function initSphere() {
+      const stage = document.getElementById('sphere-stage');
+      const world = document.getElementById('world');
+      const orb = document.getElementById('orb');
+      const headline = document.getElementById('headline');
+      if (!stage || !world || !orb || !headline) return;
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const CARDS = [
+        { tag: 'WEB CRAFT', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_bc9dcc9e-09cd-4e45-9072-8d19420c45ac.png&w=600&q=80' },
+        { tag: 'AI SYSTEMS', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_9e7421de-5902-47f8-81a3-d02392c68fb0.png&w=600&q=80' },
+        { tag: 'MOTION', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115844_e3917370-94ca-4fde-b231-938c6630c739.png&w=600&q=80' },
+        { tag: 'TYPE', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115844_481db69e-e141-4bb7-869c-4d56cd1a609a.png&w=600&q=80' },
+        { tag: 'AUTOMATION', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115844_68bb6bd9-4c0b-4fa9-b6ae-e521d48fabeb.png&w=600&q=80' },
+        { tag: 'MEDIA KIT', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_d2d9b7b9-4f9b-417d-92f4-3cac1fc68881.png&w=600&q=80' },
+        { tag: 'NEBULA UI', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115952_fa09b8fe-2f53-4d81-9284-5d78071532bd.png&w=600&q=80' }
+      ];
+
+      const N = 14;
+      const GA = Math.PI * (3 - Math.sqrt(5));
+      const nodes = [];
+
+      for (let i = 0; i < N; i++) {
+        const y = 1 - (i / (N - 1)) * 2;
+        const rad = Math.sqrt(Math.max(0, 1 - y * y));
+        const theta = i * GA;
+        const x = Math.cos(theta) * rad;
+        const z = Math.sin(theta) * rad;
+        const lat = Math.asin(y) * (180 / Math.PI);
+        const lon = Math.atan2(x, z) * (180 / Math.PI);
+
+        const c = CARDS[i % CARDS.length];
+        const el = document.createElement('div');
+        el.className = 'sphere-card';
+        el.innerHTML = `<img crossorigin="anonymous" src="${c.img}" alt="${c.tag}" onerror="this.style.opacity='0.2'" /><span class="sphere-card-label">${c.tag}</span>`;
+        orb.appendChild(el);
+        nodes.push({ el, x, y, z, lat, lon });
+      }
+
+      let R = 260, persp = 1100;
+      function layoutSphere() {
+        const w = stage.clientWidth;
+        const h = stage.clientHeight;
+        persp = w <= 380 ? 620 : w <= 640 ? 780 : 1100;
+        stage.style.setProperty('--persp', persp + 'px');
+        R = Math.max(130, Math.min(340, h * 0.43, w * 0.45));
+        const cw = Math.round(Math.max(78, R * 0.46));
+        const ch = Math.round(cw / 1.42);
+        nodes.forEach((n) => {
+          n.el.style.width = cw + 'px';
+          n.el.style.height = ch + 'px';
+          n.el.style.marginLeft = -cw / 2 + 'px';
+          n.el.style.marginTop = -ch / 2 + 'px';
+          n.el.style.transform = `translate3d(${n.x * R}px, ${-n.y * R}px, ${n.z * R}px) rotateY(${n.lon}deg) rotateX(${n.lat}deg)`;
+        });
+      }
+      layoutSphere();
+      window.addEventListener('resize', layoutSphere, { passive: true });
+
+      let dragX = 0, dragY = 0, velX = 0, velY = 0;
+      let dragging = false, startX = 0, startY = 0, lastX = 0, lastY = 0, touchDecided = false;
+
+      stage.addEventListener('pointerdown', (e) => {
+        startX = lastX = e.clientX;
+        startY = lastY = e.clientY;
+        touchDecided = e.pointerType !== 'touch';
+        if (touchDecided) {
+          dragging = true;
+          stage.classList.add('grabbing');
+          stage.setPointerCapture(e.pointerId);
+        }
+      });
+
+      stage.addEventListener('pointermove', (e) => {
+        const dxTotal = Math.abs(e.clientX - startX);
+        const dyTotal = Math.abs(e.clientY - startY);
+        if (!touchDecided && (dxTotal > 10 || dyTotal > 10)) {
+          if (dyTotal > dxTotal * 1.15) return; // let page scroll vertically
+          touchDecided = true;
+          dragging = true;
+          stage.setPointerCapture(e.pointerId);
+        }
+        if (!dragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        velX = dx * 0.14;
+        velY = -dy * 0.14;
+        dragX += velX;
+        dragY = Math.max(-28, Math.min(28, dragY + velY));
+      });
+
+      function endDrag() {
+        dragging = false;
+        stage.classList.remove('grabbing');
+      }
+      stage.addEventListener('pointerup', endDrag);
+      stage.addEventListener('pointercancel', endDrag);
+
+      let prev = performance.now();
+      function loop(now) {
+        requestAnimationFrame(loop);
+        const dt = Math.min((now - prev) / 1000, 0.05);
+        prev = now;
+
+        if (!dragging && !reducedMotion) {
+          dragX += velX + 4.5 * dt; // subtle slow drift when idle
+          dragY = Math.max(-28, Math.min(28, dragY + velY));
+          velX *= Math.pow(0.92, dt * 60);
+          velY *= Math.pow(0.92, dt * 60);
+        }
+
+        const sx = -4 + dragY;
+        const sy = dragX;
+        world.style.transform = `translateZ(0px) rotateY(${sy}deg) rotateX(${sx}deg)`;
+        // Keep headline square and dead-center inside the rotating sphere
+        headline.style.transform = `rotateX(${-sx}deg) rotateY(${-sy}deg) translateZ(${R * 0.62}px)`;
+
+        // Depth shading per card
+        const radX = sx * (Math.PI / 180);
+        const radY = sy * (Math.PI / 180);
+        const cosX = Math.cos(radX), sinX = Math.sin(radX);
+        const cosY = Math.cos(radY), sinY = Math.sin(radY);
+        nodes.forEach((n) => {
+          const z1 = -n.x * sinY + n.z * cosY;
+          const zf = -(-n.y) * sinX + z1 * cosX;
+          const base = 0.14 + 0.86 * Math.pow((zf + 1) * 0.5, 0.85);
+          n.el.style.setProperty('--d', (1 - base).toFixed(2));
+        });
+      }
+      requestAnimationFrame(loop);
+    })();
+
+    // 2. 4-Step Process Tabs
+    const procTabs = document.querySelectorAll('#proc-tabs .pill-btn');
+    const procPanel = document.getElementById('proc-panel');
+    const procData = [
+      {
+        title: '01. Discover & Feasibility',
+        desc: 'We review your project goals, audit existing tools, and verify official API permissions before starting the build.',
+        bullets: ['Clear deliverable & timeline alignment', 'Platform permission & OAuth feasibility check', 'No exaggerated outcomes or hidden fees']
+      },
+      {
+        title: '02. Create & Engineer',
+        desc: 'Focused design, video editing, and coding sprints—collaborating directly with the makers building your product.',
+        bullets: ['Bespoke UI & typographic systems', 'Clean HTML5/CSS/JS or n8n/Make workflows', 'Regular milestone previews']
+      },
+      {
+        title: '03. Refine & QA',
+        desc: 'Thorough testing across desktop and mobile viewports, accessibility checks, validation, and edge-case handling.',
+        bullets: ['Desktop & mobile layout verification', 'Form validation & fallback paths', '120fps motion & polish pass']
+      },
+      {
+        title: '04. Deliver & Support',
+        desc: 'Clean production launch with full source ownership, walkthrough documentation, and 14 days of defect support.',
+        bullets: ['Full repository & Figma asset transfer', 'Loom documentation & setup guide', '14-day post-launch defect support']
+      }
+    ];
+    procTabs.forEach((t) => {
+      t.addEventListener('click', () => {
+        const d = procData[Number(t.dataset.s)];
+        procTabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+        procPanel.innerHTML = `<h3>${d.title}</h3><p>${d.desc}</p><ul>${d.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>`;
+      });
+    });
+  </script>
+</body>
+</html>
