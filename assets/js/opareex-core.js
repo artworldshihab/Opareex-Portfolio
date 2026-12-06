@@ -1,11 +1,58 @@
 /* ==========================================================================
-   OPAREEX CORE — 120FPS CURSOR, AMBIENT PARTICLES, SCRAMBLE & MAGNETIC TILT
+   OPAREEX CORE — CONFIG HYDRATION, 120FPS CURSOR, AMBIENT PARTICLES & UX
    ========================================================================== */
 (function () {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(pointer: fine)').matches;
 
-  // 1. Scroll Progress Bar
+  function applySiteConfig(cfg) {
+    if (!cfg) return;
+    window.OPAREEX_CONFIG = cfg;
+
+    const r = document.documentElement.style;
+    if (cfg.theme) {
+      if (cfg.theme.bg) r.setProperty('--bg', cfg.theme.bg);
+      if (cfg.theme.surfaceSolid) r.setProperty('--surface-solid', cfg.theme.surfaceSolid);
+      if (cfg.theme.ink) r.setProperty('--ink', cfg.theme.ink);
+      if (cfg.theme.accent) {
+        r.setProperty('--lime', cfg.theme.accent);
+        r.setProperty('--lime-border', cfg.theme.accent + '66');
+        r.setProperty('--lime-soft', cfg.theme.accent + '1c');
+      }
+      if (cfg.theme.accentInk) r.setProperty('--lime-ink', cfg.theme.accentInk);
+    }
+
+    document.querySelectorAll('[data-cfg]').forEach((el) => {
+      const path = el.getAttribute('data-cfg').split('.');
+      let val = cfg;
+      for (const k of path) val = val && val[k];
+      if (typeof val === 'string') el.textContent = val;
+    });
+
+    window.dispatchEvent(new CustomEvent('opareex:config', { detail: cfg }));
+  }
+
+  (async function loadConfig() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('preview') === '1') {
+      try {
+        const draft = sessionStorage.getItem('opareex_preview_config');
+        if (draft) {
+          applySiteConfig(JSON.parse(draft));
+          return;
+        }
+      } catch {}
+    }
+
+    try {
+      const res = await fetch('assets/data/site-config.json?v=' + Math.floor(Date.now() / 15000));
+      if (res.ok) {
+        const cfg = await res.json();
+        applySiteConfig(cfg);
+      }
+    } catch {}
+  })();
+
   const progressBar = document.getElementById('scroll-progress');
   function updateProgress() {
     if (!progressBar) return;
@@ -16,7 +63,6 @@
   window.addEventListener('scroll', updateProgress, { passive: true });
   updateProgress();
 
-  // 2. Mobile Drawer
   const burger = document.getElementById('burger-btn');
   const drawer = document.getElementById('mobile-drawer');
   const drawerClose = document.getElementById('drawer-close');
@@ -28,14 +74,9 @@
   }
   if (burger) burger.addEventListener('click', () => toggleDrawer(true));
   if (drawerClose) drawerClose.addEventListener('click', () => toggleDrawer(false));
-  if (drawer) {
-    drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => toggleDrawer(false)));
-  }
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') toggleDrawer(false);
-  });
+  if (drawer) drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => toggleDrawer(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleDrawer(false); });
 
-  // 3. Scroll Reveal Observer
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -49,7 +90,6 @@
   );
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-  // 4. Scramble Hover FX (Vektor Lab Inspired)
   const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   document.querySelectorAll('[data-scramble]').forEach((el) => {
     const orig = el.textContent;
@@ -72,7 +112,6 @@
     });
   });
 
-  // 5. 120fps Magnetic 3D Card Tilt
   if (finePointer && !reducedMotion) {
     document.querySelectorAll('.tilt-card').forEach((card) => {
       card.addEventListener('pointermove', (e) => {
@@ -87,20 +126,18 @@
     });
   }
 
-  // 6. 120fps Custom Cursor + Ambient Background Particles
   const dot = document.getElementById('op-cursor-dot');
   const ring = document.getElementById('op-cursor-ring');
   const canvas = document.getElementById('op-ambient-canvas');
   const ctx = canvas ? canvas.getContext('2d', { alpha: true }) : null;
 
-  let w = window.innerWidth;
-  let h = window.innerHeight;
-  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let w = window.innerWidth, h = window.innerHeight;
+  let dpr = Math.min(window.devicePixelRatio || 1, 1.75);
 
   function resize() {
     w = window.innerWidth;
     h = window.innerHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.75);
     if (canvas) {
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
@@ -109,25 +146,19 @@
   resize();
   window.addEventListener('resize', resize, { passive: true });
 
-  let targetX = w * 0.5;
-  let targetY = h * 0.5;
+  let targetX = w * 0.5, targetY = h * 0.5;
   let dotX = targetX, dotY = targetY;
   let ringX = targetX, ringY = targetY;
-
   window.OPAREEX_POINTER = { x: targetX, y: targetY, active: false };
 
   if (finePointer) {
-    window.addEventListener(
-      'pointermove',
-      (e) => {
-        targetX = e.clientX;
-        targetY = e.clientY;
-        window.OPAREEX_POINTER.x = targetX;
-        window.OPAREEX_POINTER.y = targetY;
-        window.OPAREEX_POINTER.active = true;
-      },
-      { passive: true }
-    );
+    window.addEventListener('pointermove', (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      window.OPAREEX_POINTER.x = targetX;
+      window.OPAREEX_POINTER.y = targetY;
+      window.OPAREEX_POINTER.active = true;
+    }, { passive: true });
 
     document.querySelectorAll('a, button, [role="button"], [data-cursor-label]').forEach((el) => {
       el.addEventListener('pointerenter', () => {
@@ -145,78 +176,47 @@
     });
   }
 
-  // Pre-allocated particles for 0 GC overhead
-  const COUNT = 64;
-  const px = new Float32Array(COUNT);
-  const py = new Float32Array(COUNT);
-  const pvx = new Float32Array(COUNT);
-  const pvy = new Float32Array(COUNT);
-  const pr = new Float32Array(COUNT);
-  const plime = new Uint8Array(COUNT);
-
+  const COUNT = 48;
+  const px = new Float32Array(COUNT), py = new Float32Array(COUNT);
+  const pvx = new Float32Array(COUNT), pvy = new Float32Array(COUNT);
+  const pr = new Float32Array(COUNT), plime = new Uint8Array(COUNT);
   for (let i = 0; i < COUNT; i++) {
-    px[i] = Math.random() * w;
-    py[i] = Math.random() * h;
-    pvx[i] = (Math.random() - 0.5) * 14;
-    pvy[i] = -8 - Math.random() * 16;
-    pr[i] = 0.9 + Math.random() * 1.9;
-    plime[i] = Math.random() > 0.45 ? 1 : 0;
+    px[i] = Math.random() * w; py[i] = Math.random() * h;
+    pvx[i] = (Math.random() - 0.5) * 14; pvy[i] = -8 - Math.random() * 14;
+    pr[i] = 0.9 + Math.random() * 1.7; plime[i] = Math.random() > 0.45 ? 1 : 0;
   }
 
   let last = performance.now();
   function loop(now) {
     requestAnimationFrame(loop);
+    if (document.hidden || reducedMotion) { last = now; return; }
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
 
-    if (!reducedMotion) {
-      const kDot = 1 - Math.exp(-34 * dt);
-      const kRing = 1 - Math.exp(-15 * dt);
-      dotX += (targetX - dotX) * kDot;
-      dotY += (targetY - dotY) * kDot;
-      ringX += (targetX - ringX) * kRing;
-      ringY += (targetY - ringY) * kRing;
+    const kDot = 1 - Math.exp(-34 * dt);
+    const kRing = 1 - Math.exp(-15 * dt);
+    dotX += (targetX - dotX) * kDot;
+    dotY += (targetY - dotY) * kDot;
+    ringX += (targetX - ringX) * kRing;
+    ringY += (targetY - ringY) * kRing;
 
-      if (finePointer && dot && ring) {
-        dot.style.transform = `translate3d(${dotX}px, ${dotY}px, 0)`;
-        ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
-      }
+    if (finePointer && dot && ring) {
+      dot.style.transform = `translate3d(${dotX}px, ${dotY}px, 0)`;
+      ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
     }
 
-    if (ctx && !reducedMotion) {
+    if (ctx) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
-
-      if (finePointer && window.OPAREEX_POINTER.active) {
-        const g = ctx.createRadialGradient(ringX, ringY, 0, ringX, ringY, 240);
-        g.addColorStop(0, 'rgba(201, 243, 0, 0.09)');
-        g.addColorStop(1, 'rgba(201, 243, 0, 0)');
-        ctx.fillStyle = g;
-        ctx.fillRect(ringX - 240, ringY - 240, 480, 480);
-      }
-
+      const accentHex = getComputedStyle(document.documentElement).getPropertyValue('--lime').trim() || '#c9f300';
       for (let i = 0; i < COUNT; i++) {
-        px[i] += pvx[i] * dt;
-        py[i] += pvy[i] * dt;
+        px[i] += pvx[i] * dt; py[i] += pvy[i] * dt;
         if (px[i] < -10) px[i] = w + 10;
         if (px[i] > w + 10) px[i] = -10;
         if (py[i] < -10) py[i] = h + 10;
-
-        let dxp = px[i], dyp = py[i];
-        if (finePointer) {
-          const dx = dxp - ringX;
-          const dy = dyp - ringY;
-          const d2 = dx * dx + dy * dy;
-          if (d2 < 25600 && d2 > 1) {
-            const dist = Math.sqrt(d2);
-            const push = (1 - dist / 160) * 20;
-            dxp += (dx / dist) * push;
-            dyp += (dy / dist) * push;
-          }
-        }
         ctx.beginPath();
-        ctx.arc(dxp, dyp, pr[i], 0, Math.PI * 2);
-        ctx.fillStyle = plime[i] ? 'rgba(201, 243, 0, 0.5)' : 'rgba(244, 243, 238, 0.24)';
+        ctx.arc(px[i], py[i], pr[i], 0, Math.PI * 2);
+        ctx.fillStyle = plime[i] ? accentHex + '77' : 'rgba(244, 243, 238, 0.22)';
         ctx.fill();
       }
     }
