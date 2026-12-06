@@ -32,7 +32,12 @@
   "hero": {
     "badge": "Opareex // Creative, Web & AI Automation Studio",
     "titleTop": "CRAFTING BOLD",
-    "morphWords": ["Websites", "AI Workflows", "Motion Reels", "Brand Systems"],
+    "morphWords": [
+      "Websites",
+      "AI Workflows",
+      "Motion Reels",
+      "Brand Systems"
+    ],
     "titleBottom": "PRACTICAL AI.",
     "lead": "Opareex helps founders, creators, and growing brands launch bespoke websites, cohesive visual media, and official-API automation workflows—built directly with the makers, zero agency fluff.",
     "primaryCta": "Let’s Work Together →",
@@ -44,7 +49,7 @@
       "category": "Video Editing",
       "aspect": "16:9",
       "type": "mp4",
-      "src": "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261116_131908_b6239896-c077-450c-ad91-575153973fcf.mp4",
+      "src": "https://youtu.be/koWgYSGVtCc?si=6wcMmTMYjuuNbXxN",
       "poster": "",
       "note": "Editable anytime inside OPAREEX CORE (admin.html) or site-config.json."
     },
