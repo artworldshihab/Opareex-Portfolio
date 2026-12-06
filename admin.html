@@ -4,63 +4,45 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OPAREEX CORE // 192.168.0.1 Control OS</title>
-  <meta name="robots" content="noindex, nofollow" />
-  <link rel="icon" type="image/svg+xml" href="assets/images/opareex-mark.svg" />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/opareex.css" />
   <style>
-    :root {
-      --adm-bg: #060709;
-      --adm-panel: #0d1015;
-      --adm-card: #131720;
-      --adm-ink: #f4f3ee;
-      --adm-muted: rgba(244, 243, 238, 0.68);
-      --adm-accent: #c9f300;
-      --adm-accent-ink: #101400;
-      --adm-border: rgba(244, 243, 238, 0.12);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--adm-bg); color: var(--adm-ink); font-family: 'DM Sans', sans-serif; min-height: 100vh; overflow-x: hidden; }
-    .mono { font-family: 'DM Mono', monospace; }
-    button, input { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-
-    /* Cybernetic UI Elements */
+    :root { --adm-bg: #060709; --adm-panel: #0d1015; --adm-card: #131720; --adm-ink: #f4f3ee; --adm-muted: #77899c; --adm-accent: #c9f300; }
+    body { background: var(--adm-bg); color: var(--adm-ink); font-family: 'DM Mono', monospace; }
+    .gate { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #060709; }
+    .gate-box { width: 360px; padding: 30px; background: var(--adm-panel); border: 1px solid rgba(201, 243, 0, 0.35); border-radius: 20px; }
+    .inp { width: 100%; padding: 12px; border-radius: 8px; background: #07080b; border: 1px solid #2a2d34; color: white; margin-top: 10px; }
+    .btn-lime { width: 100%; padding: 12px; background: var(--adm-accent); color: var(--adm-accent-ink); font-weight: 700; margin-top: 15px; border-radius: 8px; }
+    
     .workspace { display: grid; grid-template-columns: 240px 1fr 400px; gap: 20px; padding: 20px; max-width: 1600px; margin: 0 auto; }
-    .card { background: var(--adm-panel); border: 1px solid var(--adm-border); border-radius: 16px; padding: 20px; }
-    
-    /* Live Matrix Terminal */
-    .term-window { background: #07080b; border: 1px solid var(--adm-border); border-radius: 12px; padding: 15px; height: 300px; overflow-y: auto; font-family: 'DM Mono', monospace; font-size: 13px; margin-bottom: 15px; }
-    .ai-msg.user { color: var(--adm-accent); }
-    .ai-msg.bot { color: var(--adm-ink); }
-    
-    .inp { width: 100%; padding: 10px; border-radius: 8px; background: #0c0d10; border: 1px solid var(--adm-border); color: var(--adm-ink); }
-    .btn-lime { background: var(--adm-accent); color: var(--adm-accent-ink); padding: 10px 20px; border-radius: 999px; font-weight: 700; font-size: 13px; }
+    .card { background: var(--adm-panel); border: 1px solid #2a2d34; border-radius: 16px; padding: 20px; }
+    .ai-log { height: 350px; overflow-y: auto; background: #07080b; padding: 15px; border-radius: 8px; margin-bottom: 10px; }
+    .bot { color: var(--adm-accent); } .user { color: #8f66ff; }
   </style>
 </head>
 <body>
 
   <!-- Login Gate -->
-  <div class="gate" id="gate" style="position:fixed; inset:0; z-index:100; display:grid; place-items:center; background:#060709;">
-    <div class="gate-box" style="width:400px; padding:30px; background:var(--adm-panel); border:1px solid var(--adm-border); border-radius:20px;">
-      <h2 class="mono" style="color:var(--adm-accent); margin-bottom:15px;">ACCESS: OPAREEX CORE</h2>
+  <div class="gate" id="gate">
+    <div class="gate-box">
+      <h2 style="color:var(--adm-accent);">OPAREEX CORE LOGIN</h2>
       <input class="inp" id="login-pass" type="password" placeholder="Enter Admin Passcode..." />
-      <button class="btn-lime" id="login-btn" style="margin-top:15px;">Connect →</button>
+      <button class="btn-lime" id="login-btn">UNLOCK CONTROL OS →</button>
     </div>
   </div>
 
-  <div class="workspace">
-    <!-- Sidebar -->
+  <!-- Main Workspace -->
+  <main class="workspace" style="display:none;" id="main-ui">
     <aside class="sidebar card">
+      <h3 style="margin-bottom:15px;">ADMIN PANEL</h3>
       <button class="nav-tab active" data-tab="ai">AI Architect</button>
-      <button class="nav-tab" data-tab="engine">Engine & Theme</button>
-      <button class="nav-tab" data-tab="copy">Hero Copy</button>
+      <button class="nav-tab" data-tab="engine">Hero Settings</button>
+      <button class="nav-tab" data-tab="copy">Brand Copy</button>
     </aside>
 
-    <!-- Main Content -->
     <section class="main-pane card">
-      <div id="tab-ai" class="tab-view active">
-        <h2 class="mono">// AI ARCHITECT</h2>
-        <div class="term-window" id="ai-log">
-          <div class="ai-msg bot">Connected to Opareex Core OS. Ask me to change hero styles, theme, or add content.</div>
+      <div class="tab-view active" id="tab-ai">
+        <div class="ai-log" id="ai-log">
+          <div class="ai-msg bot">Connected. I am Opareex AI Architect. How can I transform your studio today?</div>
         </div>
         <form id="ai-form" style="display:flex; gap:10px;">
           <input class="inp" id="ai-input" placeholder="root@opareex:~#" />
@@ -69,46 +51,14 @@
       </div>
     </section>
 
-    <!-- Preview Pane -->
     <aside class="preview-pane card">
-      <h3 class="mono" style="font-size:12px; margin-bottom:10px;">LIVE PREVIEW</h3>
-      <iframe id="preview-frame" src="index.html?preview=1" style="width:100%; height:400px; border:none; border-radius:8px;"></iframe>
+      <h3>Live Preview</h3>
+      <iframe id="preview-frame" src="index.html?preview=1" style="width:100%; height:400px; border:none;"></iframe>
     </aside>
-  </div>
+  </main>
 
-  <script src="assets/js/opareex-core.js"></script>
   <script>
-    // Admin Terminal Logic
-    const aiForm = document.getElementById('ai-form');
-    const aiInput = document.getElementById('ai-input');
-    const aiLog = document.getElementById('ai-log');
-
-    aiForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const cmd = aiInput.value;
-      aiLog.innerHTML += `<div class="ai-msg user">root@opareex:~# ${cmd}</div>`;
-      aiInput.value = '';
-
-      // API Call to Gemini
-      try {
-        const res = await fetch('/api/gemini', {
-          method: 'POST',
-          headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({ command: cmd, currentConfig: window.OPAREEX_CONFIG })
-        });
-        const data = await res.json();
-        aiLog.innerHTML += `<div class="ai-msg bot"><strong>AI:</strong> ${data.reply}</div>`;
-        if(data.patch) {
-            // Update UI/Config logic
-            window.OPAREEX_CONFIG = { ...window.OPAREEX_CONFIG, ...data.patch };
-            document.getElementById('preview-frame').src = 'index.html?preview=1&t=' + Date.now();
-        }
-      } catch (err) {
-        aiLog.innerHTML += `<div class="ai-msg err">Error: ${err.message}</div>`;
-      }
-    });
-
-    // Simple Login Logic
+    // 1. Auth & Login
     document.getElementById('login-btn').addEventListener('click', async () => {
       const pass = document.getElementById('login-pass').value;
       const res = await fetch('/api/auth', {
@@ -116,8 +66,54 @@
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({ action: 'login', passcode: pass })
       });
-      if (res.ok) document.getElementById('gate').classList.add('hidden');
-      else alert('Invalid Passcode');
+      if (res.ok) {
+        document.getElementById('gate').style.display = 'none';
+        document.getElementById('main-ui').style.display = 'grid';
+        loadConfig();
+      } else alert('Passcode Rejected');
+    });
+
+    // 2. AI Command Logic
+    const aiLog = document.getElementById('ai-log');
+    const aiForm = document.getElementById('ai-form');
+    const aiInput = document.getElementById('ai-input');
+    let currentCfg = {};
+
+    async function loadConfig() {
+      const res = await fetch('assets/data/site-config.json?t=' + Date.now());
+      currentCfg = await res.json();
+    }
+
+    aiForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const cmd = aiInput.value;
+      aiLog.innerHTML += `<div class="ai-msg user">root@opareex:~# ${cmd}</div>`;
+      aiInput.value = '';
+
+      try {
+        const res = await fetch('/api/gemini', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ command: cmd, currentConfig: currentCfg })
+        });
+        const data = await res.json();
+        
+        // JSON ফিক্সড পার্সিং
+        if(data.patch) {
+            currentCfg = { ...currentCfg, ...data.patch };
+            // Auto Save to Github
+            fetch('/api/save-config', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ config: currentCfg, commitMessage: 'AI update: ' + cmd })
+            });
+            document.getElementById('preview-frame').src = 'index.html?preview=1&t=' + Date.now();
+        }
+        
+        aiLog.innerHTML += `<div class="ai-msg bot"><strong>AI:</strong> ${data.reply}</div>`;
+      } catch (err) {
+        aiLog.innerHTML += `<div class="ai-msg err">Error: ${err.message}</div>`;
+      }
     });
   </script>
 </body>
