@@ -17,8 +17,8 @@
     "accentInk": "#111500"
   },
   "motion": {
-    "activeHero": "glass-prism",
-    "animationSpeed": 1.1,
+    "activeHero": "facet glass shards",
+    "animationSpeed": 1.3,
     "particleCount": 5000,
     "smoothScroll": true,
     "customCursor": true
