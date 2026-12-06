@@ -1,46 +1,79 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Opareex — Creative, Web & AI Automation Studio</title>
     <link rel="stylesheet" href="assets/css/opareex.css">
+    <style>
+        /* Emergency fix to guarantee canvas is behind and hero is visible */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+        .site-wrapper, header, main, footer {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
 </head>
-<body>
-    <!-- Sound effect & Interactive UI initialization script -->
+<body style="background-color: #0b0c10; color: #f4f3ee;">
+    <canvas id="bg-canvas"></canvas>
+    <div class="site-wrapper">
+        <header>
+            <!-- Header navigation will be dynamically populated or rendered here -->
+            <div class="container flex items-center justify-between py-4">
+                <a href="#" class="font-bold tracking-wider text-xl">OPAREEX</a>
+                <nav class="hidden md:flex gap-6">
+                    <a href="#services">Services</a>
+                    <a href="#work">Work</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+            </div>
+        </header>
+        <main>
+            <section class="hero min-h-screen flex items-center justify-center text-center px-4">
+                <div class="max-w-3xl">
+                    <span class="inline-block px-3 py-1 mb-4 text-xs font-mono uppercase bg-surfaceSolid border border-accent/30 text-accent rounded">Opareex // Studio</span>
+                    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6">CRAFTING BOLD PRACTICAL AI.</h1>
+                    <p class="text-lg opacity-80 mb-8">Opareex helps founders, creators, and growing brands launch bespoke websites, cohesive visual media, and official-API automation workflows.</p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <a href="#contact" class="px-6 py-3 font-bold bg-[#d4ff00] text-[#111500] rounded transition hover:opacity-90">Let’s Work Together →</a>
+                        <a href="#services" class="px-6 py-3 font-bold border border-white/20 rounded transition hover:bg-white/10">Explore Services</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Web Audio API click sound generator
-            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            function playClickSound() {
-                try {
-                    if (audioCtx.state === 'suspended') {
-                        audioCtx.resume();
-                    }
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(800, audioCtx.currentTime);
-                    osc.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.04);
-                    
-                    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
-                    
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-                    
-                    osc.start();
-                    osc.stop(audioCtx.currentTime + 0.04);
-                } catch(e) {}
+        // Web Audio API Synthesizer for buttons
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playClickSound() {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
             }
-            
-            // Attach sound to all buttons and interactive elements
-            document.addEventListener('click', (e) => {
-                const btn = e.target.closest('button, a, .btn, .interactive');
-                if (btn) {
-                    playClickSound();
-                }
-            });
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.04);
+            gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.04);
+        }
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('button, a, .clickable')) {
+                playClickSound();
+            }
         });
     </script>
 </body>
