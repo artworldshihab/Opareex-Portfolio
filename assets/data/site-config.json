@@ -1,12 +1,12 @@
 {
   "brand": {
-    "name": "Cyber Motion Hub",
+    "name": "Opareex Architect",
     "tagline": "Creative, Web & AI Automation Studio",
     "email": "opareexinfo@gmail.com",
     "facebook": "@opareex",
     "facebookUrl": "https://facebook.com/opareex",
-    "instagram": "@oparexx",
-    "instagramUrl": "https://instagram.com/oparexx",
+    "instagram": "@opareex",
+    "instagramUrl": "https://instagram.com/opareex",
     "siteUrl": "https://opareex.vercel.app"
   },
   "theme": {
@@ -18,19 +18,19 @@
   },
   "motion": {
     "activeHero": "halo",
-    "animationSpeed": 1,
-    "particleCount": 4200,
+    "animationSpeed": 1.1,
+    "particleCount": 5000,
     "smoothScroll": true,
     "customCursor": true
   },
   "adminTheme": {
-    "panelTitle": "OPAREEX CORE // 192.168.0.1",
+    "panelTitle": "OPAREEX ARCHITECT // CORE CONTROL SYSTEM",
     "accent": "#d4ff00",
     "bg": "#060709",
-    "promptPrefix": "root@opareex:~#"
+    "promptPrefix": "opareex@architect:~#"
   },
   "hero": {
-    "badge": "Opareex // Creative, Web & AI Automation Studio",
+    "badge": "Opareex Architect // Creative, Web & AI Automation Studio",
     "titleTop": "CRAFTING BOLD",
     "morphWords": [
       "Websites",
