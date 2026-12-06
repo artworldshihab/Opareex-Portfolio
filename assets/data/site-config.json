@@ -13,11 +13,11 @@
     "bg": "#0b0c10",
     "surfaceSolid": "#111318",
     "ink": "#f4f3ee",
-    "accent": "#d4ff00",
+    "accent": "#c9f300",
     "accentInk": "#111500"
   },
   "motion": {
-    "activeHero": "halo",
+    "activeHero": "glass-prism",
     "animationSpeed": 1.1,
     "particleCount": 5000,
     "smoothScroll": true,
@@ -25,7 +25,7 @@
   },
   "adminTheme": {
     "panelTitle": "OPAREEX OS // CORE CONTROL SYSTEM",
-    "accent": "#d4ff00",
+    "accent": "#c9f300",
     "bg": "#060709",
     "promptPrefix": "opareex@core:~#"
   },
