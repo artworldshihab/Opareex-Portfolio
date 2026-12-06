@@ -51,7 +51,7 @@
       "type": "mp4",
       "src": "https://youtu.be/koWgYSGVtCc?si=6wcMmTMYjuuNbXxN",
       "poster": "",
-      "note": "Editable anytime inside OPAREEX CORE (admin.html) or site-config.json."
+      "note": ""
     },
     {
       "title": "Motion Design Reel — Sample 01 Edition",
@@ -60,7 +60,7 @@
       "type": "youtube",
       "src": "https://youtu.be/koWgYSGVtCc?si=6wcMmTMYjuuNbXxN",
       "poster": "",
-      "note": "New Motion Design sample edit."
+      "note": ""
     },
     {
       "title": "Cyberpunk 3D Showreel",
@@ -69,7 +69,7 @@
       "type": "youtube",
       "src": "https://youtube.com/shorts/WINKEEMGq5Q?si=utEI6tluVvZUDbI4",
       "poster": "",
-      "note": "YouTube Shorts 3D showcase."
+      "note": ""
     }
   ],
   "projects": [
