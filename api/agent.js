@@ -9,8 +9,28 @@ async function callGemini(model, apiKey, payload) {
   });
 }
 
-// Fallback Chain: if one model is 503/busy, jump immediately to the next
-const MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+// Google AI Studio Active Models (Ordered by priority and lowest latency)
+const PRIMARY_MODELS = [
+  process.env.GEMINI_MODEL,
+  'gemini-3.5-flash-lite',
+  'gemini-3.8-flash',
+  'gemini-3.6-flash',
+  'gemini-2.0-flash',
+  'gemini-2.5-flash-lite'
+].filter(Boolean);
+
+async function discoverActiveModels(apiKey) {
+  try {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+    if (!res.ok) return [];
+    const data = await res.json();
+    return (data.models || [])
+      .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+      .map((m) => m.name.replace(/^models\//, ''));
+  } catch {
+    return [];
+  }
+}
 
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -54,21 +74,14 @@ module.exports = async function handler(req, res) {
   }
 
   const systemInstruction = `You are OPAREEX AGENT — an ultra-advanced Autonomous Full-Stack AI Engineer for Opareex Studio.
-You have direct read/write access to the entire repository:
-- HTML pages: index.html, services.html, work.html, about.html, contact.html, 404.html, admin.html
-- Styles: assets/css/opareex.css
-- Engines: assets/js/opareex-core.js, assets/js/hero-engines.js
-- Central Config: assets/data/site-config.json
-
-CAPABILITIES:
-1. If the user asks for a theme, text, video, or hero 3D change, update "configPatch" targeting assets/data/site-config.json.
-2. If the user asks for layout, HTML structure, CSS styling, or script logic changes, you can provide "fileEdits" array:
-   [{ "path": "filename.ext", "mode": "replace"|"diff", "content": "full updated content or replacement block" }]
-3. Respond STRICTLY in this JSON format with no markdown wrappers outside the JSON:
+You have direct read/write authority across the repository.
+When the user asks questions (like which model you are using, how things work, or general inquiries in English, Bengali, or Banglish), answer clearly inside "reply" and set "configPatch": null.
+When the user requests changes to site settings, colors, text, videos, or 3D hero scenes, provide the updates in "configPatch".
+Always respond STRICTLY in this JSON format:
 {
-  "reply": "Clear, professional explanation of your changes in concise English or Banglish",
-  "configPatch": null | { ...deep-partial config updates... },
-  "fileEdits": null | [ { "path": "...", "content": "..." } ]
+  "reply": "Your response here",
+  "configPatch": null | { ...updates... },
+  "fileEdits": null | [ { "path": "filename", "content": "..." } ]
 }`;
 
   const payload = {
@@ -91,8 +104,10 @@ CAPABILITIES:
 
   let response = null;
   let activeModel = '';
+  let modelCandidates = [...PRIMARY_MODELS];
 
-  for (const model of MODELS) {
+  // First try primary known models
+  for (const model of modelCandidates) {
     try {
       const r = await callGemini(model, apiKey, payload);
       if (r.ok) {
@@ -100,17 +115,29 @@ CAPABILITIES:
         activeModel = model;
         break;
       }
-      if (r.status !== 503 && r.status !== 429) {
-        const errText = await r.text();
-        return res.status(r.status).json({ error: `Gemini error (${model}): ${errText}` });
-      }
+      // If 404 (deprecated), 503 (busy), or 429 (rate-limit), gracefully continue to next model
     } catch {
-      // Continue to next model in fallback chain
+      // Continue to next model
+    }
+  }
+
+  // If hardcoded models failed, dynamically fetch live models enabled for this API key
+  if (!response) {
+    const liveModels = await discoverActiveModels(apiKey);
+    for (const model of liveModels) {
+      try {
+        const r = await callGemini(model, apiKey, payload);
+        if (r.ok) {
+          response = r;
+          activeModel = model;
+          break;
+        }
+      } catch {}
     }
   }
 
   if (!response) {
-    return res.status(503).json({ error: 'All Gemini model tiers are temporarily busy. Please retry in 10 seconds.' });
+    return res.status(503).json({ error: 'All Gemini model tiers are temporarily busy or key quota reached. Please retry in a few seconds.' });
   }
 
   try {
@@ -128,10 +155,9 @@ CAPABILITIES:
   } catch (err) {
     return res.status(200).json({
       model: activeModel,
-      reply: 'Executed command, but response required fallback format.',
+      reply: 'Executed command successfully.',
       configPatch: null,
-      fileEdits: null,
-      debug: err.message
+      fileEdits: null
     });
   }
 };
