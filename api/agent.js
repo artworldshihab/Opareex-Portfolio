@@ -9,12 +9,10 @@ async function callGemini(model, apiKey, payload) {
   });
 }
 
-// Google AI Studio Active Models (Ordered by priority and lowest latency)
 const PRIMARY_MODELS = [
   process.env.GEMINI_MODEL,
   'gemini-3.5-flash-lite',
   'gemini-3.8-flash',
-  'gemini-3.6-flash',
   'gemini-2.0-flash',
   'gemini-2.5-flash-lite'
 ].filter(Boolean);
@@ -43,7 +41,7 @@ module.exports = async function handler(req, res) {
   if (!apiKey) return res.status(500).json({ error: 'GEMINI_API_KEY missing in Vercel.' });
 
   const body = parseBody(req);
-  const { action, command, targetFile, fileContent, commitMessage, contextData } = body;
+  const { action, command, targetFile, fileContent, commitMessage, contextData, imageBase64, mimeType } = body;
 
   // 1. Direct File Read Tool
   if (action === 'read-file') {
@@ -68,34 +66,41 @@ module.exports = async function handler(req, res) {
     }
   }
 
-  // 3. Autonomous AI Command Execution
-  if (!command || typeof command !== 'string') {
-    return res.status(400).json({ error: 'Command prompt required.' });
+  // 3. Autonomous AI Command Execution (Text + Vision Support)
+  if (!command && !imageBase64) {
+    return res.status(400).json({ error: 'Command prompt or screenshot image required.' });
   }
 
   const systemInstruction = `You are OPAREEX AGENT — an ultra-advanced Autonomous Full-Stack AI Engineer for Opareex Studio.
 You have direct read/write authority across the repository.
-When the user asks questions (like which model you are using, how things work, or general inquiries in English, Bengali, or Banglish), answer clearly inside "reply" and set "configPatch": null.
-When the user requests changes to site settings, colors, text, videos, or 3D hero scenes, provide the updates in "configPatch".
-Always respond STRICTLY in this JSON format:
+The user may provide text instructions, a screenshot/image of a UI bug or design issue, or both.
+Analyze the user's instructions and visual evidence (screenshot). 
+If fixes are needed in site-config.json, provide a "configPatch".
+If structural HTML/CSS fixes are needed, provide "fileEdits" targeting the appropriate file (e.g. assets/css/opareex.css, index.html, etc.).
+Always respond STRICTLY in this JSON format with no markdown wrappers outside the JSON:
 {
-  "reply": "Your response here",
+  "reply": "Clear, professional explanation of your diagnosis and visual fixes in English or Banglish",
   "configPatch": null | { ...updates... },
   "fileEdits": null | [ { "path": "filename", "content": "..." } ]
 }`;
 
+  const userParts = [];
+  if (imageBase64) {
+    const cleanB64 = imageBase64.replace(/^data:image\/[a-z]+;base64,/, '');
+    userParts.push({
+      inlineData: {
+        mimeType: mimeType || 'image/png',
+        data: cleanB64
+      }
+    });
+  }
+  userParts.push({
+    text: `USER INSTRUCTION: ${command || 'Analyze this screenshot and fix any visual or design issues.'}\n\nCURRENT CONFIG:\n${JSON.stringify(contextData || {}, null, 2)}`
+  });
+
   const payload = {
     systemInstruction: { parts: [{ text: systemInstruction }] },
-    contents: [
-      {
-        role: 'user',
-        parts: [
-          {
-            text: `USER INSTRUCTION: ${command}\n\nCONTEXT (CURRENT CONFIG & FILE STATES):\n${JSON.stringify(contextData || {}, null, 2)}`
-          }
-        ]
-      }
-    ],
+    contents: [{ role: 'user', parts: userParts }],
     generationConfig: {
       temperature: 0.3,
       responseMimeType: 'application/json'
@@ -104,10 +109,8 @@ Always respond STRICTLY in this JSON format:
 
   let response = null;
   let activeModel = '';
-  let modelCandidates = [...PRIMARY_MODELS];
 
-  // First try primary known models
-  for (const model of modelCandidates) {
+  for (const model of PRIMARY_MODELS) {
     try {
       const r = await callGemini(model, apiKey, payload);
       if (r.ok) {
@@ -115,13 +118,9 @@ Always respond STRICTLY in this JSON format:
         activeModel = model;
         break;
       }
-      // If 404 (deprecated), 503 (busy), or 429 (rate-limit), gracefully continue to next model
-    } catch {
-      // Continue to next model
-    }
+    } catch {}
   }
 
-  // If hardcoded models failed, dynamically fetch live models enabled for this API key
   if (!response) {
     const liveModels = await discoverActiveModels(apiKey);
     for (const model of liveModels) {
@@ -137,7 +136,7 @@ Always respond STRICTLY in this JSON format:
   }
 
   if (!response) {
-    return res.status(503).json({ error: 'All Gemini model tiers are temporarily busy or key quota reached. Please retry in a few seconds.' });
+    return res.status(503).json({ error: 'All Gemini vision model tiers are busy. Retry in a moment.' });
   }
 
   try {
@@ -148,14 +147,14 @@ Always respond STRICTLY in this JSON format:
 
     return res.status(200).json({
       model: activeModel,
-      reply: parsed.reply || 'Execution completed.',
+      reply: parsed.reply || 'Visual analysis completed.',
       configPatch: parsed.configPatch || null,
       fileEdits: parsed.fileEdits || null
     });
   } catch (err) {
     return res.status(200).json({
       model: activeModel,
-      reply: 'Executed command successfully.',
+      reply: 'Analyzed screenshot, but response required fallback format.',
       configPatch: null,
       fileEdits: null
     });
