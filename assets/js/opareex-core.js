@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OPAREEX CORE — CONFIG HYDRATION, 120FPS CURSOR, AMBIENT PARTICLES & UX
+   OPAREEX CORE OS — CENTRAL SCRIPT (120FPS ENGINE & UX)
    ========================================================================== */
 (function () {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -32,6 +32,7 @@
     window.dispatchEvent(new CustomEvent('opareex:config', { detail: cfg }));
   }
 
+  // Load configuration with preview support
   (async function loadConfig() {
     const params = new URLSearchParams(window.location.search);
     if (params.get('preview') === '1') {
@@ -53,6 +54,7 @@
     } catch {}
   })();
 
+  // Scroll Progress Hairline
   const progressBar = document.getElementById('scroll-progress');
   function updateProgress() {
     if (!progressBar) return;
@@ -63,6 +65,7 @@
   window.addEventListener('scroll', updateProgress, { passive: true });
   updateProgress();
 
+  // Mobile Drawer Control
   const burger = document.getElementById('burger-btn');
   const drawer = document.getElementById('mobile-drawer');
   const drawerClose = document.getElementById('drawer-close');
@@ -77,6 +80,7 @@
   if (drawer) drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => toggleDrawer(false)));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleDrawer(false); });
 
+  // Scroll Reveal Observer
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -90,6 +94,7 @@
   );
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
+  // Scramble Hover FX
   const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   document.querySelectorAll('[data-scramble]').forEach((el) => {
     const orig = el.textContent;
@@ -112,6 +117,7 @@
     });
   });
 
+  // Magnetic 3D Card Tilt
   if (finePointer && !reducedMotion) {
     document.querySelectorAll('.tilt-card').forEach((card) => {
       card.addEventListener('pointermove', (e) => {
@@ -126,6 +132,7 @@
     });
   }
 
+  // 120fps Custom Cursor + Light Ambient Particles
   const dot = document.getElementById('op-cursor-dot');
   const ring = document.getElementById('op-cursor-ring');
   const canvas = document.getElementById('op-ambient-canvas');
