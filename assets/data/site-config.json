@@ -1,0 +1,123 @@
+{
+  "brand": {
+    "name": "OPAREEX",
+    "tagline": "Creative, Web & AI Automation Studio",
+    "email": "opareexinfo@gmail.com",
+    "facebook": "@opareex",
+    "facebookUrl": "https://facebook.com/opareex",
+    "instagram": "@oparexx",
+    "instagramUrl": "https://instagram.com/oparexx",
+    "siteUrl": "https://opareex.vercel.app"
+  },
+  "theme": {
+    "bg": "#07080a",
+    "surfaceSolid": "#111318",
+    "ink": "#f4f3ee",
+    "accent": "#c9f300",
+    "accentInk": "#111500"
+  },
+  "motion": {
+    "activeHero": "halo",
+    "animationSpeed": 1,
+    "particleCount": 4200,
+    "smoothScroll": true,
+    "customCursor": true
+  },
+  "adminTheme": {
+    "panelTitle": "OPAREEX CORE // 192.168.0.1",
+    "accent": "#c9f300",
+    "bg": "#060709",
+    "promptPrefix": "root@opareex:~#"
+  },
+  "hero": {
+    "badge": "Opareex // Creative, Web & AI Automation Studio",
+    "titleTop": "CRAFTING BOLD",
+    "morphWords": ["Websites", "AI Workflows", "Motion Reels", "Brand Systems"],
+    "titleBottom": "PRACTICAL AI.",
+    "lead": "Opareex helps founders, creators, and growing brands launch bespoke websites, cohesive visual media, and official-API automation workflows—built directly with the makers, zero agency fluff.",
+    "primaryCta": "Let’s Work Together →",
+    "secondaryCta": "Explore 07 Services"
+  },
+  "videos": [
+    {
+      "title": "Commercial Motion Reel — Sample 01",
+      "category": "Video Editing",
+      "aspect": "16:9",
+      "type": "mp4",
+      "src": "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261116_131908_b6239896-c077-450c-ad91-575153973fcf.mp4",
+      "poster": "",
+      "note": "Editable anytime inside OPAREEX CORE (admin.html) or site-config.json."
+    },
+    {
+      "title": "Kinetic Short-Form Edit — Sample 02",
+      "category": "Reels / Shorts",
+      "aspect": "9:16",
+      "type": "youtube",
+      "src": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "poster": "",
+      "note": "Swap with your own YouTube or Shorts URL."
+    }
+  ],
+  "projects": [
+    {
+      "id": "01",
+      "cat": "ai",
+      "badge": "Concept Demo",
+      "title": "Boutique FAQ Concierge",
+      "short": "FAQ CONCIERGE",
+      "sub": "AI SUPPORT // GUARDRAILS & HANDOFF",
+      "img": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_9e7421de-5902-47f8-81a3-d02392c68fb0.png&w=1100&q=85",
+      "desc": "Grounded support widget concept answering catalog and policy inquiries strictly from curated documentation while routing complex tickets to human agents.",
+      "points": [
+        "Scoped knowledge retrieval with source citations",
+        "Automatic escalation to human support inbox",
+        "Compatible with web chat or official WhatsApp/Instagram APIs"
+      ]
+    },
+    {
+      "id": "02",
+      "cat": "web",
+      "badge": "Practice Project",
+      "title": "Hex & Editorial Studio",
+      "short": "HEX STUDIO",
+      "sub": "WEBSITE // BRUTALIST COMMERCE",
+      "img": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_bc9dcc9e-09cd-4e45-9072-8d19420c45ac.png&w=1100&q=85",
+      "desc": "Acid-lime and obsidian storefront concept combining bold condensed display type with clean responsive cards and distraction-free navigation.",
+      "points": [
+        "Semantic HTML5 & responsive grid layout",
+        "Accessible keyboard navigation",
+        "Zero bloated page-builder overhead"
+      ]
+    },
+    {
+      "id": "03",
+      "cat": "media",
+      "badge": "Concept Demo",
+      "title": "Creator Shorts & Silk Kit",
+      "short": "CREATOR SHORTS",
+      "sub": "VIDEO & MOTION // 9:16 REPURPOSING",
+      "img": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115844_e3917370-94ca-4fde-b231-938c6630c739.png&w=1100&q=85",
+      "desc": "Multi-aspect video repurposing workflow paired with editable Figma social templates for consistent vertical and horizontal publishing.",
+      "points": [
+        "16:9 master cuts converted into tight 9:16 reels",
+        "Synced captions and crisp audio leveling",
+        "Reusable Figma carousel & thumbnail layouts"
+      ]
+    },
+    {
+      "id": "04",
+      "cat": "ai",
+      "badge": "Concept Demo",
+      "title": "Lead Intake & CRM Sync",
+      "short": "CRM ROUTER",
+      "sub": "WORKFLOW AUTOMATION // N8N & MAKE",
+      "img": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115844_68bb6bd9-4c0b-4fa9-b6ae-e521d48fabeb.png&w=1100&q=85",
+      "desc": "Automated intake architecture validating form payloads, tagging project categories, logging CRM entries in Notion/Airtable, and alerting your team.",
+      "points": [
+        "Schema validation & error notification branches",
+        "Notion / Airtable structured record sync",
+        "Human review step before client follow-up"
+      ]
+    }
+  ]
+}
