@@ -11,20 +11,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #050608;
-      --panel: #0a0d12;
-      --card: #10141b;
-      --ink: #f4f3ee;
-      --muted: rgba(244, 243, 238, 0.65);
-      --accent: #c9f300;
-      --accent-ink: #101400;
-      --border: rgba(244, 243, 238, 0.12);
-      --border-accent: rgba(201, 243, 0, 0.4);
+      --adm-bg: #050608;
+      --adm-panel: #0a0d12;
+      --adm-card: #10141b;
+      --adm-ink: #f4f3ee;
+      --adm-muted: rgba(244, 243, 238, 0.65);
+      --adm-accent: #c9f300;
+      --adm-accent-ink: #101400;
+      --adm-border: rgba(244, 243, 238, 0.12);
+      --adm-border-accent: rgba(201, 243, 0, 0.4);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: var(--bg);
-      color: var(--ink);
+      background: var(--adm-bg);
+      color: var(--adm-ink);
       font-family: 'DM Sans', system-ui, sans-serif;
       min-height: 100vh;
       overflow-x: hidden;
@@ -43,19 +43,19 @@
     .gate.hidden { display: none; }
     .gate-card {
       width: 100%; max-width: 440px;
-      background: var(--panel); border: 1px solid var(--border-accent);
+      background: var(--adm-panel); border: 1px solid var(--adm-border-accent);
       border-radius: 24px; padding: 34px;
       box-shadow: 0 30px 100px rgba(0,0,0,0.9), 0 0 40px rgba(201,243,0,0.15);
     }
     .inp {
       width: 100%; padding: 12px 14px; border-radius: 10px;
-      background: #06070a; border: 1px solid var(--border); color: var(--ink);
+      background: #06070a; border: 1px solid var(--adm-border); color: var(--adm-ink);
     }
-    .inp:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 14px rgba(201,243,0,0.25); }
+    .inp:focus { outline: none; border-color: var(--adm-accent); box-shadow: 0 0 14px rgba(201,243,0,0.25); }
     .btn-lime {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 11px 22px; border-radius: 999px;
-      background: var(--accent); color: var(--accent-ink);
+      background: var(--adm-accent); color: var(--adm-accent-ink);
       font-weight: 700; font-size: 13.5px;
       box-shadow: 0 0 20px rgba(201, 243, 0, 0.35);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -65,9 +65,9 @@
     .btn-out {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       padding: 9px 15px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--card); font-size: 12.5px;
+      border: 1px solid var(--adm-border); background: var(--adm-card); font-size: 12.5px;
     }
-    .btn-out:hover, .btn-out.active { border-color: var(--accent); color: var(--accent); }
+    .btn-out:hover, .btn-out.active { border-color: var(--adm-accent); color: var(--adm-accent); }
 
     /* Top Command Header */
     .topbar {
@@ -82,7 +82,7 @@
       border-radius: 999px; border: 1px solid var(--border); background: var(--card);
       font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted);
     }
-    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--adm-accent); box-shadow: 0 0 8px var(--adm-accent); }
     .dot-wait { width: 7px; height: 7px; border-radius: 50%; background: #ffbd2e; }
 
     /* Agent Workspace */
@@ -179,12 +179,12 @@
       <img src="assets/images/opareex-mark.svg" alt="" style="width:32px;height:32px;" />
       <div>
         <div class="mono" style="color:var(--accent);font-size:13px;font-weight:600;">OPAREEX AGENT // AUTONOMOUS STUDIO KERNEL</div>
-        <div class="mono" style="font-size:10.5px;color:var(--muted);">FULL CODEBASE CONTROL · ZERO 503 FALLBACK ACTIVE</div>
+        <div class="mono" style="font-size:10.5px;color:var(--muted);">FULL CODEBASE CONTROL · VISION AI ACTIVE</div>
       </div>
     </div>
 
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-      <span class="pill" id="pill-gemini"><i class="dot-wait"></i><span>Gemini Multi-Tier</span></span>
+      <span class="pill" id="pill-gemini"><i class="dot-wait"></i><span>Gemini Vision</span></span>
       <span class="pill" id="pill-github"><i class="dot-wait"></i><span>GitHub Commits</span></span>
       <button class="btn-out" id="btn-export" type="button">Backup JSON</button>
       <button class="btn-lime" id="btn-deploy" type="button">Commit &amp; Deploy Live →</button>
@@ -196,7 +196,7 @@
   <main class="workspace">
     <!-- Navigation Sidebar -->
     <aside class="sidebar">
-      <button class="nav-btn active" data-tab="agent" type="button"><span>1. Agent Terminal</span><span>⌘</span></button>
+      <button class="nav-btn active" data-tab="agent" type="button"><span>1. Agent Terminal &amp; Vision</span><span>⌘</span></button>
       <button class="nav-btn" data-tab="codebase" type="button"><span>2. File Explorer</span><span>📂</span></button>
       <button class="nav-btn" data-tab="engine" type="button"><span>3. 3D &amp; Theme Engine</span><span>◈</span></button>
       <button class="nav-btn" data-tab="copy" type="button"><span>4. Copy &amp; Channels</span><span>✎</span></button>
@@ -207,12 +207,12 @@
 
     <!-- Main Deck -->
     <section class="main-deck">
-      <!-- DECK 1: AUTONOMOUS AGENT TERMINAL -->
+      <!-- DECK 1: AUTONOMOUS AGENT TERMINAL + VISION -->
       <div class="deck-view active" id="deck-agent">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <div>
-            <span class="mono" style="color:var(--accent);font-size:11px;">// AUTONOMOUS AI ENGINEER (MULTI-TIER RELIABILITY)</span>
-            <h2 style="font-size:21px;margin-top:4px;">Command Any Aspect of Your Website</h2>
+            <span class="mono" style="color:var(--accent);font-size:11px;">// AUTONOMOUS AI ENGINEER (VISION + CODE)</span>
+            <h2 style="font-size:21px;margin-top:4px;">Command &amp; Drop Screenshots</h2>
           </div>
           <label class="mono" style="font-size:11px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--muted);">
             <input type="checkbox" id="chk-auto-deploy" checked />
@@ -221,19 +221,28 @@
         </div>
 
         <div class="agent-terminal" id="agent-log">
-          <div class="agent-msg bot"><strong>OPAREEX AGENT:</strong> Kernel initialized. I have full read/write authority across your repository. Command me to adjust code, swap 3D engines, add video samples, tweak colors, or polish text across any file.</div>
+          <div class="agent-msg bot"><strong>OPAREEX AGENT:</strong> Kernel initialized with Vision capabilities. Type instructions or paste/attach screenshots (Ctrl+V) of UI bugs, and I will fix them directly across the repository.</div>
         </div>
 
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
           <button class="btn-out q-cmd" data-cmd="Switch 3D hero scene to halo glass prism and set electric lime accent #c9f300" type="button">Use Halo Prism</button>
           <button class="btn-out q-cmd" data-cmd="Switch 3D hero scene to facet glass shards and set animationSpeed to 1.3" type="button">Use Facet Shards</button>
-          <button class="btn-out q-cmd" data-cmd="Switch 3D hero scene to cube and test responsiveness" type="button">Use 3D Cube</button>
           <button class="btn-out q-cmd" data-cmd="Add a new YouTube showreel video titled 'Cyberpunk Motion Lab' to videos list" type="button">+ Add Video Sample</button>
         </div>
 
-        <form id="agent-form" style="display:flex;gap:10px;">
-          <input class="inp" id="agent-input" type="text" placeholder="agent@opareex:~# Type instructions in English or Banglish..." required />
-          <button class="btn-lime" id="agent-send-btn" type="submit">Execute Agent</button>
+        <form id="agent-form" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; gap:10px; align-items:center;">
+            <input class="inp" id="agent-input" type="text" placeholder="agent@opareex:~# Type instructions or drop screenshot..." style="flex:1;" required />
+            <label class="btn-out" style="cursor:pointer; white-space:nowrap; margin:0;" title="Upload or Paste Screenshot">
+              <span>📷 Attach Image</span>
+              <input type="file" id="ai-file" accept="image/*" style="display:none;" />
+            </label>
+            <button class="btn-lime" id="agent-send-btn" type="submit">Execute Agent</button>
+          </div>
+          <div id="image-preview-bar" class="mono" style="font-size:11px; color:var(--adm-accent); display:none;">
+            <span>Attached: <strong id="preview-filename"></strong></span>
+            <button type="button" id="remove-img" style="margin-left:10px; color:#ff8e8e;">[Remove]</button>
+          </div>
         </form>
       </div>
 
@@ -262,7 +271,7 @@
         <span class="mono" style="color:var(--accent);font-size:11px;">// 3D SCENE &amp; THEME ENGINE</span>
         <div class="field">
           <label>Active 3D Hero Scene</label>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;" id="hero-picks">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;" id="hero-mode-picks">
             <button class="btn-out" data-hero="halo" type="button">A) Halo Glass Prism</button>
             <button class="btn-out" data-hero="facet" type="button">B) Facet Glass Shards</button>
             <button class="btn-out" data-hero="cube" type="button">C) 3D Dispersion Cube</button>
@@ -349,9 +358,15 @@
   <script>
     let cfg = {};
     let activePreview = 'index.html';
+    let attachedImageB64 = null;
+    let attachedMime = null;
 
     const gate = document.getElementById('gate');
     const toastEl = document.getElementById('toast');
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
 
     function toast(msg) {
       toastEl.textContent = msg;
@@ -386,9 +401,6 @@
       cfg.motion = cfg.motion || {};
       cfg.hero = cfg.hero || {};
 
-      document.querySelectorAll('#hero-picks button').forEach((b) => {
-        b.classList.toggle('active', b.dataset.hero === cfg.motion.activeHero);
-      });
       document.getElementById('cfg-speed').value = cfg.motion.animationSpeed || 1;
       document.getElementById('lbl-speed').textContent = cfg.motion.animationSpeed || 1;
       document.getElementById('cfg-accent').value = cfg.theme.accent || '#c9f300';
@@ -413,18 +425,18 @@
       wrap.innerHTML = '';
       (cfg.videos || []).forEach((v, idx) => {
         const div = document.createElement('div');
-        div.style.cssText = 'padding:14px;border-radius:12px;background:var(--card);border:1px solid var(--border);display:flex;flex-direction:column;gap:10px;';
+        div.style.cssText = 'padding:14px;border-radius:12px;background:var(--adm-card);border:1px solid var(--adm-border);display:flex;flex-direction:column;gap:10px;';
         div.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong class="mono" style="font-size:11.5px;color:var(--accent);">VIDEO #${idx + 1}</strong>
+            <strong class="mono" style="font-size:11.5px;color:var(--adm-accent);">VIDEO #${idx + 1}</strong>
             <button class="btn-out" data-del="${idx}" type="button" style="padding:4px 10px;font-size:11px;">Remove</button>
           </div>
           <div class="grid-2">
-            <div class="field"><label>Title</label><input class="inp" data-k="title" value="${(v.title || '').replace(/"/g, '&quot;')}" /></div>
-            <div class="field"><label>Type (mp4 / youtube)</label><input class="inp" data-k="type" value="${v.type || 'mp4'}" /></div>
-            <div class="field"><label>Aspect (16:9 / 9:16)</label><input class="inp" data-k="aspect" value="${v.aspect || '16:9'}" /></div>
-            <div class="field"><label>Category</label><input class="inp" data-k="category" value="${(v.category || '').replace(/"/g, '&quot;')}" /></div>
-            <div class="field" style="grid-column:1/-1;"><label>URL / File Path</label><input class="inp" data-k="src" value="${(v.src || '').replace(/"/g, '&quot;')}" /></div>
+            <div class="field"><label>Title</label><input class="inp" data-k="title" value="${esc(v.title).replace(/"/g, '&quot;')}" /></div>
+            <div class="field"><label>Type (mp4 / youtube)</label><input class="inp" data-k="type" value="${esc(v.type || 'mp4')}" /></div>
+            <div class="field"><label>Aspect (16:9 / 9:16)</label><input class="inp" data-k="aspect" value="${esc(v.aspect || '16:9')}" /></div>
+            <div class="field"><label>Category</label><input class="inp" data-k="category" value="${esc(v.category).replace(/"/g, '&quot;')}" /></div>
+            <div class="field" style="grid-column:1/-1;"><label>URL / File Path</label><input class="inp" data-k="src" value="${esc(v.src).replace(/"/g, '&quot;')}" /></div>
           </div>
         `;
         div.querySelectorAll('input').forEach((inp) => {
@@ -449,7 +461,52 @@
       pushPreview();
     });
 
-    // Check Auth Status on Load
+    const fileInput = document.getElementById('ai-file');
+    const previewBar = document.getElementById('image-preview-bar');
+    const previewName = document.getElementById('preview-filename');
+
+    if (fileInput) {
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          attachedImageB64 = evt.target.result;
+          attachedMime = file.type;
+          previewName.textContent = file.name;
+          previewBar.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    const removeImgBtn = document.getElementById('remove-img');
+    if (removeImgBtn) {
+      removeImgBtn.addEventListener('click', () => {
+        attachedImageB64 = null; attachedMime = null;
+        if(fileInput) fileInput.value = '';
+        previewBar.style.display = 'none';
+      });
+    }
+
+    window.addEventListener('paste', (e) => {
+      const items = e.clipboardData.items;
+      for (const item of items) {
+        if (item.type.indexOf('image') === 0) {
+          const blob = item.getAsFile();
+          const reader = new FileReader();
+          reader.onload = function(evt) {
+            attachedImageB64 = evt.target.result;
+            attachedMime = blob.type;
+            previewName.textContent = 'pasted-screenshot.' + blob.type.split('/')[1];
+            previewBar.style.display = 'block';
+            toast('Screenshot attached from clipboard!');
+          };
+          reader.readAsDataURL(blob);
+        }
+      }
+    });
+
     async function checkAuth() {
       try {
         const res = await fetch('/api/auth');
@@ -496,7 +553,6 @@
       location.reload();
     });
 
-    // Deck Navigation
     document.querySelectorAll('.nav-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.nav-btn').forEach((x) => x.classList.toggle('active', x === btn));
@@ -504,7 +560,6 @@
       });
     });
 
-    // Autonomous Agent Terminal Engine
     const agentLog = document.getElementById('agent-log');
     const agentInput = document.getElementById('agent-input');
     const agentSend = document.getElementById('agent-send-btn');
@@ -518,7 +573,7 @@
     }
 
     async function executeAgent(cmd) {
-      appendLog(`agent@opareex:~# ${cmd}`, 'cmd');
+      appendLog(`agent@opareex:~# ${esc(cmd)}`, 'cmd');
       agentSend.disabled = true; agentSend.textContent = 'Agent Executing...';
       try {
         const res = await fetch('/api/agent', {
@@ -526,27 +581,27 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             command: cmd,
+            imageBase64: attachedImageB64,
+            mimeType: attachedMime,
             contextData: { currentConfig: cfg }
           })
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Execution failed');
 
-        appendLog(`<strong>AGENT (${data.model}):</strong> ${data.reply}`, 'bot');
+        appendLog(`<strong>AGENT (${esc(data.model)}):</strong> ${esc(data.reply)}`, 'bot');
 
-        // Apply config updates
         if (data.configPatch) {
           cfg = deepMerge(cfg, data.configPatch);
           populateUI();
           pushPreview();
-          appendLog(`CONFIG PATCH APPLIED:\n${JSON.stringify(data.configPatch, null, 2)}`, 'diff');
+          appendLog(`CONFIG PATCH APPLIED:\n${esc(JSON.stringify(data.configPatch, null, 2))}`, 'diff');
 
           if (document.getElementById('chk-auto-deploy').checked) {
             await commitAndDeploy('Auto-commit: ' + cmd.slice(0, 60));
           }
         }
 
-        // Apply direct file edits across repository
         if (Array.isArray(data.fileEdits) && data.fileEdits.length) {
           for (const edit of data.fileEdits) {
             appendLog(`Writing file: ${edit.path}...`, 'bot');
@@ -563,8 +618,12 @@
           }
           toast('Codebase files committed to GitHub.');
         }
+
+        attachedImageB64 = null; attachedMime = null;
+        if(fileInput) fileInput.value = '';
+        if(previewBar) previewBar.style.display = 'none';
       } catch (err) {
-        appendLog(`ERROR: ${err.message}`, 'err');
+        appendLog(`ERROR: ${esc(err.message)}`, 'err');
       } finally {
         agentSend.disabled = false; agentSend.textContent = 'Execute Agent';
       }
@@ -579,7 +638,6 @@
     });
     document.querySelectorAll('.q-cmd').forEach((b) => b.addEventListener('click', () => executeAgent(b.dataset.cmd)));
 
-    // Commit & Deploy
     async function commitAndDeploy(msg) {
       const btn = document.getElementById('btn-deploy');
       btn.disabled = true; btn.textContent = 'Deploying...';
@@ -605,7 +663,6 @@
     }
     document.getElementById('btn-deploy').addEventListener('click', () => commitAndDeploy());
 
-    // File Explorer & Direct Editor
     const fileSel = document.getElementById('file-select');
     const fileEditor = document.getElementById('file-editor');
     async function loadSelectedFile() {
@@ -652,7 +709,6 @@
       }
     });
 
-    // Password Update
     document.getElementById('btn-change-pass').addEventListener('click', async () => {
       const newPasscode = document.getElementById('new-passcode').value;
       const msgEl = document.getElementById('pass-msg');
@@ -667,13 +723,11 @@
       msgEl.textContent = res.ok ? data.message : data.error;
     });
 
-    // Backup JSON
     document.getElementById('btn-export').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'site-config.json'; a.click();
     });
 
-    // Preview
     document.querySelectorAll('.pv-btn').forEach((b) => {
       b.addEventListener('click', () => {
         document.querySelectorAll('.pv-btn').forEach((x) => x.classList.toggle('active', x === b));
