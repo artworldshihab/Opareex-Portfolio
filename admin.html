@@ -4,117 +4,633 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OPAREEX CORE // 192.168.0.1 Control OS</title>
-  <link rel="stylesheet" href="assets/css/opareex.css" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/opareex-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --adm-bg: #060709; --adm-panel: #0d1015; --adm-card: #131720; --adm-ink: #f4f3ee; --adm-muted: #77899c; --adm-accent: #c9f300; }
-    body { background: var(--adm-bg); color: var(--adm-ink); font-family: 'DM Mono', monospace; }
-    .gate { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #060709; }
-    .gate-box { width: 360px; padding: 30px; background: var(--adm-panel); border: 1px solid rgba(201, 243, 0, 0.35); border-radius: 20px; }
-    .inp { width: 100%; padding: 12px; border-radius: 8px; background: #07080b; border: 1px solid #2a2d34; color: white; margin-top: 10px; }
-    .btn-lime { width: 100%; padding: 12px; background: var(--adm-accent); color: var(--adm-accent-ink); font-weight: 700; margin-top: 15px; border-radius: 8px; }
-    
-    .workspace { display: grid; grid-template-columns: 240px 1fr 400px; gap: 20px; padding: 20px; max-width: 1600px; margin: 0 auto; }
-    .card { background: var(--adm-panel); border: 1px solid #2a2d34; border-radius: 16px; padding: 20px; }
-    .ai-log { height: 350px; overflow-y: auto; background: #07080b; padding: 15px; border-radius: 8px; margin-bottom: 10px; }
-    .bot { color: var(--adm-accent); } .user { color: #8f66ff; }
+    :root {
+      --adm-bg: #060709;
+      --adm-panel: #0d1015;
+      --adm-card: #131720;
+      --adm-ink: #f4f3ee;
+      --adm-muted: rgba(244, 243, 238, 0.68);
+      --adm-accent: #c9f300;
+      --adm-accent-ink: #101400;
+      --adm-border: rgba(244, 243, 238, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--adm-bg);
+      color: var(--adm-ink);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .mono { font-family: 'DM Mono', monospace; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: 0; }
+    a { color: inherit; text-decoration: none; }
+
+    .gate {
+      position: fixed; inset: 0; z-index: 100;
+      background: radial-gradient(circle at 50% 30%, #141910, #060709 70%);
+      display: grid; place-items: center; padding: 20px;
+    }
+    .gate.hidden { display: none; }
+    .gate-box {
+      width: 100%; max-width: 440px;
+      background: var(--adm-panel); border: 1px solid rgba(201, 243, 0, 0.35);
+      border-radius: 22px; padding: 32px;
+      box-shadow: 0 30px 90px rgba(0,0,0,0.8);
+    }
+    .inp {
+      width: 100%; padding: 11px 14px; border-radius: 10px;
+      background: #07080b; border: 1px solid var(--adm-border); color: var(--adm-ink);
+    }
+    .inp:focus { outline: none; border-color: var(--adm-accent); }
+    .btn-lime {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 999px;
+      background: var(--adm-accent); color: var(--adm-accent-ink);
+      font-weight: 700; font-size: 13.5px;
+      box-shadow: 0 0 16px rgba(201, 243, 0, 0.28);
+      transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-lime:hover { transform: translateY(-1px); box-shadow: 0 0 26px rgba(201, 243, 0, 0.5); }
+    .btn-lime:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-out {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 15px; border-radius: 999px;
+      border: 1px solid var(--adm-border); background: var(--adm-card); font-size: 12.5px;
+    }
+    .btn-out:hover, .btn-out.active { border-color: var(--adm-accent); color: var(--adm-accent); }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      padding: 12px 22px; background: rgba(6, 7, 9, 0.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--adm-border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px;
+      border-radius: 999px; border: 1px solid var(--adm-border); background: var(--adm-card);
+      font-family: 'DM Mono', monospace; font-size: 11px; color: var(--adm-muted);
+    }
+    .dot-ok { width: 7px; height: 7px; border-radius: 50%; background: var(--adm-accent); box-shadow: 0 0 8px var(--adm-accent); }
+    .dot-warn { width: 7px; height: 7px; border-radius: 50%; background: #ffbd2e; }
+
+    .workspace {
+      max-width: 1480px; margin: 0 auto; padding: 20px;
+      display: grid; grid-template-columns: 235px 1fr 440px; gap: 18px; align-items: start;
+    }
+    .sidebar, .main-pane, .preview-pane {
+      background: var(--adm-panel); border: 1px solid var(--adm-border); border-radius: 18px; padding: 18px;
+    }
+    .sidebar { display: flex; flex-direction: column; gap: 8px; position: sticky; top: 76px; }
+    .nav-tab {
+      text-align: left; padding: 11px 14px; border-radius: 12px; font-size: 13.5px;
+      color: var(--adm-muted); border: 1px solid transparent; display: flex; justify-content: space-between;
+    }
+    .nav-tab.active {
+      background: rgba(201, 243, 0, 0.1); border-color: rgba(201, 243, 0, 0.35); color: var(--adm-accent); font-weight: 600;
+    }
+
+    .tab-view { display: none; flex-direction: column; gap: 16px; }
+    .tab-view.active { display: flex; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--adm-muted); text-transform: uppercase; }
+    .card-item {
+      padding: 14px; border-radius: 14px; background: var(--adm-card); border: 1px solid var(--adm-border);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+
+    .ai-log {
+      height: 300px; overflow-y: auto; padding: 14px; border-radius: 14px;
+      background: #07080b; border: 1px solid var(--adm-border);
+      border-left: 2px solid var(--adm-accent);
+      font-family: 'DM Mono', monospace; font-size: 12.5px; line-height: 1.6;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .ai-msg.user { color: var(--adm-accent); }
+    .ai-msg.bot { color: var(--adm-ink); }
+    .ai-msg.patch {
+      color: #b7c2d0; font-size: 11px; background: #10141c;
+      padding: 8px 10px; border-radius: 8px; border: 1px solid var(--adm-border);
+      white-space: pre-wrap; overflow-x: auto;
+    }
+    .ai-msg.err { color: #ff8e8e; }
+
+    .preview-pane { position: sticky; top: 76px; display: flex; flex-direction: column; gap: 12px; }
+    .preview-frame {
+      width: 100%; height: 530px; border-radius: 12px;
+      border: 1px solid var(--adm-accent); background: #000;
+      box-shadow: 0 0 24px rgba(201, 243, 0, 0.08);
+    }
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+      padding: 11px 22px; border-radius: 999px; background: var(--adm-accent); color: var(--adm-accent-ink);
+      font-weight: 700; font-size: 13px; z-index: 90; display: none;
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 1180px) {
+      .workspace { grid-template-columns: 1fr; }
+      .sidebar, .preview-pane { position: static; }
+    }
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-
-  <!-- Login Gate -->
+  <!-- LOGIN GATE -->
   <div class="gate" id="gate">
-    <div class="gate-box">
-      <h2 style="color:var(--adm-accent);">OPAREEX CORE LOGIN</h2>
-      <input class="inp" id="login-pass" type="password" placeholder="Enter Admin Passcode..." />
-      <button class="btn-lime" id="login-btn">UNLOCK CONTROL OS →</button>
-    </div>
+    <form class="gate-box" id="login-form">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <img src="assets/images/opareex-mark.svg" alt="" style="width:36px;height:36px;" />
+        <div>
+          <div class="mono" style="color:var(--adm-accent);font-size:12px;">OPAREEX CORE // 192.168.0.1</div>
+          <div style="font-weight:700;font-size:18px;">Studio Router Login</div>
+        </div>
+      </div>
+      <p style="font-size:13.5px;color:var(--adm-muted);margin-bottom:14px;">
+        Enter your Admin Passcode (<code>ADMIN_PASSCODE</code>) to unlock live AI editing and auto-deployment.
+      </p>
+      <input class="inp" id="login-pass" type="password" placeholder="Enter admin passcode..." required autocomplete="current-password" />
+      <div id="login-env-info" class="mono" style="font-size:11px;color:var(--adm-muted);margin:12px 0;">Checking server status...</div>
+      <div id="login-err" class="mono" style="font-size:12px;color:#ff8e8e;margin-bottom:12px;"></div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button class="btn-lime" type="submit" id="login-btn">Unlock Control OS →</button>
+        <a class="btn-out" href="index.html">Back to Site</a>
+      </div>
+    </form>
   </div>
 
-  <!-- Main Workspace -->
-  <main class="workspace" style="display:none;" id="main-ui">
-    <aside class="sidebar card">
-      <h3 style="margin-bottom:15px;">ADMIN PANEL</h3>
-      <button class="nav-tab active" data-tab="ai">AI Architect</button>
-      <button class="nav-tab" data-tab="engine">Hero Settings</button>
-      <button class="nav-tab" data-tab="copy">Brand Copy</button>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <img src="assets/images/opareex-mark.svg" alt="" style="width:30px;height:30px;" />
+      <div>
+        <div class="mono" id="hdr-title" style="color:var(--adm-accent);font-size:13px;font-weight:600;">OPAREEX CORE // 192.168.0.1</div>
+        <div class="mono" style="font-size:10.5px;color:var(--adm-muted);">LIVE SITE CONTROLLER &amp; GEMINI ARCHITECT</div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+      <span class="status-pill" id="pill-gemini"><i class="dot-warn"></i><span>Gemini API</span></span>
+      <span class="status-pill" id="pill-github"><i class="dot-warn"></i><span>Auto-Deploy</span></span>
+      <button class="btn-out" id="btn-export" type="button">Export JSON</button>
+      <button class="btn-lime" id="btn-save-deploy" type="button">Save &amp; Deploy Live →</button>
+      <button class="btn-out" id="btn-logout" type="button">Logout</button>
+    </div>
+  </header>
+
+  <!-- WORKSPACE -->
+  <main class="workspace">
+    <aside class="sidebar">
+      <button class="nav-tab active" data-tab="ai" type="button"><span>1. Gemini AI Architect</span><span>⌘</span></button>
+      <button class="nav-tab" data-tab="engine" type="button"><span>2. 3D Engine &amp; Theme</span><span>◈</span></button>
+      <button class="nav-tab" data-tab="copy" type="button"><span>3. Brand &amp; Hero Copy</span><span>✎</span></button>
+      <button class="nav-tab" data-tab="media" type="button"><span>4. Videos &amp; Work</span><span>▶</span></button>
+      <button class="nav-tab" data-tab="sys" type="button"><span>5. Admin OS &amp; Password</span><span>⚙</span></button>
+      <a class="btn-out" href="index.html" target="_blank" style="margin-top:8px;justify-content:center;">Open Live Site ↗</a>
     </aside>
 
-    <section class="main-pane card">
+    <section class="main-pane">
+      <!-- TAB 1: GEMINI AI -->
       <div class="tab-view active" id="tab-ai">
-        <div class="ai-log" id="ai-log">
-          <div class="ai-msg bot">Connected. I am Opareex AI Architect. How can I transform your studio today?</div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <span class="mono" style="color:var(--adm-accent);font-size:11px;">// BUILT-IN GEMINI ARCHITECT</span>
+            <h2 style="font-size:20px;margin-top:4px;">Command Your Entire Site in Plain Language</h2>
+          </div>
+          <label class="mono" style="font-size:11px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--adm-muted);">
+            <input type="checkbox" id="chk-auto-save" />
+            <span>Auto-Deploy on AI Edit</span>
+          </label>
         </div>
-        <form id="ai-form" style="display:flex; gap:10px;">
-          <input class="inp" id="ai-input" placeholder="root@opareex:~#" />
-          <button class="btn-lime" type="submit">Run</button>
+
+        <div class="ai-log" id="ai-log">
+          <div class="ai-msg bot"><strong>OPAREEX AI:</strong> Connected. Tell me anything—e.g. "Change accent color to neon purple #8f00ff and studio name to Cyber Motion Hub" or "Add a new YouTube video sample".</div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button class="btn-out ai-quick" data-p="Change hero 3D scene to facet glass shards and keep electric lime theme" type="button">Use Facet 3D Shards</button>
+          <button class="btn-out ai-quick" data-p="Switch 3D hero to cube and set animationSpeed to 1.4" type="button">Use 3D Cube + 1.4x Speed</button>
+          <button class="btn-out ai-quick" data-p="Restore hero to halo prism and set theme accent back to #c9f300 and brand name to OPAREEX" type="button">Restore Opareex Default</button>
+          <button class="btn-out ai-quick" data-p="Show me the current site-config summary without changing anything" type="button">Inspect Current Config</button>
+        </div>
+
+        <form id="ai-form" style="display:flex;gap:10px;">
+          <input class="inp" id="ai-input" type="text" placeholder="root@opareex:~# Type command in English or Banglish..." required />
+          <button class="btn-lime" id="ai-send" type="submit">Run AI</button>
         </form>
+      </div>
+
+      <!-- TAB 2: 3D ENGINE, THEME & MOTION -->
+      <div class="tab-view" id="tab-engine">
+        <span class="mono" style="color:var(--adm-accent);font-size:11px;">// 3D ENGINE &amp; MOTION PHYSICS</span>
+        <div class="field">
+          <label>Active 3D Hero Scene</label>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;" id="hero-mode-picks">
+            <button class="btn-out" data-hero="halo" type="button">A) Halo 3D Glass Prism</button>
+            <button class="btn-out" data-hero="facet" type="button">B) Facet Glass Shards</button>
+            <button class="btn-out" data-hero="cube" type="button">C) 3D Dispersion Cube</button>
+            <button class="btn-out" data-hero="valley" type="button">D) Night Particle Valley</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="cfg-speed">Animation Speed (<span id="lbl-speed">1.0</span>x)</label>
+            <input id="cfg-speed" type="range" min="0.4" max="2.0" step="0.1" value="1.0" />
+          </div>
+          <div class="field">
+            <label for="cfg-accent">Primary Accent Color</label>
+            <input class="inp" id="cfg-accent" type="color" value="#c9f300" style="height:44px;padding:4px;" />
+          </div>
+          <div class="field">
+            <label for="cfg-bg">Background Color</label>
+            <input class="inp" id="cfg-bg" type="color" value="#07080a" style="height:44px;padding:4px;" />
+          </div>
+          <div class="field">
+            <label for="cfg-ink">Text Ink Color</label>
+            <input class="inp" id="cfg-ink" type="color" value="#f4f3ee" style="height:44px;padding:4px;" />
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: BRAND & COPY -->
+      <div class="tab-view" id="tab-copy">
+        <span class="mono" style="color:var(--adm-accent);font-size:11px;">// BRAND, HERO COPY &amp; SOCIALS</span>
+        <div class="grid-2">
+          <div class="field"><label>Studio Name</label><input class="inp" id="cfg-bname" type="text" /></div>
+          <div class="field"><label>Tagline</label><input class="inp" id="cfg-btag" type="text" /></div>
+          <div class="field"><label>Email</label><input class="inp" id="cfg-email" type="email" /></div>
+          <div class="field"><label>Facebook Handle</label><input class="inp" id="cfg-fb" type="text" /></div>
+          <div class="field"><label>Instagram Handle</label><input class="inp" id="cfg-ig" type="text" /></div>
+          <div class="field"><label>Hero Badge</label><input class="inp" id="cfg-hbadge" type="text" /></div>
+          <div class="field"><label>Hero Headline Top</label><input class="inp" id="cfg-htop" type="text" /></div>
+          <div class="field"><label>Hero Headline Bottom</label><input class="inp" id="cfg-hbot" type="text" /></div>
+          <div class="field" style="grid-column:1/-1;"><label>Hero Lead Description</label><textarea class="inp" id="cfg-hlead" rows="3"></textarea></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: VIDEOS & WORK -->
+      <div class="tab-view" id="tab-media">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="mono" style="color:var(--adm-accent);font-size:11px;">// VIDEO SAMPLES (WORK.HTML)</span>
+          <button class="btn-lime" id="btn-add-video" type="button" style="padding:7px 14px;font-size:12px;">+ Add Video Sample</button>
+        </div>
+        <div id="videos-editor" style="display:flex;flex-direction:column;gap:12px;"></div>
+      </div>
+
+      <!-- TAB 5: ADMIN OS & PASSCODE -->
+      <div class="tab-view" id="tab-sys">
+        <span class="mono" style="color:var(--adm-accent);font-size:11px;">// CUSTOMIZE ROUTER OS &amp; PASSCODE</span>
+        <div class="grid-2">
+          <div class="field"><label>Router Panel Title</label><input class="inp" id="adm-title" type="text" /></div>
+          <div class="field"><label>Router Accent Color</label><input class="inp" id="adm-accent" type="color" value="#c9f300" style="height:44px;padding:4px;" /></div>
+        </div>
+
+        <div class="card-item" style="margin-top:8px;">
+          <strong style="font-size:15px;">Change Admin Passcode</strong>
+          <p style="font-size:13px;color:var(--adm-muted);">Saves an encrypted passcode hash into <code>assets/data/auth.json</code> on GitHub.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <input class="inp" id="new-passcode" type="password" placeholder="New passcode (min 8 chars)..." style="flex:1;min-width:200px;" />
+            <button class="btn-lime" id="btn-change-pass" type="button">Update Password</button>
+          </div>
+          <div id="pass-msg" class="mono" style="font-size:12px;"></div>
+        </div>
       </div>
     </section>
 
-    <aside class="preview-pane card">
-      <h3>Live Preview</h3>
-      <iframe id="preview-frame" src="index.html?preview=1" style="width:100%; height:400px; border:none;"></iframe>
+    <!-- LIVE PREVIEW PANE -->
+    <aside class="preview-pane">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="mono" style="font-size:11.5px;color:var(--adm-accent);">LIVE PREVIEW</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn-out pv-page active" data-page="index.html" type="button" style="padding:5px 10px;">Home</button>
+          <button class="btn-out pv-page" data-page="work.html" type="button" style="padding:5px 10px;">Work</button>
+          <button class="btn-out" id="btn-refresh-pv" type="button" style="padding:5px 10px;">↻</button>
+        </div>
+      </div>
+      <iframe class="preview-frame" id="preview-frame" title="Opareex Live Preview" src="index.html?preview=1"></iframe>
     </aside>
   </main>
 
+  <div class="toast" id="toast"></div>
+
   <script>
-    // 1. Auth & Login
-    document.getElementById('login-btn').addEventListener('click', async () => {
-      const pass = document.getElementById('login-pass').value;
-      const res = await fetch('/api/auth', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({ action: 'login', passcode: pass })
-      });
-      if (res.ok) {
-        document.getElementById('gate').style.display = 'none';
-        document.getElementById('main-ui').style.display = 'grid';
-        loadConfig();
-      } else alert('Passcode Rejected');
-    });
+    let cfg = {};
+    let pvPage = 'index.html';
 
-    // 2. AI Command Logic
-    const aiLog = document.getElementById('ai-log');
-    const aiForm = document.getElementById('ai-form');
-    const aiInput = document.getElementById('ai-input');
-    let currentCfg = {};
+    const gate = document.getElementById('gate');
+    const toastEl = document.getElementById('toast');
 
-    async function loadConfig() {
-      const res = await fetch('assets/data/site-config.json?t=' + Date.now());
-      currentCfg = await res.json();
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    aiForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const cmd = aiInput.value;
-      aiLog.innerHTML += `<div class="ai-msg user">root@opareex:~# ${cmd}</div>`;
-      aiInput.value = '';
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      setTimeout(() => toastEl.classList.remove('show'), 2800);
+    }
 
+    function deepMerge(target, patch) {
+      if (!patch || typeof patch !== 'object') return target;
+      const out = Array.isArray(target) ? [...target] : { ...target };
+      for (const k of Object.keys(patch)) {
+        if (patch[k] && typeof patch[k] === 'object' && !Array.isArray(patch[k]) && out[k] && typeof out[k] === 'object') {
+          out[k] = deepMerge(out[k], patch[k]);
+        } else {
+          out[k] = patch[k];
+        }
+      }
+      return out;
+    }
+
+    function pushPreview() {
+      if (!cfg) return;
+      sessionStorage.setItem('opareex_preview_config', JSON.stringify(cfg));
+      applyAdminTheme();
+      const frame = document.getElementById('preview-frame');
+      frame.src = `${pvPage}?preview=1&t=${Date.now()}`;
+    }
+
+    function applyAdminTheme() {
+      if (!cfg?.adminTheme) return;
+      const r = document.documentElement.style;
+      if (cfg.adminTheme.accent) r.setProperty('--adm-accent', cfg.adminTheme.accent);
+      if (cfg.adminTheme.bg) r.setProperty('--adm-bg', cfg.adminTheme.bg);
+      if (cfg.adminTheme.panelTitle) document.getElementById('hdr-title').textContent = cfg.adminTheme.panelTitle;
+    }
+
+    function populateUI() {
+      if (!cfg) return;
+      cfg.brand = cfg.brand || {};
+      cfg.theme = cfg.theme || {};
+      cfg.motion = cfg.motion || {};
+      cfg.hero = cfg.hero || {};
+      cfg.adminTheme = cfg.adminTheme || {};
+
+      applyAdminTheme();
+      document.querySelectorAll('#hero-mode-picks button').forEach((b) => {
+        b.classList.toggle('active', b.dataset.hero === cfg.motion.activeHero);
+      });
+      document.getElementById('cfg-speed').value = cfg.motion.animationSpeed || 1;
+      document.getElementById('lbl-speed').textContent = cfg.motion.animationSpeed || 1;
+      document.getElementById('cfg-accent').value = cfg.theme.accent || '#c9f300';
+      document.getElementById('cfg-bg').value = cfg.theme.bg || '#07080a';
+      document.getElementById('cfg-ink').value = cfg.theme.ink || '#f4f3ee';
+
+      document.getElementById('cfg-bname').value = cfg.brand.name || '';
+      document.getElementById('cfg-btag').value = cfg.brand.tagline || '';
+      document.getElementById('cfg-email').value = cfg.brand.email || '';
+      document.getElementById('cfg-fb').value = cfg.brand.facebook || '';
+      document.getElementById('cfg-ig').value = cfg.brand.instagram || '';
+      document.getElementById('cfg-hbadge').value = cfg.hero.badge || '';
+      document.getElementById('cfg-htop').value = cfg.hero.titleTop || '';
+      document.getElementById('cfg-hbot').value = cfg.hero.titleBottom || '';
+      document.getElementById('cfg-hlead').value = cfg.hero.lead || '';
+
+      document.getElementById('adm-title').value = cfg.adminTheme.panelTitle || 'OPAREEX CORE // 192.168.0.1';
+      document.getElementById('adm-accent').value = cfg.adminTheme.accent || '#c9f300';
+
+      renderVideosEditor();
+    }
+
+    function renderVideosEditor() {
+      const wrap = document.getElementById('videos-editor');
+      wrap.innerHTML = '';
+      (cfg.videos || []).forEach((v, idx) => {
+        const div = document.createElement('div');
+        div.className = 'card-item';
+        div.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong class="mono" style="font-size:12px;color:var(--adm-accent);">VIDEO #${idx + 1}</strong>
+            <button class="btn-out" data-del="${idx}" type="button" style="padding:4px 10px;font-size:11px;">Remove</button>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Title</label><input class="inp" data-k="title" value="${esc(v.title).replace(/"/g, '&quot;')}" /></div>
+            <div class="field"><label>Type (mp4 / youtube)</label><input class="inp" data-k="type" value="${esc(v.type || 'mp4')}" /></div>
+            <div class="field"><label>Aspect (16:9 / 9:16)</label><input class="inp" data-k="aspect" value="${esc(v.aspect || '16:9')}" /></div>
+            <div class="field"><label>Category</label><input class="inp" data-k="category" value="${esc(v.category).replace(/"/g, '&quot;')}" /></div>
+            <div class="field" style="grid-column:1/-1;"><label>Video URL / Path</label><input class="inp" data-k="src" value="${esc(v.src).replace(/"/g, '&quot;')}" /></div>
+          </div>
+        `;
+        div.querySelectorAll('input').forEach((inp) => {
+          inp.addEventListener('change', () => {
+            cfg.videos[idx][inp.dataset.k] = inp.value;
+            pushPreview();
+          });
+        });
+        div.querySelector('[data-del]').addEventListener('click', () => {
+          cfg.videos.splice(idx, 1);
+          renderVideosEditor();
+          pushPreview();
+        });
+        wrap.appendChild(div);
+      });
+    }
+
+    document.getElementById('btn-add-video').addEventListener('click', () => {
+      cfg.videos = cfg.videos || [];
+      cfg.videos.push({ title: 'New Video Sample', category: 'Video Editing', aspect: '16:9', type: 'youtube', src: 'https://www.youtube.com/watch?v=', poster: '', note: '' });
+      renderVideosEditor();
+      pushPreview();
+    });
+
+    async function checkAuth() {
+      try {
+        const res = await fetch('/api/auth');
+        const info = await res.json();
+        document.getElementById('login-env-info').textContent =
+          `STATUS → PASSCODE:${info.hasEnvPass ? 'OK' : 'MISSING'} · GEMINI:${info.hasGemini ? 'OK' : 'MISSING'} · GITHUB:${info.hasGitHub ? 'OK' : 'OPTIONAL'}`;
+        document.getElementById('pill-gemini').innerHTML = `<i class="${info.hasGemini ? 'dot-ok' : 'dot-warn'}"></i><span>Gemini ${info.hasGemini ? 'Active' : 'Missing'}</span>`;
+        document.getElementById('pill-github').innerHTML = `<i class="${info.hasGitHub ? 'dot-ok' : 'dot-warn'}"></i><span>Auto-Deploy ${info.hasGitHub ? 'Ready' : 'Export Only'}</span>`;
+
+        if (info.authenticated) {
+          gate.classList.add('hidden');
+          await loadConfig();
+        }
+      } catch {
+        document.getElementById('login-env-info').textContent = 'Serverless API not active.';
+      }
+    }
+
+    async function loadConfig() {
+      const r = await fetch('assets/data/site-config.json?v=' + Date.now());
+      cfg = await r.json();
+      populateUI();
+      pushPreview();
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('login-err');
+      errEl.textContent = '';
+      const passcode = document.getElementById('login-pass').value;
+      const res = await fetch('/api/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'login', passcode })
+      });
+      const data = await res.json();
+      if (!res.ok) { errEl.textContent = data.error || 'Login failed'; return; }
+      gate.classList.add('hidden');
+      await loadConfig();
+    });
+
+    document.getElementById('btn-logout').addEventListener('click', async () => {
+      await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'logout' }) });
+      location.reload();
+    });
+
+    document.querySelectorAll('.nav-tab').forEach((t) => {
+      t.addEventListener('click', () => {
+        document.querySelectorAll('.nav-tab').forEach((x) => x.classList.toggle('active', x === t));
+        document.querySelectorAll('.tab-view').forEach((v) => v.classList.toggle('active', v.id === 'tab-' + t.dataset.tab));
+      });
+    });
+
+    document.querySelectorAll('#hero-mode-picks button').forEach((b) => {
+      b.addEventListener('click', () => {
+        cfg.motion.activeHero = b.dataset.hero;
+        populateUI(); pushPreview();
+      });
+    });
+    document.getElementById('cfg-speed').addEventListener('input', (e) => {
+      cfg.motion.animationSpeed = Number(e.target.value);
+      document.getElementById('lbl-speed').textContent = e.target.value;
+      pushPreview();
+    });
+    [['cfg-accent','theme','accent'], ['cfg-bg','theme','bg'], ['cfg-ink','theme','ink'],
+     ['cfg-bname','brand','name'], ['cfg-btag','brand','tagline'], ['cfg-email','brand','email'],
+     ['cfg-fb','brand','facebook'], ['cfg-ig','brand','instagram'], ['cfg-hbadge','hero','badge'],
+     ['cfg-htop','hero','titleTop'], ['cfg-hbot','hero','titleBottom'], ['cfg-hlead','hero','lead'],
+     ['adm-title','adminTheme','panelTitle'], ['adm-accent','adminTheme','accent']
+    ].forEach(([id, sec, key]) => {
+      document.getElementById(id).addEventListener('change', (e) => {
+        cfg[sec][key] = e.target.value;
+        pushPreview();
+      });
+    });
+
+    async function saveAndDeploy(commitMessage) {
+      const btn = document.getElementById('btn-save-deploy');
+      btn.disabled = true; btn.textContent = 'Deploying...';
+      try {
+        const res = await fetch('/api/save-config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ config: cfg, commitMessage })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Save failed');
+        toast('Saved to GitHub! Vercel is publishing live (~15s)...');
+        return true;
+      } catch (err) {
+        toast('Error: ' + err.message);
+        return false;
+      } finally {
+        btn.disabled = false; btn.textContent = 'Save & Deploy Live →';
+      }
+    }
+
+    const aiLog = document.getElementById('ai-log');
+    const aiInput = document.getElementById('ai-input');
+    const aiSend = document.getElementById('ai-send');
+
+    function addLog(html, cls) {
+      const d = document.createElement('div');
+      d.className = 'ai-msg ' + cls;
+      d.innerHTML = html;
+      aiLog.appendChild(d);
+      aiLog.scrollTop = aiLog.scrollHeight;
+    }
+
+    async function sendToGemini(cmd) {
+      addLog(`root@opareex:~# ${esc(cmd)}`, 'user');
+      aiSend.disabled = true; aiSend.textContent = 'Thinking...';
       try {
         const res = await fetch('/api/gemini', {
           method: 'POST',
-          headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({ command: cmd, currentConfig: currentCfg })
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ command: cmd, currentConfig: cfg })
         });
         const data = await res.json();
-        
-        // JSON ফিক্সড পার্সিং
-        if(data.patch) {
-            currentCfg = { ...currentCfg, ...data.patch };
-            // Auto Save to Github
-            fetch('/api/save-config', {
-                method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({ config: currentCfg, commitMessage: 'AI update: ' + cmd })
-            });
-            document.getElementById('preview-frame').src = 'index.html?preview=1&t=' + Date.now();
+        if (!res.ok) throw new Error(data.error || 'Gemini failed');
+
+        addLog(`<strong>GEMINI (${esc(data.model)}):</strong> ${esc(data.reply)}`, 'bot');
+
+        if (data.patch) {
+          cfg = deepMerge(cfg, data.patch);
+          populateUI();
+          pushPreview();
+          addLog(`PATCH APPLIED:\n${esc(JSON.stringify(data.patch, null, 2))}`, 'patch');
+
+          if (document.getElementById('chk-auto-save').checked) {
+            await saveAndDeploy('AI update: ' + cmd.slice(0, 60));
+          } else {
+            toast('Preview updated! Click "Save & Deploy Live →" when ready.');
+          }
         }
-        
-        aiLog.innerHTML += `<div class="ai-msg bot"><strong>AI:</strong> ${data.reply}</div>`;
       } catch (err) {
-        aiLog.innerHTML += `<div class="ai-msg err">Error: ${err.message}</div>`;
+        addLog(`ERROR: ${esc(err.message)}`, 'err');
+      } finally {
+        aiSend.disabled = false; aiSend.textContent = 'Run AI';
       }
+    }
+
+    document.getElementById('ai-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = aiInput.value.trim();
+      if (!val) return;
+      aiInput.value = '';
+      sendToGemini(val);
     });
+    document.querySelectorAll('.ai-quick').forEach((b) => {
+      b.addEventListener('click', () => sendToGemini(b.dataset.p));
+    });
+
+    document.getElementById('btn-save-deploy').addEventListener('click', () => saveAndDeploy('Update site-config.json via Opareex Core OS'));
+
+    document.getElementById('btn-export').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'site-config.json';
+      a.click();
+    });
+
+    document.getElementById('btn-change-pass').addEventListener('click', async () => {
+      const msgEl = document.getElementById('pass-msg');
+      const newPasscode = document.getElementById('new-passcode').value;
+      msgEl.textContent = 'Updating...';
+      const res = await fetch('/api/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'change-password', newPasscode })
+      });
+      const data = await res.json();
+      msgEl.style.color = res.ok ? 'var(--adm-accent)' : '#ff8e8e';
+      msgEl.textContent = res.ok ? data.message : data.error;
+    });
+
+    document.querySelectorAll('.pv-page').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.pv-page').forEach((x) => x.classList.toggle('active', x === b));
+        pvPage = b.dataset.page;
+        pushPreview();
+      });
+    });
+    document.getElementById('btn-refresh-pv').addEventListener('click', pushPreview);
+
+    checkAuth();
   </script>
 </body>
 </html>
