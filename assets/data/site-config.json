@@ -1,6 +1,6 @@
 {
   "brand": {
-    "name": "Opareex Architect",
+    "name": "Opareex",
     "tagline": "Creative, Web & AI Automation Studio",
     "email": "opareexinfo@gmail.com",
     "facebook": "@opareex",
@@ -30,7 +30,7 @@
     "promptPrefix": "opareex@core:~#"
   },
   "hero": {
-    "badge": "Opareex Architect // Creative, Web & AI Automation Studio",
+    "badge": "Opareex // Creative, Web & AI Automation Studio",
     "titleTop": "CRAFTING BOLD",
     "morphWords": [
       "Websites",
