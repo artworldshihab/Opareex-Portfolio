@@ -24,10 +24,10 @@
     "customCursor": true
   },
   "adminTheme": {
-    "panelTitle": "OPAREEX ARCHITECT // CORE CONTROL SYSTEM",
+    "panelTitle": "OPAREEX OS // CORE CONTROL SYSTEM",
     "accent": "#d4ff00",
     "bg": "#060709",
-    "promptPrefix": "opareex@architect:~#"
+    "promptPrefix": "opareex@core:~#"
   },
   "hero": {
     "badge": "Opareex Architect // Creative, Web & AI Automation Studio",
