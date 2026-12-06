@@ -1,6 +1,6 @@
 {
   "brand": {
-    "name": "OPAREEX",
+    "name": "Cyber Motion Hub",
     "tagline": "Creative, Web & AI Automation Studio",
     "email": "opareexinfo@gmail.com",
     "facebook": "@opareex",
@@ -13,7 +13,7 @@
     "bg": "#07080a",
     "surfaceSolid": "#111318",
     "ink": "#f4f3ee",
-    "accent": "#c9f300",
+    "accent": "#8f00ff",
     "accentInk": "#111500"
   },
   "motion": {
