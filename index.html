@@ -11,107 +11,399 @@
   <meta property="og:title" content="Opareex — Creative, Web &amp; AI Automation Studio" />
   <meta property="og:description" content="Websites, creative media, and official-API AI automation engineered with discipline and restraint." />
   <meta property="og:url" content="https://opareex.vercel.app/" />
+  <meta property="og:image" content="https://opareex.vercel.app/assets/images/opareex-mark.svg" />
   <link rel="icon" type="image/svg+xml" href="assets/images/opareex-mark.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/opareex.css" />
 
-  <style>
-    /* =====================================================
-       120FPS ROBUST FALLBACK & FX STAGE
-    ===================================================== */
-    .bg-master-stage {
-      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
-      background: radial-gradient(circle at 50% 30%, #151d0d 0%, #07080a 75%);
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
     }
-    #fx-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
-    .hero-3d-stage { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
-    .hero-scrim {
-      position: absolute; inset: 0; z-index: 3;
-      background: radial-gradient(circle at 65% 50%, rgba(7, 8, 10, 0.12) 0%, rgba(7, 8, 10, 0.78) 68%, #07080a 100%),
-                  linear-gradient(180deg, rgba(7, 8, 10, 0.4) 0%, transparent 40%, rgba(7, 8, 10, 0.95) 100%);
+  }
+  </script>
+
+  <style>
+    /* Background FX Layer */
+    .bg-master-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: radial-gradient(circle at 60% 35%, #151d0d 0%, #07080a 75%);
+    }
+    #fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
     }
 
-    .hero-wrap { position: relative; min-height: 100svh; overflow: hidden; display: flex; align-items: center; z-index: 2; }
-    .hero-inner {
-      position: relative; z-index: 4; max-width: 1340px; width: 100%; margin: 0 auto;
-      padding: 112px var(--pad) 72px; display: grid; grid-template-columns: 1.15fr 0.95fr; align-items: center; gap: clamp(24px, 4vw, 56px);
+    /* Hero Stage + 3D WebGL Layer */
+    .hero-wrap {
+      position: relative;
+      min-height: 100svh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      z-index: 2;
     }
-    .hero-copy { max-width: 620px; }
-    .hero-title { font-size: clamp(46px, 6.2vw, 96px); line-height: 0.92; margin: 18px 0 22px; }
+    .hero-3d-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: auto;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 65% 48%, rgba(7, 8, 10, 0.08) 0%, rgba(7, 8, 10, 0.65) 70%, #07080a 100%),
+        linear-gradient(180deg, rgba(7, 8, 10, 0.35) 0%, transparent 40%, rgba(7, 8, 10, 0.94) 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 4;
+      max-width: 1340px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 108px var(--pad) 92px;
+      display: grid;
+      grid-template-columns: 1.12fr 0.95fr;
+      align-items: center;
+      gap: clamp(24px, 4vw, 56px);
+      pointer-events: none;
+    }
+    .hero-copy { max-width: 620px; pointer-events: auto; }
+    .hero-title { font-size: clamp(44px, 5.8vw, 90px); line-height: 0.92; margin: 18px 0 22px; }
     .morph-word { color: var(--lime); display: inline-block; transition: opacity 0.24s ease, transform 0.28s var(--ease); }
     .morph-word.swap { opacity: 0; transform: translate3d(0, 12px, 0); }
-    .hero-lead { font-size: clamp(16px, 1.3vw, 19px); color: var(--muted); max-width: 52ch; margin: 0 0 28px; }
+    .hero-lead { font-size: clamp(15.5px, 1.25vw, 18.5px); color: var(--muted); max-width: 52ch; margin: 0 0 28px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 
-    /* Interactive 3D / Cyber Canvas Frame */
+    /* =====================================================
+       ANIME MALE CYBER-OPERATOR + FLOATING BADGES + MATRIX CODE
+    ===================================================== */
+    .avatar-showcase-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 460px;
+      width: 100%;
+      pointer-events: none;
+    }
+    .float-badge {
+      position: absolute;
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: rgba(12, 15, 21, 0.88);
+      border: 1px solid var(--lime-border);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65), 0 0 18px rgba(201, 243, 0, 0.14);
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--ink);
+      white-space: nowrap;
+      animation: badgeFloat 4.2s ease-in-out infinite alternate;
+    }
+    .badge-top-right { top: 14px; right: 6px; animation-delay: 0.2s; }
+    .badge-mid-right { top: 112px; right: -8px; animation-delay: 0.8s; background: rgba(201, 243, 0, 0.09); border-color: var(--lime); }
+    .badge-mid-right strong { color: var(--lime); }
+    .badge-bottom-left { bottom: 24px; left: 6px; animation-delay: 1.4s; }
+    @keyframes badgeFloat {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      100% { transform: translate3d(0, -10px, 0) rotate(1deg); }
+    }
+
     .spotlight-frame {
-      position: relative; border-radius: 28px; border: 1px solid var(--lime-border);
-      background: radial-gradient(circle at 50% 35%, rgba(201, 243, 0, 0.16), rgba(15, 17, 22, 0.96) 72%);
-      overflow: hidden; aspect-ratio: 4 / 4.9; max-height: 540px; width: 100%;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8), 0 0 45px rgba(201, 243, 0, 0.15); display: grid; place-items: center;
+      position: relative;
+      pointer-events: auto;
+      border-radius: 50%;
+      border: 2px solid var(--lime-border);
+      background: radial-gradient(circle at 45% 35%, rgba(201, 243, 0, 0.16), rgba(11, 13, 18, 0.86) 74%);
+      backdrop-filter: blur(8px);
+      overflow: hidden;
+      width: clamp(275px, 27vw, 375px);
+      height: clamp(275px, 27vw, 375px);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.82), 0 0 46px rgba(201, 243, 0, 0.18);
+      cursor: crosshair;
+      flex-shrink: 0;
     }
-    #three-fallback-canvas { width: 100%; height: 100%; display: block; }
+    .spotlight-stack {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .char-front {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      pointer-events: none;
+      z-index: 1;
+      filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.85));
+    }
+    .char-front svg { width: 92%; height: 92%; object-fit: contain; }
 
+    .char-back {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: 50%;
+      mask-image: radial-gradient(circle 0px at 50% 50%, #000 58%, transparent 100%);
+      -webkit-mask-image: radial-gradient(circle 0px at 50% 50%, #000 58%, transparent 100%);
+    }
+    #matrix-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      mix-blend-mode: screen;
+    }
+    .cyber-wireframe {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+    .cyber-wireframe svg {
+      width: 92%;
+      height: 92%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 18px rgba(201, 243, 0, 0.85));
+    }
+    .spotlight-ring {
+      position: absolute;
+      top: 0; left: 0;
+      width: 260px; height: 260px;
+      margin: -130px 0 0 -130px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(201, 243, 0, 0.72);
+      box-shadow: inset 0 0 18px rgba(201, 243, 0, 0.25), 0 0 22px rgba(201, 243, 0, 0.35);
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: opacity 0.22s ease;
+    }
+    .spotlight-hud {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      z-index: 4;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(7, 8, 10, 0.9);
+      border: 1px solid var(--lime-border);
+      font-family: 'DM Mono', monospace;
+      font-size: 9.5px;
+      color: var(--lime);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* 3D Engine Switcher Dock */
     .engine-dock {
-      position: absolute; left: var(--pad); bottom: 24px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-      padding: 5px; border-radius: 999px; background: rgba(11, 13, 18, 0.88); border: 1px solid var(--border); backdrop-filter: blur(10px);
+      position: absolute;
+      left: var(--pad);
+      bottom: 22px;
+      z-index: 6;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(11, 13, 18, 0.88);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
     }
-    .engine-btn { padding: 7px 14px; border-radius: 999px; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); transition: all 0.2s ease; }
-    .engine-btn[aria-pressed="true"] { background: var(--lime); color: var(--lime-ink); font-weight: 700; }
+    .engine-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      transition: all 0.2s ease;
+    }
+    .engine-btn[aria-pressed="true"] {
+      background: var(--lime);
+      color: var(--lime-ink);
+      font-weight: 700;
+    }
+    .engine-hint {
+      position: absolute;
+      right: var(--pad);
+      bottom: 28px;
+      z-index: 6;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--lime);
+      letter-spacing: 0.08em;
+      pointer-events: none;
+    }
 
-    .marquee-bar { position: relative; z-index: 2; overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 14px 0; background: rgba(7,8,10,0.86); }
+    /* Kinetic Marquee */
+    .marquee-bar { position: relative; z-index: 2; overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 14px 0; background: rgba(7, 8, 10, 0.88); }
     .marquee-track { display: flex; width: max-content; gap: 40px; animation: marquee 28s linear infinite; will-change: transform; }
     .marquee-bar:hover .marquee-track { animation-play-state: paused; }
     .marquee-track span { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; display: inline-flex; gap: 18px; align-items: center; }
     .marquee-track span::after { content: "◆"; color: var(--lime); font-size: 9px; }
     @keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
 
-    .char-manifesto { font-size: clamp(22px, 3vw, 44px); line-height: 1.28; font-weight: 500; letter-spacing: -0.02em; max-width: 28ch; margin: 0 auto; text-align: center; }
+    /* Reel Categories Showcase */
+    .reel-showcase-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; margin-top: 24px; }
+    .reel-category-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .reel-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .reel-thumb {
+      aspect-ratio: 9 / 16;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #090b0e;
+      position: relative;
+    }
+    .reel-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s var(--ease); }
+    .reel-category-card:hover .reel-thumb img { transform: scale(1.04); }
+    .reel-tag {
+      position: absolute;
+      left: 8px; bottom: 8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(7, 8, 10, 0.88);
+      border: 1px solid var(--lime-border);
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--lime);
+    }
+
+    /* Jack Character Reveal */
+    .char-manifesto {
+      font-size: clamp(22px, 3vw, 44px);
+      line-height: 1.28;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      max-width: 28ch;
+      margin: 0 auto;
+      text-align: center;
+    }
     .char-manifesto span { opacity: 0.2; transition: opacity 0.12s linear; }
     .char-manifesto span.lit { opacity: 1; text-shadow: 0 0 14px rgba(201, 243, 0, 0.45); }
 
+    /* Jack Sticky Stacking Cards */
     .stack-wrap { display: flex; flex-direction: column; gap: 28px; position: relative; }
     .stack-card {
-      position: sticky; top: calc(92px + var(--idx, 0) * 22px); background: var(--surface-solid); border: 1.5px solid var(--border);
-      border-radius: 26px; padding: clamp(22px, 3vw, 36px); display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; align-items: center;
-      box-shadow: 0 -12px 42px rgba(0, 0, 0, 0.65); transition: border-color 0.25s ease, transform 0.25s var(--ease);
+      position: sticky;
+      top: calc(92px + var(--idx, 0) * 22px);
+      background: var(--surface-solid);
+      border: 1.5px solid var(--border);
+      border-radius: 26px;
+      padding: clamp(22px, 3vw, 36px);
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 -12px 42px rgba(0, 0, 0, 0.65);
+      transition: border-color 0.25s ease, transform 0.25s var(--ease);
     }
     .stack-card:hover { border-color: var(--lime-border); transform: translateY(-4px); }
-    .stack-img { border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid var(--border); background: #090b0f; }
+    .stack-img { border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid var(--border); background: #090b0f; position: relative; }
     .stack-img img { width: 100%; height: 100%; object-fit: cover; }
 
+    /* Grids */
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-    .srv-tile, .why-tile { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .srv-tile, .why-tile, .step-tile {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
     .srv-tile h3 { font-size: 19px; margin: 6px 0; font-weight: 700; }
-    .srv-tile p, .why-tile p { margin: 0; font-size: 14px; color: var(--muted); }
+    .srv-tile p, .why-tile p, .step-tile p { margin: 0; font-size: 14px; color: var(--muted); }
     .tile-top { display: flex; justify-content: space-between; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--lime); text-transform: uppercase; }
 
+    /* Level Up CTA */
+    .level-up-box {
+      background: linear-gradient(135deg, rgba(201, 243, 0, 0.11) 0%, rgba(13, 16, 22, 0.96) 65%);
+      border: 1.5px solid var(--lime-border);
+      border-radius: 28px;
+      padding: clamp(34px, 5vw, 64px);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(201, 243, 0, 0.14);
+    }
+
     @media (max-width: 960px) {
-      .hero-inner { grid-template-columns: 1fr; padding-top: 96px; }
-      .spotlight-frame { max-height: 420px; }
-      .stack-card { grid-template-columns: 1fr; position: static; }
+      .hero-inner { grid-template-columns: 1fr; padding-top: 96px; padding-bottom: 90px; text-align: center; }
+      .hero-copy { margin: 0 auto; }
+      .hero-actions { justify-content: center; }
+      .avatar-showcase-box { min-height: 390px; }
+      .badge-top-right { right: 12px; }
+      .badge-mid-right { right: 4px; }
+      .badge-bottom-left { left: 12px; }
+      .reel-showcase-grid, .stack-card { grid-template-columns: 1fr; position: static; }
       .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 720px) {
       .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .badge-mid-right, .engine-hint { display: none; }
     }
   </style>
 </head>
 <body>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
   <div class="op-cursor-dot" id="op-cursor-dot" aria-hidden="true"></div>
   <div class="op-cursor-ring" id="op-cursor-ring" aria-hidden="true"></div>
 
-  <!-- Background Stage -->
   <div class="bg-master-stage" aria-hidden="true">
     <canvas id="fx-canvas"></canvas>
-    <div class="hero-3d-stage" id="hero-3d-stage"></div>
-    <div class="hero-scrim"></div>
   </div>
 
+  <!-- Header -->
   <header class="site-header">
     <a class="brand-link" id="brand-logo" href="index.html" aria-label="Opareex Home">
       <img class="brand-mark" src="assets/images/opareex-mark.svg" alt="Opareex Logo" />
@@ -126,7 +418,6 @@
       <a href="contact.html" data-scramble>Contact</a>
     </nav>
     <div class="header-actions">
-      <a class="outline-pill desktop-only" href="admin.html" style="font-family:'DM Mono',monospace;font-size:12px;">Admin OS</a>
       <a class="cta-pill desktop-only" href="contact.html" data-cfg="hero.primaryCta">Let’s Work Together →</a>
       <button class="burger-btn" id="burger-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
         <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -140,13 +431,15 @@
     <a href="services.html">Services</a>
     <a href="work.html">Work</a>
     <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-    <a href="admin.html" style="color:var(--lime);">Admin OS</a>
+    <a href="contact.html">Let’s Work Together</a>
   </div>
 
   <main>
-    <!-- HERO SECTION -->
+    <!-- 1. HERO: 4-MODE 3D ENGINE + ANIME MALE CYBER-OPERATOR + FLOATING BADGES -->
     <section class="hero-wrap">
+      <div class="hero-3d-stage" id="hero-3d-stage" aria-hidden="true"></div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
       <div class="hero-inner">
         <div class="hero-copy">
           <span class="op-badge"><span class="op-dot"></span><span data-cfg="hero.badge">Opareex // Creative, Web &amp; AI Automation Studio</span></span>
@@ -164,22 +457,64 @@
           </div>
         </div>
 
-        <!-- 3D Interactive Canvas Box (Zero-Error WebGL Fallback + Rotating Cube) -->
-        <div class="spotlight-frame reveal">
-          <canvas id="three-fallback-canvas"></canvas>
+        <!-- Anime Male Cyber-Operator + Live Matrix Coding Hover + Floating Badges -->
+        <div class="avatar-showcase-box reveal">
+          <div class="float-badge badge-top-right"><span class="op-dot"></span><span>Creative collabs welcome</span></div>
+          <div class="float-badge badge-mid-right"><span>⚡ <strong>120FPS</strong> Motion &amp; AI</span></div>
+          <div class="float-badge badge-bottom-left"><span>✦ Official APIs &amp; Full IP Ownership</span></div>
+
+          <div class="spotlight-frame" data-cursor-label="CODE">
+            <div class="spotlight-stack" id="spotlight-stack">
+              <div class="char-front">
+                <svg viewBox="0 0 320 380" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Anime-style Male Operator">
+                  <path d="M160 30L120 70L80 50L100 110L70 120L95 170L115 160L125 210L160 170L195 210L205 160L225 170L250 120L220 110L240 50L200 70Z" fill="#131720" stroke="#252a36" stroke-width="2"/>
+                  <path d="M125 250V290L60 340V380H260V340L195 250H125Z" fill="#1a1e28" stroke="#313747" stroke-width="2"/>
+                  <path d="M125 260L160 310L195 260H220L245 350H75L100 260H125Z" fill="#0d0f14" stroke="#c9f300" stroke-width="1.5"/>
+                  <path d="M115 130L120 200L160 250L200 200L205 130H115Z" fill="#f4ebd9" stroke="#d5c8b2" stroke-width="2"/>
+                  <polygon points="130,175 148,168 144,182" fill="#1a1e28"/>
+                  <polygon points="190,175 172,168 176,182" fill="#1a1e28"/>
+                  <circle cx="140" cy="175" r="3" fill="#c9f300"/>
+                  <circle cx="180" cy="175" r="3" fill="#c9f300"/>
+                  <path d="M160 190L158 202H162" stroke="#b2a58f" stroke-width="1.5"/>
+                  <line x1="152" y1="220" x2="168" y2="220" stroke="#313747" stroke-width="2"/>
+                </svg>
+              </div>
+
+              <div class="char-back" id="spotlight-back">
+                <canvas id="matrix-canvas"></canvas>
+                <div class="cyber-wireframe">
+                  <svg viewBox="0 0 320 380" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M160 30L120 70L80 50L100 110L70 120L95 170L115 160L125 210L160 170L195 210L205 160L225 170L250 120L220 110L240 50L200 70Z" stroke="#c9f300" stroke-width="2" stroke-dasharray="4 2"/>
+                    <path d="M125 250V290L60 340V380H260V340L195 250H125Z" stroke="#c9f300" stroke-width="1.5" stroke-dasharray="6 3"/>
+                    <circle cx="160" cy="290" r="14" fill="#0d1400" stroke="#c9f300" stroke-width="2"/>
+                    <circle cx="160" cy="290" r="5" fill="#c9f300"/>
+                    <path d="M115 130L120 200L160 250L200 200L205 130H115Z" fill="rgba(201,243,0,0.16)" stroke="#c9f300" stroke-width="2"/>
+                    <rect x="122" y="165" width="76" height="18" rx="4" fill="#c9f300"/>
+                    <line x1="122" y1="174" x2="198" y2="174" stroke="#070a00" stroke-width="2"/>
+                    <text x="160" y="224" fill="#c9f300" font-family="DM Mono" font-size="9" text-anchor="middle">&gt; SYNAPSE::0x7F &lt;</text>
+                    <text x="160" y="240" fill="#f4f3ee" font-family="DM Mono" font-size="7.5" text-anchor="middle">BYTECODE::ACTIVE</text>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="spotlight-ring" id="spotlight-ring" aria-hidden="true"></div>
+              <div class="spotlight-hud">HOVER FOR LIVE MATRIX CODE</div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- 3D Scene Switcher -->
+      <!-- 3D Engine Mode Switcher -->
       <div class="engine-dock" role="group" aria-label="Switch 3D Hero Scene">
         <button class="engine-btn" data-mode="halo" aria-pressed="true" type="button">Halo Prism</button>
         <button class="engine-btn" data-mode="facet" aria-pressed="false" type="button">Facet Shards</button>
         <button class="engine-btn" data-mode="cube" aria-pressed="false" type="button">3D Cube</button>
         <button class="engine-btn" data-mode="valley" aria-pressed="false" type="button">Night Valley</button>
       </div>
+      <div class="engine-hint" id="engine-hint">MOVE CURSOR TO STEER 3D OPTICS</div>
     </section>
 
-    <!-- MARQUEE -->
+    <!-- KINETIC MARQUEE -->
     <div class="marquee-bar" aria-label="Studio Disciplines">
       <div class="marquee-track">
         <span>AI &amp; Workflow Automation</span><span>Customer Support &amp; Message Management</span><span>Website &amp; Landing Page Development</span><span>Video Editing &amp; Content Repurposing</span><span>Social Media Design &amp; Content Support</span><span>Brand Collaboration Support</span><span>Custom AI-Powered Digital Solutions</span>
@@ -187,14 +522,71 @@
       </div>
     </div>
 
-    <!-- MANIFESTO -->
+    <!-- 2. VIDEO REEL SHOWCASE (TALKING HEAD & MOTION GRAPHICS) -->
+    <section class="container section-pad">
+      <div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:28px;">
+        <div>
+          <span class="op-badge"><span class="op-dot"></span>Video Reel Showcase</span>
+          <h2 class="disp" style="font-size:clamp(32px,3.8vw,56px);margin:14px 0 0;">
+            SPECIALIZED <span class="serif-italic" style="color:var(--lime);text-transform:none;">EDITING FORMATS</span>
+          </h2>
+        </div>
+        <a class="outline-pill" href="work.html#videos">Watch Playable Reels →</a>
+      </div>
+
+      <div class="reel-showcase-grid">
+        <div class="reel-category-card tilt-card reveal">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="mono" style="color:var(--lime);font-size:12px;">CATEGORY // 01</span>
+            <span class="op-badge" style="padding:4px 10px;font-size:10.5px;">Concept Showcase</span>
+          </div>
+          <h3 class="disp" style="font-size:26px;margin:0;">Talking Head Mastercuts</h3>
+          <p style="color:var(--muted);font-size:14.5px;margin:0;">
+            Crisp jump-cut pacing, dynamic framing, motion subtitles, and balanced audio designed for YouTube, Reels, and Shorts.
+          </p>
+          <div class="reel-strip">
+            <div class="reel-thumb">
+              <img crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115844_e3917370-94ca-4fde-b231-938c6630c739.png&w=600&q=80" alt="Talking Head Concept" />
+              <span class="reel-tag">9:16 Pod / Talk</span>
+            </div>
+            <div class="reel-thumb">
+              <img crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_9e7421de-5902-47f8-81a3-d02392c68fb0.png&w=600&q=80" alt="Creator Pacing Concept" />
+              <span class="reel-tag">Creator Pacing</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reel-category-card tilt-card reveal">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="mono" style="color:var(--lime);font-size:12px;">CATEGORY // 02</span>
+            <span class="op-badge" style="padding:4px 10px;font-size:10.5px;">Visual VFX</span>
+          </div>
+          <h3 class="disp" style="font-size:26px;margin:0;">Motion Graphics &amp; VFX</h3>
+          <p style="color:var(--muted);font-size:14.5px;margin:0;">
+            Kinetic typography, clean UI callouts, animated data cards, and sound design Foley that turn explainers into standout stories.
+          </p>
+          <div class="reel-strip">
+            <div class="reel-thumb">
+              <img crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_bc9dcc9e-09cd-4e45-9072-8d19420c45ac.png&w=600&q=80" alt="Kinetic Typography Concept" />
+              <span class="reel-tag">Kinetic Type</span>
+            </div>
+            <div class="reel-thumb">
+              <img crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115844_68bb6bd9-4c0b-4fa9-b6ae-e521d48fabeb.png&w=600&q=80" alt="Animated Explainer Concept" />
+              <span class="reel-tag">UI Motion</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. JACK-INSPIRED CHARACTER-BY-CHARACTER SCROLL MANIFESTO -->
     <section class="container section-pad">
       <p class="char-manifesto" id="char-manifesto">
         We build sharp digital websites, intentional motion stories, and official-API AI workflows—direct with the makers, with complete code ownership and zero inflated promises.
       </p>
     </section>
 
-    <!-- SERVICES -->
+    <!-- 4. ALL 07 SERVICES OVERVIEW -->
     <section class="container section-pad" style="padding-top:10px;">
       <div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:32px;">
         <div>
@@ -208,20 +600,20 @@
 
       <div class="grid-3">
         <a class="srv-tile tilt-card reveal" href="services.html#suite-01"><div><div class="tile-top"><span>01 // Automation</span><span>n8n · Make</span></div><h3>AI &amp; Workflow Automation</h3><p>Webhook pipelines linking forms, CRMs, Notion, and scoped AI with error handling.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
-        <a class="srv-tile tilt-card reveal" href="services.html#suite-02"><div><div class="tile-top"><span>02 // Messaging</span><span>Official APIs</span></div><h3>Customer Support &amp; Messaging</h3><p>Grounded FAQ assistants built on official Web, WhatsApp, Instagram, and Discord APIs.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
-        <a class="srv-tile tilt-card reveal" href="services.html#suite-03"><div><div class="tile-top"><span>03 // Web</span><span>HTML5 · Three.js</span></div><h3>Website &amp; Landing Pages</h3><p>Bespoke responsive websites engineered for clarity, 120fps motion, and SEO.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
-        <a class="srv-tile tilt-card reveal" href="services.html#suite-04"><div><div class="tile-top"><span>04 // Video</span><span>16:9 &amp; 9:16</span></div><h3>Video &amp; Content Repurposing</h3><p>YouTube mastercuts and repurposed Reels/Shorts with synced captions and clean mix.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
-        <a class="srv-tile tilt-card reveal" href="services.html#suite-05"><div><div class="tile-top"><span>05 // Design</span><span>Figma Kits</span></div><h3>Social Media Design</h3><p>Editorial carousels, thumbnails, and reusable Figma brand kits for cohesive feeds.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
+        <a class="srv-tile tilt-card reveal" href="services.html#suite-02"><div><div class="tile-top"><span>02 // Messaging</span><span>Official APIs</span></div><h3>Customer Support &amp; Message Management</h3><p>Grounded FAQ assistants built on official Web, WhatsApp, Instagram, and Discord APIs.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
+        <a class="srv-tile tilt-card reveal" href="services.html#suite-03"><div><div class="tile-top"><span>03 // Web</span><span>HTML5 · Three.js</span></div><h3>Website &amp; Landing Page Development</h3><p>Bespoke responsive websites engineered for clarity, 120fps motion, and SEO.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
+        <a class="srv-tile tilt-card reveal" href="services.html#suite-04"><div><div class="tile-top"><span>04 // Video</span><span>16:9 &amp; 9:16</span></div><h3>Video Editing &amp; Content Repurposing</h3><p>YouTube mastercuts and repurposed Reels/Shorts with synced captions and clean mix.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
+        <a class="srv-tile tilt-card reveal" href="services.html#suite-05"><div><div class="tile-top"><span>05 // Design</span><span>Figma Kits</span></div><h3>Social Media Design &amp; Content Support</h3><p>Editorial carousels, thumbnails, and reusable Figma brand kits for cohesive feeds.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
         <a class="srv-tile tilt-card reveal" href="services.html#suite-06"><div><div class="tile-top"><span>06 // Partnerships</span><span>Media Kits</span></div><h3>Brand Collaboration Support</h3><p>Media kits, sponsor decks, and rate cards (design &amp; tooling only—no guaranteed deals).</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
         <a class="srv-tile tilt-card reveal" href="services.html#suite-07" style="grid-column:1 / -1;"><div><div class="tile-top"><span>07 // Custom AI</span><span>Internal Tools · Official APIs</span></div><h3>Custom AI-Powered Digital Solutions</h3><p>Internal knowledge search tools, web utilities, and API bridges scoped around your real permissions.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
       </div>
     </section>
 
-    <!-- STACKING CARDS -->
+    <!-- 5. STICKY STACKING CONCEPT PROJECTS -->
     <section class="container section-pad">
       <div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:34px;">
         <div>
-          <span class="op-badge"><span class="op-dot"></span>Concept Demos &amp; Video Reels</span>
+          <span class="op-badge"><span class="op-dot"></span>Concept Demos &amp; Practice Projects</span>
           <h2 class="disp" style="font-size:clamp(32px,3.8vw,56px);margin:14px 0 0;">
             FEATURED <span class="serif-italic" style="color:var(--lime);text-transform:none;">CONCEPTS</span>
           </h2>
@@ -238,9 +630,10 @@
             <a class="outline-pill" href="work.html">Inspect Demo →</a>
           </div>
           <div class="stack-img">
-            <img crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_9e7421de-5902-47f8-81a3-d02392c68fb0.png&w=1100&q=85" alt="Boutique FAQ" />
+            <img crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_9e7421de-5902-47f8-81a3-d02392c68fb0.png&w=1100&q=85" alt="Boutique FAQ Concierge Concept" />
           </div>
         </article>
+
         <article class="stack-card" style="--idx:1;">
           <div>
             <span class="op-badge" style="margin-bottom:12px;">02 // Practice Project</span>
@@ -249,19 +642,56 @@
             <a class="outline-pill" href="work.html">Inspect Demo →</a>
           </div>
           <div class="stack-img">
-            <img crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_bc9dcc9e-09cd-4e45-9072-8d19420c45ac.png&w=1100&q=85" alt="Hex Studio" />
+            <img crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_bc9dcc9e-09cd-4e45-9072-8d19420c45ac.png&w=1100&q=85" alt="Hex & Editorial Studio Concept" />
+          </div>
+        </article>
+
+        <article class="stack-card" style="--idx:2;">
+          <div>
+            <span class="op-badge" style="margin-bottom:12px;">03 // Concept Demo</span>
+            <h3 class="disp" style="font-size:clamp(26px,2.8vw,40px);margin:0 0 12px;">CREATOR SHORTS &amp; SILK KIT</h3>
+            <p style="color:var(--muted);margin:0 0 18px;">Multi-aspect 9:16 repurposing workflow paired with editable Figma carousel templates.</p>
+            <a class="outline-pill" href="work.html#videos">Watch Video Samples →</a>
+          </div>
+          <div class="stack-img">
+            <img crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115844_e3917370-94ca-4fde-b231-938c6630c739.png&w=1100&q=85" alt="Creator Shorts & Silk Kit Concept" />
           </div>
         </article>
       </div>
     </section>
 
-    <!-- CTA -->
+    <!-- 6. WHY CHOOSE OPAREEX & 4-STEP PROCESS -->
+    <section class="container section-pad" style="padding-top:10px;">
+      <div class="glass-panel reveal">
+        <span class="op-badge"><span class="op-dot"></span>Why Opareex &amp; Process</span>
+        <h2 class="disp" style="font-size:clamp(30px,3.4vw,48px);margin:14px 0 24px;">BUILT WITH <span class="serif-italic" style="color:var(--lime);text-transform:none;">DISCIPLINE</span></h2>
+        <div class="grid-4" style="margin-bottom:22px;">
+          <div class="why-tile"><span class="mono" style="color:var(--lime);font-size:12px;">01 / DIRECT</span><strong>Direct Maker Access</strong><p>Collaborate straight with the builders—zero account managers.</p></div>
+          <div class="why-tile"><span class="mono" style="color:var(--lime);font-size:12px;">02 / HONEST</span><strong>Official APIs Only</strong><p>Instagram, WhatsApp, YouTube &amp; Discord within permitted OAuth rules.</p></div>
+          <div class="why-tile"><span class="mono" style="color:var(--lime);font-size:12px;">03 / OWNED</span><strong>100% Ownership</strong><p>Full source code, Figma design files, and assets transferred cleanly.</p></div>
+          <div class="why-tile"><span class="mono" style="color:var(--lime);font-size:12px;">04 / WARRANTY</span><strong>14-Day Support</strong><p>14 calendar days of post-launch defect fixes included.</p></div>
+        </div>
+        <div class="grid-4">
+          <div class="step-tile" style="border-color:var(--lime-border);"><span class="disp" style="font-size:30px;color:var(--lime);">01</span><strong>Discover</strong><p>Scope goals, verify API access, and align timeline.</p></div>
+          <div class="step-tile"><span class="disp" style="font-size:30px;color:var(--lime);">02</span><strong>Create</strong><p>Focused design, media editing, and build sprints.</p></div>
+          <div class="step-tile"><span class="disp" style="font-size:30px;color:var(--lime);">03</span><strong>Refine</strong><p>Cross-device QA, accessibility, and polish checks.</p></div>
+          <div class="step-tile"><span class="disp" style="font-size:30px;color:var(--lime);">04</span><strong>Deliver</strong><p>Live launch, documentation, and full handover.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. LEVEL UP YOUR CONTENT / DM NOW CTA -->
     <section class="container section-pad" style="padding-top:0;">
-      <div class="glass-panel reveal" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;">
-        <span class="op-badge"><span class="op-dot"></span>Ready When You Are</span>
-        <h2 class="disp" style="font-size:clamp(36px,5vw,70px);margin:0;">LET’S WORK <span class="serif-italic" style="color:var(--lime);text-transform:none;">TOGETHER.</span></h2>
-        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
-          <a class="cta-pill" href="contact.html">Start Your Project Brief →</a>
+      <div class="level-up-box reveal">
+        <span class="op-badge"><span class="op-dot"></span>Ready for Collaboration</span>
+        <h2 class="disp" style="font-size:clamp(36px,5.2vw,74px);margin:0;">
+          LEVEL UP YOUR <span class="serif-italic" style="color:var(--lime);text-transform:none;">CONTENT</span>
+        </h2>
+        <p style="max-width:54ch;color:var(--muted);margin:0;font-size:16px;">
+          Send your project brief, raw footage, or automation goals. Direct response within 24 hours.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:8px;">
+          <a class="cta-pill" style="font-size:15px;padding:14px 32px;height:auto;" href="contact.html">DM NOW / START PROJECT →</a>
           <a class="outline-pill" href="mailto:opareexinfo@gmail.com">opareexinfo@gmail.com</a>
         </div>
       </div>
@@ -271,153 +701,234 @@
   <footer class="site-footer">
     <div class="footer-grid">
       <div>
-        <a class="brand-link" href="index.html"><img class="brand-mark" src="assets/images/opareex-mark.svg" alt="Opareex Logo" /><span class="brand-name">OPAREEX</span></a>
-        <p style="color:var(--muted);font-size:14px;max-width:34ch;margin:14px 0 16px;">Independent Creative, Web &amp; AI Automation Studio.</p>
+        <a class="brand-link" href="index.html"><img class="brand-mark" src="assets/images/opareex-mark.svg" alt="Opareex Logo" /><span class="brand-name" data-cfg="brand.name">OPAREEX</span></a>
+        <p style="color:var(--muted);font-size:14px;max-width:34ch;margin:14px 0 16px;" data-cfg="brand.tagline">Independent Creative, Web &amp; AI Automation Studio.</p>
         <a class="mono" style="color:var(--lime);font-size:13.5px;" href="mailto:opareexinfo@gmail.com">opareexinfo@gmail.com ↗</a>
       </div>
-      <div><span class="footer-title">Pages</span><div class="footer-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></div>
-      <div><span class="footer-title">Social</span><div class="footer-links"><a href="https://facebook.com/opareex" target="_blank" rel="noopener noreferrer">Facebook: @opareex</a><a href="https://instagram.com/oparexx" target="_blank" rel="noopener noreferrer">Instagram: @oparexx</a><a href="mailto:opareexinfo@gmail.com">Gmail: opareexinfo@gmail.com</a></div></div>
+      <div>
+        <span class="footer-title">Services</span>
+        <div class="footer-links">
+          <a href="services.html#suite-01">AI &amp; Workflow Automation</a>
+          <a href="services.html#suite-02">Customer Support &amp; Messaging</a>
+          <a href="services.html#suite-03">Website &amp; Landing Pages</a>
+          <a href="services.html#suite-04">Video Editing &amp; Repurposing</a>
+          <a href="services.html#suite-05">Social Media Design</a>
+          <a href="services.html#suite-06">Brand Collaboration Support</a>
+          <a href="services.html#suite-07">Custom AI Solutions</a>
+        </div>
+      </div>
+      <div>
+        <span class="footer-title">Pages</span>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="work.html">Work</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <span class="footer-title">Social</span>
+        <div class="footer-links">
+          <a href="https://facebook.com/opareex" target="_blank" rel="noopener noreferrer">Facebook: @opareex</a>
+          <a href="https://instagram.com/oparexx" target="_blank" rel="noopener noreferrer">Instagram: @oparexx</a>
+          <a href="mailto:opareexinfo@gmail.com">Gmail: opareexinfo@gmail.com</a>
+        </div>
+      </div>
     </div>
-    <div class="footer-bottom"><span>© 2026 OPAREEX STUDIO. ALL RIGHTS RESERVED.</span><span>HTTPS://OPAREEX.VERCEL.APP</span></div>
+    <div class="footer-bottom">
+      <span>© 2026 OPAREEX STUDIO. ALL RIGHTS RESERVED.</span>
+      <span>HTTPS://OPAREEX.VERCEL.APP</span>
+    </div>
   </footer>
+
+  <!-- 120FPS Canvas FX + Live Matrix Coding Avatar + Stealth Admin Shortcut -->
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Background Constellation & Spotlight
+      const cvs = document.getElementById('fx-canvas');
+      if (cvs && !reducedMotion) {
+        const ctx = cvs.getContext('2d');
+        let w = window.innerWidth, h = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+        function resize() {
+          w = window.innerWidth; h = window.innerHeight;
+          dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+          cvs.width = Math.floor(w * dpr); cvs.height = Math.floor(h * dpr);
+        }
+        resize(); window.addEventListener('resize', resize, { passive: true });
+        const ptr = { x: w * 0.5, y: h * 0.5, sx: w * 0.5, sy: h * 0.5 };
+        window.addEventListener('pointermove', (e) => { ptr.x = e.clientX; ptr.y = e.clientY; }, { passive: true });
+        const stars = Array.from({ length: 65 }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 20, vy: -10 - Math.random() * 20, r: 1.1 + Math.random() * 2, lime: Math.random() > 0.4 }));
+        let last = performance.now();
+        function draw(now) {
+          requestAnimationFrame(draw);
+          if (document.hidden) { last = now; return; }
+          const dt = Math.min((now - last) / 1000, 0.05); last = now;
+          ptr.sx += (ptr.x - ptr.sx) * (1 - Math.exp(-12 * dt));
+          ptr.sy += (ptr.y - ptr.sy) * (1 - Math.exp(-12 * dt));
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+          const accentHex = getComputedStyle(document.documentElement).getPropertyValue('--lime').trim() || '#c9f300';
+          const spot = ctx.createRadialGradient(ptr.sx, ptr.sy, 0, ptr.sx, ptr.sy, Math.max(w, h) * 0.42);
+          spot.addColorStop(0, accentHex + '20'); spot.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = spot; ctx.fillRect(0, 0, w, h);
+          for (const s of stars) {
+            s.x = (s.x + s.vx * dt + w) % w;
+            s.y = (s.y + s.vy * dt + h) % h;
+            ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = s.lime ? accentHex + 'bb' : 'rgba(244,243,238,0.32)';
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+
+      // 2. Live Matrix Code Stream inside Male Character
+      const mCvs = document.getElementById('matrix-canvas');
+      if (mCvs && !reducedMotion) {
+        const mCtx = mCvs.getContext('2d');
+        let mw = 320, mh = 320, cols = 28, drops = [];
+        const chars = '0123456789ABCDEF<>/:;*+=#~λπΩΨΣ';
+        function resizeM() {
+          mw = mCvs.width = mCvs.parentElement.clientWidth || 320;
+          mh = mCvs.height = mCvs.parentElement.clientHeight || 320;
+          cols = Math.floor(mw / 11) + 1;
+          drops = Array.from({ length: cols }, () => Math.floor(Math.random() * -20));
+        }
+        resizeM(); window.addEventListener('resize', resizeM, { passive: true });
+        let lastM = performance.now();
+        function drawMatrix(now) {
+          requestAnimationFrame(drawMatrix);
+          if (document.hidden || now - lastM < 36) return;
+          lastM = now;
+          const accentHex = getComputedStyle(document.documentElement).getPropertyValue('--lime').trim() || '#c9f300';
+          mCtx.fillStyle = 'rgba(7, 10, 5, 0.24)';
+          mCtx.fillRect(0, 0, mw, mh);
+          mCtx.font = '11px "DM Mono", monospace';
+          for (let i = 0; i < drops.length; i++) {
+            const ch = chars[Math.floor(Math.random() * chars.length)];
+            const x = i * 11, y = drops[i] * 11;
+            mCtx.fillStyle = '#f4f3ee';
+            mCtx.fillText(ch, x, y);
+            mCtx.fillStyle = accentHex;
+            mCtx.fillText(ch, x, y - 11);
+            if (y > mh && Math.random() > 0.97) drops[i] = 0;
+            drops[i]++;
+          }
+        }
+        requestAnimationFrame(drawMatrix);
+      }
+
+      // 3. GPU Radial Spotlight Reveal over Male Avatar
+      const stack = document.getElementById('spotlight-stack');
+      const back = document.getElementById('spotlight-back');
+      const ring = document.getElementById('spotlight-ring');
+      if (stack && back) {
+        let tx = 0, ty = 0, tr = 0, cx = 0, cy = 0, cr = 0, active = false;
+        stack.addEventListener('pointermove', (e) => {
+          const r = stack.getBoundingClientRect();
+          tx = e.clientX - r.left; ty = e.clientY - r.top; tr = 155;
+          if (!active) { cx = tx; cy = ty; active = true; }
+          if (ring) ring.style.opacity = '1';
+        }, { passive: true });
+        stack.addEventListener('pointerleave', () => {
+          tr = 0;
+          if (ring) ring.style.opacity = '0';
+        }, { passive: true });
+        let lastS = performance.now();
+        function tickSpot(now) {
+          requestAnimationFrame(tickSpot);
+          const dt = Math.min((now - lastS) / 1000, 0.05); lastS = now;
+          const k = 1 - Math.exp(-16 * dt);
+          if (Math.abs(tr - cr) > 0.2 || Math.abs(tx - cx) > 0.2 || Math.abs(ty - cy) > 0.2) {
+            cx += (tx - cx) * k; cy += (ty - cy) * k; cr += (tr - cr) * k;
+            const grad = `radial-gradient(circle ${cr.toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px, #000 62%, rgba(0,0,0,0.3) 85%, transparent 100%)`;
+            back.style.webkitMaskImage = grad;
+            back.style.maskImage = grad;
+            if (ring) ring.style.transform = `translate3d(${cx}px, ${cy}px, 0) scale(${(cr / 155).toFixed(3)})`;
+          }
+        }
+        requestAnimationFrame(tickSpot);
+      }
+
+      // 4. Stealth Agent Entry (Ctrl+Shift+O or 3x Logo Click)
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'o') {
+          e.preventDefault(); window.location.href = 'admin.html';
+        }
+      });
+      let clicks = 0;
+      const logo = document.getElementById('brand-logo');
+      if (logo) {
+        logo.addEventListener('click', (e) => {
+          clicks++;
+          if (clicks >= 3) { e.preventDefault(); window.location.href = 'admin.html'; }
+          setTimeout(() => { clicks = 0; }, 1200);
+        });
+      }
+    })();
+  </script>
 
   <script src="assets/js/opareex-core.js"></script>
 
-  <!-- 120FPS Background & Three.js 3D Interactive Canvas -->
+  <!-- Three.js 4-Mode Hero Engine Loader -->
   <script type="module">
-    import * as THREE from 'three';
+    import { mountHeroEngine } from './assets/js/hero-engines.js';
 
-    // 1. Ambient Background Particles
-    (function () {
-      const cvs = document.getElementById('fx-canvas');
-      if (!cvs) return;
-      const ctx = cvs.getContext('2d');
-      let w = window.innerWidth, h = window.innerHeight;
-      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const stage = document.getElementById('hero-3d-stage');
+    const hint = document.getElementById('engine-hint');
+    const modeBtns = document.querySelectorAll('.engine-btn');
+    const HINTS = {
+      halo: 'MOVE CURSOR TO STEER 3D PRISM OPTICS',
+      facet: 'MOVE CURSOR TO TILT SHARDS · CLICK TO SHATTER',
+      cube: 'DRAG TO ROTATE 3D REFRACTIVE CUBOID',
+      valley: 'MOVE CURSOR TO BEND THE NIGHT VALLEY'
+    };
 
-      function resize() {
-        w = window.innerWidth; h = window.innerHeight;
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        cvs.width = Math.floor(w * dpr); cvs.height = Math.floor(h * dpr);
-      }
-      resize(); window.addEventListener('resize', resize, { passive: true });
+    function normalizeMode(raw) {
+      const s = String(raw || '').toLowerCase();
+      if (s.includes('facet')) return 'facet';
+      if (s.includes('cube')) return 'cube';
+      if (s.includes('valley')) return 'valley';
+      return 'halo';
+    }
 
-      const pointer = { x: w * 0.5, y: h * 0.5, smoothX: w * 0.5, smoothY: h * 0.5 };
-      window.addEventListener('pointermove', (e) => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
+    const engine = mountHeroEngine(stage, 'halo', 1);
 
-      const COUNT = 75;
-      const stars = Array.from({ length: COUNT }, () => ({
-        x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 22, vy: -12 - Math.random() * 24,
-        r: 1.2 + Math.random() * 2.2, lime: Math.random() > 0.4
-      }));
+    function setActiveMode(raw) {
+      const m = normalizeMode(raw);
+      engine.setMode(m);
+      modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+      if (hint) hint.textContent = HINTS[m] || HINTS.halo;
+    }
 
-      let last = performance.now();
-      function draw(now) {
-        requestAnimationFrame(draw);
-        const dt = Math.min((now - last) / 1000, 0.05); last = now;
-        pointer.smoothX += (pointer.x - pointer.smoothX) * (1 - Math.exp(-12 * dt));
-        pointer.smoothY += (pointer.y - pointer.smoothY) * (1 - Math.exp(-12 * dt));
+    modeBtns.forEach((b) => b.addEventListener('click', () => setActiveMode(b.dataset.mode)));
 
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, w, h);
-
-        const spot = ctx.createRadialGradient(pointer.smoothX, pointer.smoothY, 0, pointer.smoothX, pointer.smoothY, Math.max(w, h) * 0.45);
-        spot.addColorStop(0, 'rgba(201, 243, 0, 0.15)'); spot.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = spot; ctx.fillRect(0, 0, w, h);
-
-        for (let i = 0; i < COUNT; i++) {
-          const s = stars[i];
-          s.x += s.vx * dt; s.y += s.vy * dt;
-          if (s.x < 0) s.x = w; if (s.x > w) s.x = 0; if (s.y < 0) s.y = h; if (s.y > h) s.y = 0;
-          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = s.lime ? 'rgba(201, 243, 0, 0.8)' : 'rgba(244, 243, 238, 0.35)';
-          ctx.fill();
-        }
-      }
-      requestAnimationFrame(draw);
-    })();
-
-    // 2. Direct Three.js Interactive 3D Cube / Prism Hero Canvas (Zero-Error Guarantee)
-    (function () {
-      const canvas = document.getElementById('three-fallback-canvas');
-      if (!canvas) return;
-
-      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(canvas.clientWidth || 400, canvas.clientHeight || 450);
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(38, (canvas.clientWidth || 400) / (canvas.clientHeight || 450), 0.1, 100);
-      camera.position.set(0, 0, 6.2);
-
-      scene.add(new THREE.AmbientLight(0xffffff, 0.8));
-      const key = new THREE.DirectionalLight(0xc9f300, 2.5);
-      key.position.set(3, 4, 5);
-      scene.add(key);
-
-      const geom = new THREE.BoxGeometry(2.1, 2.1, 2.1);
-      const mat = new THREE.MeshPhysicalMaterial({
-        color: 0xffffff,
-        roughness: 0.1,
-        metalness: 0.05,
-        transmission: 0.94,
-        ior: 1.5,
-        thickness: 2.2,
-        clearcoat: 1.0,
-        envMapIntensity: 1.2
-      });
-      const cube = new THREE.Mesh(geom, mat);
-      scene.add(cube);
-
-      let drag = false, lx = 0, ly = 0, vx = 0.006, vy = 0.003;
-      canvas.addEventListener('pointerdown', (e) => { drag = true; lx = e.clientX; ly = e.clientY; });
-      window.addEventListener('pointermove', (e) => {
-        if (!drag) return;
-        vx = (e.clientX - lx) * 0.007;
-        vy = (e.clientY - ly) * 0.007;
-        lx = e.clientX; ly = e.clientY;
-      });
-      window.addEventListener('pointerup', () => { drag = false; });
-
-      window.addEventListener('resize', () => {
-        if (!canvas) return;
-        renderer.setSize(canvas.clientWidth, canvas.clientHeight);
-        camera.aspect = canvas.clientWidth / canvas.clientHeight;
-        camera.updateProjectionMatrix();
-      }, { passive: true });
-
-      let prev = performance.now();
-      function loop(now) {
-        requestAnimationFrame(loop);
-        const dt = Math.min((now - prev) / 1000, 0.05);
-        prev = now;
-        if (!drag) {
-          vx = vx * Math.pow(0.93, dt * 60) + 0.004 * (1 - Math.pow(0.93, dt * 60));
-          vy = vy * Math.pow(0.93, dt * 60) + 0.0015 * (1 - Math.pow(0.93, dt * 60));
-        }
-        cube.rotation.y += vx;
-        cube.rotation.x += vy;
-        renderer.render(scene, camera);
-      }
-      requestAnimationFrame(loop);
-    })();
-
-    // Morphing Hero Word
     let words = ['Websites', 'AI Workflows', 'Motion Reels', 'Brand Systems'];
+    function syncFromConfig(cfg) {
+      if (!cfg) return;
+      if (cfg.motion?.activeHero) setActiveMode(cfg.motion.activeHero);
+      if (cfg.motion?.animationSpeed) engine.setSpeed(cfg.motion.animationSpeed);
+      if (Array.isArray(cfg.hero?.morphWords) && cfg.hero.morphWords.length) words = cfg.hero.morphWords;
+    }
+    window.addEventListener('opareex:config', (e) => syncFromConfig(e.detail));
+    if (window.OPAREEX_CONFIG) syncFromConfig(window.OPAREEX_CONFIG);
+
     const morphEl = document.getElementById('morph-word');
     let wIdx = 0;
-    setInterval(() => {
-      if (!morphEl) return;
-      morphEl.classList.add('swap');
-      setTimeout(() => {
-        wIdx = (wIdx + 1) % words.length;
-        morphEl.textContent = words[wIdx];
-        morphEl.classList.remove('swap');
-      }, 230);
-    }, 2800);
+    if (morphEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => {
+        morphEl.classList.add('swap');
+        setTimeout(() => {
+          wIdx = (wIdx + 1) % words.length;
+          morphEl.textContent = words[wIdx];
+          morphEl.classList.remove('swap');
+        }, 230);
+      }, 2800);
+    }
 
-    // Jack Scroll Reveal
     const mani = document.getElementById('char-manifesto');
     if (mani) {
       const txt = mani.textContent.trim();
@@ -427,13 +938,1065 @@
         const r = mani.getBoundingClientRect();
         const prog = Math.min(1, Math.max(0, (window.innerHeight * 0.85 - r.top) / (window.innerHeight * 0.55 + r.height)));
         const count = Math.floor(prog * spans.length);
-        for (let i = 0; i < spans.length; i++) {
-          spans[i].classList.toggle('lit', i <= count);
-        }
+        for (let i = 0; i < spans.length; i++) spans[i].classList.toggle('lit', i <= count);
       }
       window.addEventListener('scroll', updateChars, { passive: true });
       updateChars();
     }
+  </script>
+</body>
+</html>
+
+২. সম্পূর্ণ ফিক্সড admin.html (CSS ভ্যারিয়েবল + সব ৬টি ট্যাবের ইনপুট লিসেনার + Vision স্ক্রিনশট সাপোর্ট)
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OPAREEX AGENT // Autonomous Studio Kernel</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/opareex-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --adm-bg: #050608;
+      --adm-panel: #0a0d12;
+      --adm-card: #10141b;
+      --adm-ink: #f4f3ee;
+      --adm-muted: rgba(244, 243, 238, 0.65);
+      --adm-accent: #c9f300;
+      --adm-accent-ink: #101400;
+      --adm-border: rgba(244, 243, 238, 0.12);
+      --adm-border-accent: rgba(201, 243, 0, 0.4);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--adm-bg);
+      color: var(--adm-ink);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .mono { font-family: 'DM Mono', monospace; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: 0; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Gate */
+    .gate {
+      position: fixed; inset: 0; z-index: 1000;
+      background: radial-gradient(circle at 50% 35%, #151f0d, #050608 75%);
+      display: grid; place-items: center; padding: 20px;
+    }
+    .gate.hidden { display: none; }
+    .gate-card {
+      width: 100%; max-width: 440px;
+      background: var(--adm-panel); border: 1px solid var(--adm-border-accent);
+      border-radius: 24px; padding: 34px;
+      box-shadow: 0 30px 100px rgba(0,0,0,0.9), 0 0 40px rgba(201,243,0,0.15);
+    }
+    .inp {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      background: #06070a; border: 1px solid var(--adm-border); color: var(--adm-ink);
+    }
+    .inp:focus { outline: none; border-color: var(--adm-accent); box-shadow: 0 0 14px rgba(201,243,0,0.25); }
+    .btn-lime {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 22px; border-radius: 999px;
+      background: var(--adm-accent); color: var(--adm-accent-ink);
+      font-weight: 700; font-size: 13.5px;
+      box-shadow: 0 0 20px rgba(201, 243, 0, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-lime:hover { transform: translateY(-1px); box-shadow: 0 0 30px rgba(201, 243, 0, 0.55); }
+    .btn-lime:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-out {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 15px; border-radius: 999px;
+      border: 1px solid var(--adm-border); background: var(--adm-card); font-size: 12.5px;
+    }
+    .btn-out:hover, .btn-out.active { border-color: var(--adm-accent); color: var(--adm-accent); }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      padding: 12px 24px; background: rgba(5, 6, 8, 0.94); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--adm-border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .agent-brand { display: flex; align-items: center; gap: 12px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px;
+      border-radius: 999px; border: 1px solid var(--adm-border); background: var(--adm-card);
+      font-family: 'DM Mono', monospace; font-size: 11px; color: var(--adm-muted);
+    }
+    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--adm-accent); box-shadow: 0 0 8px var(--adm-accent); }
+    .dot-wait { width: 7px; height: 7px; border-radius: 50%; background: #ffbd2e; }
+
+    /* Workspace */
+    .workspace {
+      max-width: 1540px; margin: 0 auto; padding: 20px;
+      display: grid; grid-template-columns: 240px 1.15fr 0.95fr; gap: 18px; align-items: start;
+    }
+    .sidebar, .main-deck, .preview-deck {
+      background: var(--adm-panel); border: 1px solid var(--adm-border); border-radius: 20px; padding: 20px;
+    }
+    .sidebar { display: flex; flex-direction: column; gap: 8px; position: sticky; top: 76px; }
+    .nav-btn {
+      text-align: left; padding: 11px 14px; border-radius: 12px; font-size: 13.5px;
+      color: var(--adm-muted); border: 1px solid transparent; display: flex; justify-content: space-between;
+    }
+    .nav-btn.active {
+      background: rgba(201, 243, 0, 0.1); border-color: var(--adm-border-accent); color: var(--adm-accent); font-weight: 600;
+    }
+
+    .deck-view { display: none; flex-direction: column; gap: 16px; }
+    .deck-view.active { display: flex; }
+
+    .agent-terminal {
+      height: 340px; overflow-y: auto; padding: 16px; border-radius: 14px;
+      background: #050608; border: 1px solid var(--adm-border); border-left: 2px solid var(--adm-accent);
+      font-family: 'DM Mono', monospace; font-size: 12.5px; line-height: 1.65;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .agent-msg.cmd { color: var(--adm-accent); }
+    .agent-msg.bot { color: var(--adm-ink); }
+    .agent-msg.diff {
+      color: #b7c2d0; font-size: 11px; background: #0c1017;
+      padding: 10px 12px; border-radius: 8px; border: 1px solid var(--adm-border);
+      white-space: pre-wrap; overflow-x: auto;
+    }
+    .agent-msg.err { color: #ff8e8e; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--adm-muted); text-transform: uppercase; }
+
+    .preview-deck { position: sticky; top: 76px; display: flex; flex-direction: column; gap: 12px; }
+    .preview-frame {
+      width: 100%; height: 550px; border-radius: 14px;
+      border: 1px solid var(--adm-border-accent); background: #000;
+      box-shadow: 0 0 28px rgba(201, 243, 0, 0.08);
+    }
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+      padding: 12px 24px; border-radius: 999px; background: var(--adm-accent); color: var(--adm-accent-ink);
+      font-weight: 700; font-size: 13.5px; z-index: 2000; display: none;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 1200px) {
+      .workspace { grid-template-columns: 1fr; }
+      .sidebar, .preview-deck { position: static; }
+    }
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- PASSCODE GATE -->
+  <div class="gate" id="gate">
+    <form class="gate-card" id="login-form">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+        <img src="assets/images/opareex-mark.svg" alt="" style="width:38px;height:38px;" />
+        <div>
+          <div class="mono" style="color:var(--adm-accent);font-size:12px;">OPAREEX AGENT // OS KERNEL</div>
+          <div style="font-weight:700;font-size:18px;">Authenticate Operator</div>
+        </div>
+      </div>
+      <p style="font-size:13.5px;color:var(--adm-muted);margin-bottom:16px;">
+        Enter your secret studio passcode to unlock autonomous codebase access, AI co-pilot, and live deploy.
+      </p>
+      <input class="inp" id="login-pass" type="password" placeholder="Enter studio passcode..." required autocomplete="current-password" />
+      <div id="login-env-info" class="mono" style="font-size:11px;color:var(--adm-muted);margin:12px 0;">Checking system status...</div>
+      <div id="login-err" class="mono" style="font-size:12px;color:#ff8e8e;margin-bottom:12px;"></div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button class="btn-lime" type="submit" id="login-btn">Unlock Agent OS →</button>
+        <a class="btn-out" href="index.html">Exit</a>
+      </div>
+    </form>
+  </div>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="agent-brand">
+      <img src="assets/images/opareex-mark.svg" alt="" style="width:32px;height:32px;" />
+      <div>
+        <div class="mono" style="color:var(--adm-accent);font-size:13px;font-weight:600;">OPAREEX AGENT // AUTONOMOUS STUDIO KERNEL</div>
+        <div class="mono" style="font-size:10.5px;color:var(--adm-muted);">FULL CODEBASE CONTROL · VISION AI ACTIVE</div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+      <span class="pill" id="pill-gemini"><i class="dot-wait"></i><span>Gemini Vision</span></span>
+      <span class="pill" id="pill-github"><i class="dot-wait"></i><span>GitHub Commits</span></span>
+      <button class="btn-out" id="btn-export" type="button">Backup JSON</button>
+      <button class="btn-lime" id="btn-deploy" type="button">Commit &amp; Deploy Live →</button>
+      <button class="btn-out" id="btn-logout" type="button">Lock Agent</button>
+    </div>
+  </header>
+
+  <!-- WORKSPACE -->
+  <main class="workspace">
+    <aside class="sidebar">
+      <button class="nav-btn active" data-tab="agent" type="button"><span>1. Agent Terminal &amp; Vision</span><span>⌘</span></button>
+      <button class="nav-btn" data-tab="codebase" type="button"><span>2. File Explorer</span><span>📂</span></button>
+      <button class="nav-btn" data-tab="engine" type="button"><span>3. 3D &amp; Theme Engine</span><span>◈</span></button>
+      <button class="nav-btn" data-tab="copy" type="button"><span>4. Copy &amp; Channels</span><span>✎</span></button>
+      <button class="nav-btn" data-tab="videos" type="button"><span>5. Video Samples</span><span>▶</span></button>
+      <button class="nav-btn" data-tab="security" type="button"><span>6. Security &amp; Passcode</span><span>🔒</span></button>
+      <a class="btn-out" href="index.html" target="_blank" style="margin-top:12px;justify-content:center;">Open Production Site ↗</a>
+    </aside>
+
+    <section class="main-deck">
+      <!-- DECK 1: AGENT TERMINAL + VISION -->
+      <div class="deck-view active" id="deck-agent">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <span class="mono" style="color:var(--adm-accent);font-size:11px;">// AUTONOMOUS AI ENGINEER (VISION + CODE)</span>
+            <h2 style="font-size:21px;margin-top:4px;">Command &amp; Drop Screenshots</h2>
+          </div>
+          <label class="mono" style="font-size:11px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--adm-muted);">
+            <input type="checkbox" id="chk-auto-deploy" checked />
+            <span>Auto-Deploy Commits</span>
+          </label>
+        </div>
+
+        <div class="agent-terminal" id="agent-log">
+          <div class="agent-msg bot"><strong>OPAREEX AGENT:</strong> Kernel initialized with Vision capabilities. Type instructions or paste/attach screenshots (Ctrl+V) of UI bugs, and I will fix them directly across the repository.</div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button class="btn-out q-cmd" data-cmd="Switch 3D hero scene to halo and set electric lime accent #c9f300" type="button">Use Halo Prism</button>
+          <button class="btn-out q-cmd" data-cmd="Switch 3D hero scene to facet and set animationSpeed to 1.3" type="button">Use Facet Shards</button>
+          <button class="btn-out q-cmd" data-cmd="Switch 3D hero scene to cube" type="button">Use 3D Cube</button>
+          <button class="btn-out q-cmd" data-cmd="Add a new YouTube showreel video titled 'Cyberpunk Motion Lab' to videos list" type="button">+ Add Video Sample</button>
+        </div>
+
+        <form id="agent-form" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <input class="inp" id="agent-input" type="text" placeholder="agent@opareex:~# Type instructions or paste screenshot (Ctrl+V)..." style="flex:1;min-width:200px;" />
+            <label class="btn-out" style="cursor:pointer; white-space:nowrap; margin:0;" title="Upload or Paste Screenshot">
+              <span>📷 Attach Image</span>
+              <input type="file" id="ai-file" accept="image/*" style="display:none;" />
+            </label>
+            <button class="btn-lime" id="agent-send-btn" type="submit">Execute Agent</button>
+          </div>
+          <div id="image-preview-bar" class="mono" style="font-size:11px; color:var(--adm-accent); display:none;">
+            <span>Attached: <strong id="preview-filename"></strong></span>
+            <button type="button" id="remove-img" style="margin-left:10px; color:#ff8e8e;">[Remove]</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- DECK 2: FILE EXPLORER -->
+      <div class="deck-view" id="deck-codebase">
+        <span class="mono" style="color:var(--adm-accent);font-size:11px;">// DIRECT REPOSITORY FILE CONTROLLER</span>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <select class="inp" id="file-select" style="max-width:320px;">
+            <option value="assets/data/site-config.json">assets/data/site-config.json</option>
+            <option value="index.html">index.html</option>
+            <option value="services.html">services.html</option>
+            <option value="work.html">work.html</option>
+            <option value="about.html">about.html</option>
+            <option value="contact.html">contact.html</option>
+            <option value="404.html">404.html</option>
+            <option value="assets/css/opareex.css">assets/css/opareex.css</option>
+            <option value="assets/js/opareex-core.js">assets/js/opareex-core.js</option>
+            <option value="assets/js/hero-engines.js">assets/js/hero-engines.js</option>
+          </select>
+          <button class="btn-out" id="btn-load-file" type="button">Load From GitHub</button>
+          <button class="btn-lime" id="btn-save-file" type="button" style="padding:9px 18px;">Commit File</button>
+        </div>
+        <textarea class="inp mono" id="file-editor" rows="18" style="font-size:12px;line-height:1.55;white-space:pre;"></textarea>
+      </div>
+
+      <!-- DECK 3: 3D HERO & THEME -->
+      <div class="deck-view" id="deck-engine">
+        <span class="mono" style="color:var(--adm-accent);font-size:11px;">// 3D SCENE &amp; THEME ENGINE</span>
+        <div class="field">
+          <label>Active 3D Hero Scene</label>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;" id="hero-picks">
+            <button class="btn-out" data-hero="halo" type="button">A) Halo Glass Prism</button>
+            <button class="btn-out" data-hero="facet" type="button">B) Facet Glass Shards</button>
+            <button class="btn-out" data-hero="cube" type="button">C) 3D Dispersion Cube</button>
+            <button class="btn-out" data-hero="valley" type="button">D) Night Particle Valley</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="cfg-speed">Animation Speed (<span id="lbl-speed">1.0</span>x)</label>
+            <input id="cfg-speed" type="range" min="0.4" max="2.0" step="0.1" value="1.0" />
+          </div>
+          <div class="field">
+            <label for="cfg-accent">Accent Color</label>
+            <input class="inp" id="cfg-accent" type="color" value="#c9f300" style="height:44px;padding:4px;" />
+          </div>
+          <div class="field">
+            <label for="cfg-bg">Background Color</label>
+            <input class="inp" id="cfg-bg" type="color" value="#07080a" style="height:44px;padding:4px;" />
+          </div>
+          <div class="field">
+            <label for="cfg-ink">Text Ink Color</label>
+            <input class="inp" id="cfg-ink" type="color" value="#f4f3ee" style="height:44px;padding:4px;" />
+          </div>
+        </div>
+      </div>
+
+      <!-- DECK 4: BRAND COPY & CHANNELS -->
+      <div class="deck-view" id="deck-copy">
+        <span class="mono" style="color:var(--adm-accent);font-size:11px;">// BRAND COPY &amp; STUDIO CHANNELS</span>
+        <div class="grid-2">
+          <div class="field"><label for="cfg-bname">Studio Name</label><input class="inp" id="cfg-bname" type="text" /></div>
+          <div class="field"><label for="cfg-btag">Tagline</label><input class="inp" id="cfg-btag" type="text" /></div>
+          <div class="field"><label for="cfg-email">Gmail</label><input class="inp" id="cfg-email" type="email" /></div>
+          <div class="field"><label for="cfg-fb">Facebook</label><input class="inp" id="cfg-fb" type="text" /></div>
+          <div class="field"><label for="cfg-ig">Instagram</label><input class="inp" id="cfg-ig" type="text" /></div>
+          <div class="field"><label for="cfg-hbadge">Hero Badge</label><input class="inp" id="cfg-hbadge" type="text" /></div>
+          <div class="field"><label for="cfg-htop">Hero Headline Top</label><input class="inp" id="cfg-htop" type="text" /></div>
+          <div class="field"><label for="cfg-hbot">Hero Headline Bottom</label><input class="inp" id="cfg-hbot" type="text" /></div>
+          <div class="field" style="grid-column:1/-1;"><label for="cfg-hlead">Hero Lead Copy</label><textarea class="inp" id="cfg-hlead" rows="3"></textarea></div>
+        </div>
+      </div>
+
+      <!-- DECK 5: VIDEOS & WORK -->
+      <div class="deck-view" id="deck-videos">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="mono" style="color:var(--adm-accent);font-size:11px;">// VIDEO SAMPLES (WORK.HTML)</span>
+          <button class="btn-lime" id="btn-add-video" type="button" style="padding:7px 15px;font-size:12px;">+ Add Video</button>
+        </div>
+        <div id="video-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+      </div>
+
+      <!-- DECK 6: SECURITY & PASSCODE -->
+      <div class="deck-view" id="deck-security">
+        <span class="mono" style="color:var(--adm-accent);font-size:11px;">// AGENT SECURITY &amp; ENCRYPTION</span>
+        <div class="field" style="margin-top:8px;">
+          <label for="new-passcode">Update Agent Passcode</label>
+          <p style="font-size:13px;color:var(--adm-muted);margin-bottom:10px;">Saves an encrypted scrypt hash into <code>assets/data/auth.json</code> on GitHub.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <input class="inp" id="new-passcode" type="password" placeholder="Enter new passcode (min 8 chars)..." style="flex:1;min-width:220px;" />
+            <button class="btn-lime" id="btn-change-pass" type="button">Update Passcode</button>
+          </div>
+          <div id="pass-msg" class="mono" style="font-size:12px;margin-top:8px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE PREVIEW -->
+    <aside class="preview-deck">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="mono" style="font-size:11.5px;color:var(--adm-accent);">AGENT LIVE PREVIEW</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn-out pv-btn active" data-page="index.html" type="button" style="padding:5px 10px;">Home</button>
+          <button class="btn-out pv-btn" data-page="work.html" type="button" style="padding:5px 10px;">Work</button>
+          <button class="btn-out pv-btn" data-page="services.html" type="button" style="padding:5px 10px;">Services</button>
+          <button class="btn-out" id="btn-pv-refresh" type="button" style="padding:5px 10px;">↻</button>
+        </div>
+      </div>
+      <iframe class="preview-frame" id="pv-frame" title="Opareex Live Preview" src="index.html?preview=1"></iframe>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let cfg = {};
+    let activePreview = 'index.html';
+    let attachedImageB64 = null;
+    let attachedMime = null;
+
+    const gate = document.getElementById('gate');
+    const toastEl = document.getElementById('toast');
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      setTimeout(() => toastEl.classList.remove('show'), 2800);
+    }
+
+    function deepMerge(target, patch) {
+      if (!patch || typeof patch !== 'object') return target;
+      const out = Array.isArray(target) ? [...target] : { ...target };
+      for (const k of Object.keys(patch)) {
+        if (patch[k] && typeof patch[k] === 'object' && !Array.isArray(patch[k]) && out[k] && typeof out[k] === 'object') {
+          out[k] = deepMerge(out[k], patch[k]);
+        } else {
+          out[k] = patch[k];
+        }
+      }
+      return out;
+    }
+
+    function normalizeHeroKey(raw) {
+      const s = String(raw || '').toLowerCase();
+      if (s.includes('facet')) return 'facet';
+      if (s.includes('cube')) return 'cube';
+      if (s.includes('valley')) return 'valley';
+      return 'halo';
+    }
+
+    function pushPreview() {
+      if (!cfg) return;
+      sessionStorage.setItem('opareex_preview_config', JSON.stringify(cfg));
+      const frame = document.getElementById('pv-frame');
+      frame.src = `${activePreview}?preview=1&t=${Date.now()}`;
+    }
+
+    function populateUI() {
+      if (!cfg) return;
+      cfg.brand = cfg.brand || {};
+      cfg.theme = cfg.theme || {};
+      cfg.motion = cfg.motion || {};
+      cfg.hero = cfg.hero || {};
+
+      const heroKey = normalizeHeroKey(cfg.motion.activeHero);
+      document.querySelectorAll('#hero-picks button').forEach((b) => {
+        b.classList.toggle('active', b.dataset.hero === heroKey);
+      });
+
+      document.getElementById('cfg-speed').value = cfg.motion.animationSpeed || 1;
+      document.getElementById('lbl-speed').textContent = cfg.motion.animationSpeed || 1;
+      document.getElementById('cfg-accent').value = cfg.theme.accent || '#c9f300';
+      document.getElementById('cfg-bg').value = cfg.theme.bg || '#07080a';
+      document.getElementById('cfg-ink').value = cfg.theme.ink || '#f4f3ee';
+
+      document.getElementById('cfg-bname').value = cfg.brand.name || '';
+      document.getElementById('cfg-btag').value = cfg.brand.tagline || '';
+      document.getElementById('cfg-email').value = cfg.brand.email || '';
+      document.getElementById('cfg-fb').value = cfg.brand.facebook || '';
+      document.getElementById('cfg-ig').value = cfg.brand.instagram || '';
+      document.getElementById('cfg-hbadge').value = cfg.hero.badge || '';
+      document.getElementById('cfg-htop').value = cfg.hero.titleTop || '';
+      document.getElementById('cfg-hbot').value = cfg.hero.titleBottom || '';
+      document.getElementById('cfg-hlead').value = cfg.hero.lead || '';
+
+      renderVideos();
+    }
+
+    function renderVideos() {
+      const wrap = document.getElementById('video-list');
+      wrap.innerHTML = '';
+      (cfg.videos || []).forEach((v, idx) => {
+        const div = document.createElement('div');
+        div.style.cssText = 'padding:14px;border-radius:12px;background:var(--adm-card);border:1px solid var(--adm-border);display:flex;flex-direction:column;gap:10px;';
+        div.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong class="mono" style="font-size:11.5px;color:var(--adm-accent);">VIDEO #${idx + 1}</strong>
+            <button class="btn-out" data-del="${idx}" type="button" style="padding:4px 10px;font-size:11px;">Remove</button>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Title</label><input class="inp" data-k="title" value="${esc(v.title).replace(/"/g, '&quot;')}" /></div>
+            <div class="field"><label>Type (youtube / mp4)</label><input class="inp" data-k="type" value="${esc(v.type || 'youtube')}" /></div>
+            <div class="field"><label>Aspect (16:9 / 9:16)</label><input class="inp" data-k="aspect" value="${esc(v.aspect || '16:9')}" /></div>
+            <div class="field"><label>Category</label><input class="inp" data-k="category" value="${esc(v.category).replace(/"/g, '&quot;')}" /></div>
+            <div class="field" style="grid-column:1/-1;"><label>URL / File Path</label><input class="inp" data-k="src" value="${esc(v.src).replace(/"/g, '&quot;')}" /></div>
+          </div>
+        `;
+        div.querySelectorAll('input').forEach((inp) => {
+          inp.addEventListener('change', () => {
+            cfg.videos[idx][inp.dataset.k] = inp.value;
+            pushPreview();
+          });
+        });
+        div.querySelector('[data-del]').addEventListener('click', () => {
+          cfg.videos.splice(idx, 1);
+          renderVideos();
+          pushPreview();
+        });
+        wrap.appendChild(div);
+      });
+    }
+
+    document.getElementById('btn-add-video').addEventListener('click', () => {
+      cfg.videos = cfg.videos || [];
+      cfg.videos.push({ title: 'New Video Sample', category: 'Video Editing', aspect: '16:9', type: 'youtube', src: 'https://www.youtube.com/watch?v=', poster: '', note: '' });
+      renderVideos();
+      pushPreview();
+    });
+
+    // Bind 3D Engine & Copy Inputs
+    document.querySelectorAll('#hero-picks button').forEach((b) => {
+      b.addEventListener('click', () => {
+        cfg.motion = cfg.motion || {};
+        cfg.motion.activeHero = b.dataset.hero;
+        populateUI();
+        pushPreview();
+      });
+    });
+
+    document.getElementById('cfg-speed').addEventListener('input', (e) => {
+      cfg.motion = cfg.motion || {};
+      cfg.motion.animationSpeed = Number(e.target.value);
+      document.getElementById('lbl-speed').textContent = e.target.value;
+      pushPreview();
+    });
+
+    [
+      ['cfg-accent', 'theme', 'accent'], ['cfg-bg', 'theme', 'bg'], ['cfg-ink', 'theme', 'ink'],
+      ['cfg-bname', 'brand', 'name'], ['cfg-btag', 'brand', 'tagline'], ['cfg-email', 'brand', 'email'],
+      ['cfg-fb', 'brand', 'facebook'], ['cfg-ig', 'brand', 'instagram'], ['cfg-hbadge', 'hero', 'badge'],
+      ['cfg-htop', 'hero', 'titleTop'], ['cfg-hbot', 'hero', 'titleBottom'], ['cfg-hlead', 'hero', 'lead']
+    ].forEach(([id, sec, key]) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('change', (e) => {
+          cfg[sec] = cfg[sec] || {};
+          cfg[sec][key] = e.target.value;
+          pushPreview();
+        });
+      }
+    });
+
+    // Vision Image Attachment & Clipboard Paste
+    const fileInput = document.getElementById('ai-file');
+    const previewBar = document.getElementById('image-preview-bar');
+    const previewName = document.getElementById('preview-filename');
+
+    if (fileInput) {
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (evt) {
+          attachedImageB64 = evt.target.result;
+          attachedMime = file.type;
+          previewName.textContent = file.name;
+          previewBar.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('remove-img').addEventListener('click', () => {
+      attachedImageB64 = null; attachedMime = null;
+      if (fileInput) fileInput.value = '';
+      previewBar.style.display = 'none';
+    });
+
+    window.addEventListener('paste', (e) => {
+      const items = (e.clipboardData && e.clipboardData.items) || [];
+      for (const item of items) {
+        if (item.type.indexOf('image') === 0) {
+          const blob = item.getAsFile();
+          const reader = new FileReader();
+          reader.onload = function (evt) {
+            attachedImageB64 = evt.target.result;
+            attachedMime = blob.type;
+            previewName.textContent = 'pasted-screenshot.' + (blob.type.split('/')[1] || 'png');
+            previewBar.style.display = 'block';
+            toast('Screenshot attached from clipboard!');
+          };
+          reader.readAsDataURL(blob);
+        }
+      }
+    });
+
+    // Auth & Boot
+    async function checkAuth() {
+      try {
+        const res = await fetch('/api/auth');
+        const info = await res.json();
+        document.getElementById('login-env-info').textContent =
+          `STATUS → PASSCODE:${info.hasEnvPass ? 'OK' : 'MISSING'} · GEMINI:${info.hasGemini ? 'OK' : 'MISSING'} · GITHUB:${info.hasGitHub ? 'OK' : 'MISSING'}`;
+        document.getElementById('pill-gemini').innerHTML = `<i class="${info.hasGemini ? 'dot-live' : 'dot-wait'}"></i><span>Gemini ${info.hasGemini ? 'Active' : 'Missing'}</span>`;
+        document.getElementById('pill-github').innerHTML = `<i class="${info.hasGitHub ? 'dot-live' : 'dot-wait'}"></i><span>GitHub ${info.hasGitHub ? 'Connected' : 'Missing Token'}</span>`;
+
+        if (info.authenticated) {
+          gate.classList.add('hidden');
+          await loadConfig();
+        }
+      } catch {
+        document.getElementById('login-env-info').textContent = 'Serverless backend inactive (deploy on Vercel).';
+      }
+    }
+
+    async function loadConfig() {
+      const r = await fetch('assets/data/site-config.json?v=' + Date.now());
+      cfg = await r.json();
+      populateUI();
+      pushPreview();
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('login-err');
+      errEl.textContent = '';
+      const passcode = document.getElementById('login-pass').value;
+      const res = await fetch('/api/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'login', passcode })
+      });
+      const data = await res.json();
+      if (!res.ok) { errEl.textContent = data.error || 'Access Denied'; return; }
+      gate.classList.add('hidden');
+      await loadConfig();
+    });
+
+    document.getElementById('btn-logout').addEventListener('click', async () => {
+      await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'logout' }) });
+      location.reload();
+    });
+
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn').forEach((x) => x.classList.toggle('active', x === btn));
+        document.querySelectorAll('.deck-view').forEach((d) => d.classList.toggle('active', d.id === 'deck-' + btn.dataset.tab));
+      });
+    });
+
+    // Agent Execution
+    const agentLog = document.getElementById('agent-log');
+    const agentInput = document.getElementById('agent-input');
+    const agentSend = document.getElementById('agent-send-btn');
+
+    function appendLog(html, cls) {
+      const div = document.createElement('div');
+      div.className = 'agent-msg ' + cls;
+      div.innerHTML = html;
+      agentLog.appendChild(div);
+      agentLog.scrollTop = agentLog.scrollHeight;
+    }
+
+    async function executeAgent(cmd) {
+      const label = cmd || '[Screenshot Attached]';
+      appendLog(`agent@opareex:~# ${esc(label)}`, 'cmd');
+      agentSend.disabled = true; agentSend.textContent = 'Agent Executing...';
+      try {
+        const res = await fetch('/api/agent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            command: cmd || 'Analyze this screenshot and fix any visual or design issues.',
+            imageBase64: attachedImageB64,
+            mimeType: attachedMime,
+            contextData: { currentConfig: cfg }
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Execution failed');
+
+        appendLog(`<strong>AGENT (${esc(data.model)}):</strong> ${esc(data.reply)}`, 'bot');
+
+        if (data.configPatch) {
+          cfg = deepMerge(cfg, data.configPatch);
+          populateUI();
+          pushPreview();
+          appendLog(`CONFIG PATCH APPLIED:\n${esc(JSON.stringify(data.configPatch, null, 2))}`, 'diff');
+
+          if (document.getElementById('chk-auto-deploy').checked) {
+            await commitAndDeploy('Auto-commit: ' + label.slice(0, 60));
+          }
+        }
+
+        if (Array.isArray(data.fileEdits) && data.fileEdits.length) {
+          for (const edit of data.fileEdits) {
+            appendLog(`Writing file: ${esc(edit.path)}...`, 'bot');
+            const wRes = await fetch('/api/agent', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                action: 'write-file',
+                targetFile: edit.path,
+                fileContent: edit.content,
+                commitMessage: `[Opareex Agent] ${label.slice(0, 60)}`
+              })
+            });
+            if (!wRes.ok) {
+              const wErr = await wRes.json();
+              throw new Error(wErr.error || `Failed writing ${edit.path}`);
+            }
+          }
+          toast('Codebase files committed to GitHub.');
+        }
+
+        attachedImageB64 = null; attachedMime = null;
+        if (fileInput) fileInput.value = '';
+        previewBar.style.display = 'none';
+      } catch (err) {
+        appendLog(`ERROR: ${esc(err.message)}`, 'err');
+      } finally {
+        agentSend.disabled = false; agentSend.textContent = 'Execute Agent';
+      }
+    }
+
+    document.getElementById('agent-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = agentInput.value.trim();
+      if (!val && !attachedImageB64) return;
+      agentInput.value = '';
+      executeAgent(val);
+    });
+    document.querySelectorAll('.q-cmd').forEach((b) => b.addEventListener('click', () => executeAgent(b.dataset.cmd)));
+
+    async function commitAndDeploy(msg) {
+      const btn = document.getElementById('btn-deploy');
+      btn.disabled = true; btn.textContent = 'Deploying...';
+      try {
+        const res = await fetch('/api/agent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'write-file',
+            targetFile: 'assets/data/site-config.json',
+            fileContent: JSON.stringify(cfg, null, 2) + '\n',
+            commitMessage: msg || '[Opareex Agent] Update site-config.json'
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Commit failed');
+        toast('Committed to GitHub! Vercel is deploying live (~15s)...');
+      } catch (err) {
+        toast('Deploy Error: ' + err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Commit & Deploy Live →';
+      }
+    }
+    document.getElementById('btn-deploy').addEventListener('click', () => commitAndDeploy());
+
+    // File Explorer
+    const fileSel = document.getElementById('file-select');
+    const fileEditor = document.getElementById('file-editor');
+    document.getElementById('btn-load-file').addEventListener('click', async () => {
+      const p = fileSel.value;
+      fileEditor.value = 'Loading ' + p + ' from GitHub repository...';
+      try {
+        const res = await fetch('/api/agent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'read-file', targetFile: p })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+        fileEditor.value = data.content;
+      } catch (err) {
+        fileEditor.value = 'Error reading file: ' + err.message;
+      }
+    });
+
+    document.getElementById('btn-save-file').addEventListener('click', async () => {
+      const p = fileSel.value;
+      const content = fileEditor.value;
+      const btn = document.getElementById('btn-save-file');
+      btn.disabled = true; btn.textContent = 'Saving...';
+      try {
+        const res = await fetch('/api/agent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'write-file',
+            targetFile: p,
+            fileContent: content,
+            commitMessage: `[Opareex Agent] Manual edit of ${p}`
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+        toast(`Committed ${p} to GitHub!`);
+      } catch (err) {
+        toast('Save Error: ' + err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Commit File';
+      }
+    });
+
+    // Change Passcode
+    document.getElementById('btn-change-pass').addEventListener('click', async () => {
+      const newPasscode = document.getElementById('new-passcode').value;
+      const msgEl = document.getElementById('pass-msg');
+      msgEl.textContent = 'Encrypting & updating...';
+      const res = await fetch('/api/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'change-password', newPasscode })
+      });
+      const data = await res.json();
+      msgEl.style.color = res.ok ? 'var(--adm-accent)' : '#ff8e8e';
+      msgEl.textContent = res.ok ? data.message : data.error;
+    });
+
+    // Export JSON
+    document.getElementById('btn-export').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'site-config.json'; a.click();
+    });
+
+    // Preview Tabs
+    document.querySelectorAll('.pv-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.pv-btn').forEach((x) => x.classList.toggle('active', x === b));
+        activePreview = b.dataset.page;
+        pushPreview();
+      });
+    });
+    document.getElementById('btn-pv-refresh').addEventListener('click', pushPreview);
+
+    checkAuth();
+  </script>
+</body>
+</html>
+
+৩. সম্পূর্ণ ফিক্সড work.html (youtu.be ও shorts/ অটো-ডিটেক্ট + 3D Curved Shelf + Grid + Video Reels)
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Work &amp; Video Samples — Opareex Studio</title>
+  <meta name="description" content="Explore Opareex video editing samples, Concept Demos, and Practice Projects." />
+  <link rel="canonical" href="https://opareex.vercel.app/work.html" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/opareex-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/opareex.css" />
+  <style>
+    .work-top { position: relative; z-index: 2; max-width: 1340px; margin: 0 auto; padding: 110px var(--pad) 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; }
+    .mode-switch { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface-solid); border: 1px solid var(--border); }
+    .mode-switch button { padding: 8px 16px; border-radius: 999px; font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); }
+    .mode-switch button[aria-pressed="true"] { background: var(--lime); color: var(--lime-ink); font-weight: 700; }
+    .disclosure { position: relative; z-index: 2; max-width: 1340px; margin: 0 auto 22px; padding: 0 var(--pad); }
+    .disclosure-inner { padding: 14px 18px; border-radius: 14px; background: var(--lime-soft); border: 1px solid var(--lime-border); font-size: 13.5px; color: var(--muted); }
+    .arc-view { position: relative; z-index: 2; padding-bottom: 36px; }
+    .arc-view.hidden { display: none; }
+    .shelf-viewport { position: relative; width: 100%; height: clamp(340px, 48vh, 480px); perspective: 1400px; overflow: hidden; touch-action: pan-y; cursor: grab; }
+    .shelf-stage { position: absolute; left: 50%; top: 48%; width: 0; height: 0; transform-style: preserve-3d; }
+    .tape-item { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; cursor: pointer; }
+    .tape-face { position: absolute; border-radius: 10px; overflow: hidden; border: 1px solid rgba(244,243,238,0.22); backface-visibility: hidden; background: #101216; }
+    .tape-spine { display: flex; flex-direction: column; justify-content: space-between; padding: 14px 6px; align-items: center; background: #13161d; }
+    .tape-spine span { writing-mode: vertical-rl; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); }
+    .tape-cover { box-shadow: 0 30px 60px -20px rgba(0,0,0,0.85); border-color: var(--lime-border); }
+    .tape-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .tape-shade { position: absolute; inset: 0; background: rgba(0,0,0,var(--shade,0)); pointer-events: none; }
+    .arc-caption { max-width: 840px; margin: 10px auto 0; padding: 0 var(--pad); display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: center; }
+    .arc-arrow { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-solid); display: grid; place-items: center; flex-shrink: 0; }
+    .arc-arrow:hover { border-color: var(--lime); color: var(--lime); }
+    .arc-title { font-family: 'Archivo Black', sans-serif; font-size: clamp(24px, 3.4vw, 44px); line-height: 1; margin: 0; }
+    .arc-sub { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--lime); letter-spacing: 0.12em; margin-top: 8px; }
+    .grid-view { position: relative; z-index: 2; max-width: 1340px; margin: 0 auto; padding: 0 var(--pad) 50px; display: none; }
+    .grid-view.active { display: block; }
+    .pill-btn { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-solid); color: var(--muted); font-family: 'DM Mono', monospace; font-size: 12px; text-transform: uppercase; }
+    .pill-btn[aria-pressed="true"] { background: var(--lime); color: var(--lime-ink); border-color: var(--lime); font-weight: 700; }
+    .cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 22px; }
+    .grid-card { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px; cursor: pointer; }
+    .grid-thumb { aspect-ratio: 16 / 11; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #090b0f; position: relative; }
+    .grid-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .video-section { position: relative; z-index: 2; max-width: 1340px; margin: 24px auto 72px; padding: 0 var(--pad); }
+    .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 24px; }
+    .video-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .video-frame { position: relative; width: 100%; border-radius: 14px; overflow: hidden; background: #060709; border: 1px solid var(--border); aspect-ratio: 16 / 9; }
+    .video-frame.vertical { aspect-ratio: 9 / 16; max-height: 440px; margin: 0 auto; width: auto; }
+    .video-frame video, .video-frame iframe { width: 100%; height: 100%; display: block; border: 0; object-fit: cover; }
+    .detail-sheet { position: fixed; inset: 0; z-index: 85; background: #0a0c10; display: none; align-items: center; justify-content: center; padding: clamp(24px, 5vw, 64px); overflow-y: auto; }
+    .detail-sheet.open { display: grid; }
+    .detail-grid { max-width: 1120px; width: 100%; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+    .detail-close { position: fixed; top: 24px; right: 28px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--lime-border); background: rgba(10,12,16,0.9); color: var(--lime); font-family: 'DM Mono', monospace; font-size: 12px; }
+    .detail-poster { border-radius: 18px; overflow: hidden; border: 1px solid var(--lime-border); aspect-ratio: 4 / 5; max-height: 70vh; background: #07080a; }
+    .detail-poster img { width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 960px) { .cards-grid, .video-grid, .detail-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="op-cursor-dot" id="op-cursor-dot" aria-hidden="true"></div>
+  <div class="op-cursor-ring" id="op-cursor-ring" aria-hidden="true"></div>
+  <canvas id="op-ambient-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <a class="brand-link" href="index.html">
+      <img class="brand-mark" src="assets/images/opareex-mark.svg" alt="Opareex Logo" />
+      <span class="brand-name" data-cfg="brand.name">OPAREEX</span>
+      <span class="brand-sub" data-cfg="brand.tagline">creative, web &amp; AI studio</span>
+    </a>
+    <nav class="nav-pill-bar" aria-label="Main navigation">
+      <a href="index.html" data-scramble>Home</a>
+      <a href="services.html" data-scramble>Services</a>
+      <a href="work.html" aria-current="page" data-scramble>Work</a>
+      <a href="about.html" data-scramble>About</a>
+      <a href="contact.html" data-scramble>Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="cta-pill desktop-only" href="contact.html">Let’s Work Together →</a>
+      <button class="burger-btn" id="burger-btn" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </header>
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <button class="drawer-close" id="drawer-close" type="button">✕</button>
+    <a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html" aria-current="page">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  </div>
+
+  <main>
+    <section class="work-top">
+      <div>
+        <span class="op-badge"><span class="op-dot"></span>Work &amp; Video Samples</span>
+        <h1 class="disp" style="font-size:clamp(40px,5.2vw,76px);margin:14px 0 0;">VIDEO REELS &amp; <span class="serif-italic" style="color:var(--lime);text-transform:none;">CONCEPT ARCHIVE</span></h1>
+      </div>
+      <div class="mode-switch"><button id="btn-arc-view" aria-pressed="true" type="button">3D Curved Shelf</button><button id="btn-grid-view" aria-pressed="false" type="button">Flat Grid</button></div>
+    </section>
+
+    <div class="disclosure">
+      <div class="disclosure-inner"><strong style="color:var(--lime);">DISCLOSURE:</strong> Every item below is a clearly labeled <strong>Concept Demo</strong> or <strong>Practice Project</strong>—no fabricated client names or stats. Manage videos anytime from Opareex Agent.</div>
+    </div>
+
+    <section class="arc-view" id="arc-view">
+      <div class="shelf-viewport" id="shelf-viewport"><div class="shelf-stage" id="shelf-stage"></div></div>
+      <div class="arc-caption">
+        <button class="arc-arrow" id="arc-prev" type="button" aria-label="Previous project">←</button>
+        <div><h2 class="arc-title" id="arc-title">LOADING...</h2><div class="arc-sub" id="arc-sub"></div></div>
+        <button class="arc-arrow" id="arc-next" type="button" aria-label="Next project">→</button>
+      </div>
+    </section>
+
+    <section class="grid-view" id="grid-view">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;" id="grid-filters">
+        <button class="pill-btn" data-cat="all" aria-pressed="true" type="button">All</button>
+        <button class="pill-btn" data-cat="ai" aria-pressed="false" type="button">AI &amp; Automation</button>
+        <button class="pill-btn" data-cat="web" aria-pressed="false" type="button">Websites</button>
+        <button class="pill-btn" data-cat="media" aria-pressed="false" type="button">Video &amp; Social</button>
+      </div>
+      <div class="cards-grid" id="cards-grid"></div>
+    </section>
+
+    <section class="video-section reveal" id="videos">
+      <span class="op-badge"><span class="op-dot"></span>Video &amp; Motion Samples</span>
+      <h2 class="disp" style="font-size:clamp(30px,3.6vw,52px);margin:14px 0 8px;">SHOWCASE <span class="serif-italic" style="color:var(--lime);text-transform:none;">VIDEO REELS</span></h2>
+      <div class="video-grid" id="video-grid"></div>
+    </section>
+  </main>
+
+  <div class="detail-sheet" id="detail-sheet" role="dialog" aria-modal="true"><button class="detail-close" id="detail-close" type="button">CLOSE [ESC] ✕</button><div class="detail-grid" id="detail-grid"></div></div>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><a class="brand-link" href="index.html"><img class="brand-mark" src="assets/images/opareex-mark.svg" alt="Opareex Logo" /><span class="brand-name" data-cfg="brand.name">OPAREEX</span></a><p style="color:var(--muted);font-size:14px;max-width:34ch;margin:14px 0 16px;">Independent Creative, Web &amp; AI Automation Studio.</p><a class="mono" style="color:var(--lime);font-size:13.5px;" href="mailto:opareexinfo@gmail.com">opareexinfo@gmail.com ↗</a></div>
+      <div><span class="footer-title">Pages</span><div class="footer-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></div>
+      <div><span class="footer-title">Social</span><div class="footer-links"><a href="https://facebook.com/opareex" target="_blank" rel="noopener noreferrer">Facebook: @opareex</a><a href="https://instagram.com/oparexx" target="_blank" rel="noopener noreferrer">Instagram: @oparexx</a></div></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 OPAREEX STUDIO. ALL RIGHTS RESERVED.</span><span>HTTPS://OPAREEX.VERCEL.APP</span></div>
+  </footer>
+
+  <script src="assets/js/opareex-core.js"></script>
+  <script>
+    let PROJECTS = [], VIDEOS = [], tapes = [], N = 1, TOTAL = 3, s = 1, T = 1, lastActive = -1, dragging = false, didDrag = false, dragX0 = 0, dragT0 = 0, rafStarted = false;
+    const arcView = document.getElementById('arc-view'), gridView = document.getElementById('grid-view'), btnArc = document.getElementById('btn-arc-view'), btnGrid = document.getElementById('btn-grid-view');
+    btnArc.addEventListener('click', () => { btnArc.setAttribute('aria-pressed','true'); btnGrid.setAttribute('aria-pressed','false'); arcView.classList.remove('hidden'); gridView.classList.remove('active'); });
+    btnGrid.addEventListener('click', () => { btnArc.setAttribute('aria-pressed','false'); btnGrid.setAttribute('aria-pressed','true'); arcView.classList.add('hidden'); gridView.classList.add('active'); });
+
+    function toYouTubeEmbed(url) {
+      try {
+        const u = new URL(url);
+        let id = u.searchParams.get('v');
+        if (!id && u.pathname.includes('/shorts/')) id = u.pathname.split('/shorts/')[1].split('/')[0];
+        if (!id && u.pathname.includes('/embed/')) id = u.pathname.split('/embed/')[1].split('/')[0];
+        if (!id && u.hostname.includes('youtu.be')) id = u.pathname.replace(/^\/+/, '').split('/')[0];
+        return id ? `https://www.youtube.com/embed/${id}?rel=0` : url;
+      } catch { return url; }
+    }
+
+    function renderAll(cfg) {
+      PROJECTS = cfg.projects || [];
+      VIDEOS = cfg.videos || [];
+
+      const vg = document.getElementById('video-grid'); vg.innerHTML = '';
+      VIDEOS.forEach((v) => {
+        const card = document.createElement('article'); card.className = 'video-card tilt-card';
+        const isYT = v.type === 'youtube' || /youtube\.com|youtu\.be/i.test(v.src || '');
+        const media = isYT
+          ? `<iframe src="${toYouTubeEmbed(v.src)}" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`
+          : `<video controls playsinline preload="metadata" ${v.poster ? `poster="${v.poster}"` : ''} src="${v.src}"></video>`;
+        card.innerHTML = `<div class="video-frame ${v.aspect === '9:16' ? 'vertical' : ''}">${media}</div><div style="display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:11px;color:var(--lime);"><span>${v.category}</span><span>${v.aspect || '16:9'}</span></div><h3 style="font-family:'Archivo Black',sans-serif;font-size:20px;margin:0;">${v.title}</h3><p style="font-size:14px;color:var(--muted);margin:0;">${v.note || ''}</p>`;
+        vg.appendChild(card);
+      });
+
+      const cg = document.getElementById('cards-grid'); cg.innerHTML = '';
+      PROJECTS.forEach((p, idx) => {
+        const el = document.createElement('article'); el.className = 'grid-card tilt-card'; el.dataset.cat = p.cat;
+        el.innerHTML = `<div class="grid-thumb"><img crossorigin="anonymous" src="${p.img}" alt="${p.title}" /><span class="op-badge" style="position:absolute;left:10px;bottom:10px;background:rgba(7,8,10,0.88);">${p.badge}</span></div><div><span class="mono" style="font-size:11px;color:var(--lime);">${p.sub}</span><h3 style="font-family:'Archivo Black',sans-serif;font-size:20px;margin:4px 0;">${p.title}</h3><p style="font-size:14px;color:var(--muted);margin:0;">${p.desc}</p></div>`;
+        el.addEventListener('click', () => openDetail(idx)); cg.appendChild(el);
+      });
+
+      const stage = document.getElementById('shelf-stage'); stage.innerHTML = ''; tapes = [];
+      N = PROJECTS.length || 1; TOTAL = N * 3; s = N; T = N; lastActive = -1;
+      for (let v = 0; v < TOTAL; v++) {
+        const p = PROJECTS[v % N];
+        const box = document.createElement('div'); box.className = 'tape-item';
+        box.innerHTML = `<div class="tape-face tape-spine"><span>${p.id}</span><span>${p.short}</span><div class="tape-shade"></div></div><div class="tape-face tape-cover"><img crossorigin="anonymous" src="${p.img}" alt="${p.title}" /><div class="tape-shade"></div></div>`;
+        box.addEventListener('click', () => { if (didDrag) return; const r = rel(v, s); if (Math.abs(r) < 0.35) openDetail(v % N); else T = Math.round(T + r); });
+        stage.appendChild(box);
+        tapes.push({ box, sp: box.querySelector('.tape-spine'), cv: box.querySelector('.tape-cover'), shSp: box.querySelector('.tape-spine .tape-shade'), shCv: box.querySelector('.tape-cover .tape-shade') });
+      }
+      if (!rafStarted) { rafStarted = true; requestAnimationFrame(tick); }
+    }
+
+    function rel(v, pos) { let r = ((v - pos) % TOTAL + TOTAL) % TOTAL; if (r >= TOTAL / 2) r -= TOTAL; return r; }
+    function smoothstep(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+
+    const shelfViewport = document.getElementById('shelf-viewport'), arcTitle = document.getElementById('arc-title'), arcSub = document.getElementById('arc-sub');
+    document.getElementById('arc-prev').addEventListener('click', () => { T -= 1; });
+    document.getElementById('arc-next').addEventListener('click', () => { T += 1; });
+    shelfViewport.addEventListener('pointerdown', (e) => { dragging = true; didDrag = false; dragX0 = e.clientX; dragT0 = T; shelfViewport.setPointerCapture(e.pointerId); });
+    shelfViewport.addEventListener('pointermove', (e) => { if (!dragging) return; const dx = e.clientX - dragX0; if (Math.abs(dx) > 6) didDrag = true; if (didDrag) T = dragT0 - dx / 130; });
+    shelfViewport.addEventListener('pointerup', () => { if (!dragging) return; dragging = false; T = Math.round(T); });
+
+    let lastT = performance.now();
+    function tick(now) {
+      requestAnimationFrame(tick);
+      const dt = Math.min((now - lastT) / 1000, 0.05); lastT = now;
+      s += (T - s) * (1 - Math.exp((dragging ? -18 : -6.2) * dt));
+      const activeIdx = ((Math.round(s) % N) + N) % N;
+      if (activeIdx !== lastActive && PROJECTS[activeIdx]) {
+        lastActive = activeIdx;
+        arcTitle.textContent = PROJECTS[activeIdx].title.toUpperCase();
+        arcSub.textContent = `${PROJECTS[activeIdx].badge.toUpperCase()} // ${PROJECTS[activeIdx].sub}`;
+      }
+      const H = Math.min(320, Math.max(210, shelfViewport.clientHeight * 0.78)), ws = H * 0.22, d = H * 0.78, gap = H * 0.05, U = H * 1.45, P = 1400;
+      tapes.forEach((tp, v) => {
+        const r = rel(v, s), o = smoothstep(Math.max(0, 1 - Math.abs(r))), B = Math.abs(r) < 1 ? (r + Math.sin(Math.PI * r) / Math.PI) * 0.5 : Math.sign(r) * 0.5;
+        const u = r * (ws + gap) + (d - ws + 1.4 * gap) * B;
+        if (Math.abs(u) > U * 2.1) { tp.box.style.display = 'none'; return; }
+        tp.box.style.display = 'block';
+        const sc = 1 / (1 + Math.pow(Math.abs(u) / U, 1.55)), inv = 1 / sc;
+        const z = P * (1 - inv) + o * H * 0.14, x = u * sc * 0.88 * inv, y = (H * 0.42 * (1 - sc) * 0.42 - o * H * 0.04) * inv, ry = Math.sign(u) * Math.min(1, Math.abs(u) / U) * 26 * (1 - o) - 90 * o;
+        tp.sp.style.width = ws + 'px'; tp.sp.style.height = H + 'px'; tp.sp.style.top = -H/2 + 'px'; tp.sp.style.left = -ws/2 + 'px'; tp.sp.style.transform = `translateZ(${d/2}px)`;
+        tp.cv.style.width = d + 'px'; tp.cv.style.height = H + 'px'; tp.cv.style.top = -H/2 + 'px'; tp.cv.style.left = -d/2 + 'px'; tp.cv.style.transform = `rotateY(90deg) translateZ(${ws/2}px)`;
+        tp.box.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${ry}deg)`;
+        tp.box.style.zIndex = String(Math.round(3000 + z));
+        tp.shSp.style.setProperty('--shade', String(Math.min(0.65, o * 0.55 + (1 - sc) * 0.4)));
+        tp.shCv.style.setProperty('--shade', String((1 - o) * 0.85));
+      });
+    }
+
+    document.querySelectorAll('#grid-filters .pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.cat;
+        document.querySelectorAll('#grid-filters .pill-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        document.querySelectorAll('.grid-card').forEach((c) => { c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none'; });
+      });
+    });
+
+    const detailSheet = document.getElementById('detail-sheet'), detailGrid = document.getElementById('detail-grid');
+    function openDetail(idx) {
+      const p = PROJECTS[idx]; if (!p) return;
+      detailGrid.innerHTML = `<div><span class="op-badge">${p.badge} // ${p.sub}</span><h2 class="disp" style="font-size:clamp(32px,4.2vw,60px);margin:16px 0 14px;">${p.title}</h2><p style="color:var(--muted);line-height:1.65;margin:0 0 20px;">${p.desc}</p><ul style="margin:0 0 28px;padding-left:20px;line-height:1.8;">${(p.points || []).map(pt => `<li>${pt}</li>`).join('')}</ul><a class="cta-pill" href="contact.html">Request Similar →</a></div><div class="detail-poster"><img crossorigin="anonymous" src="${p.img}" alt="${p.title}" /></div>`;
+      detailSheet.classList.add('open');
+    }
+    document.getElementById('detail-close').addEventListener('click', () => detailSheet.classList.remove('open'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') detailSheet.classList.remove('open'); });
+
+    window.addEventListener('opareex:config', (e) => renderAll(e.detail));
+    if (window.OPAREEX_CONFIG) renderAll(window.OPAREEX_CONFIG);
   </script>
 </body>
 </html>
