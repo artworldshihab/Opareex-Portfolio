@@ -18,8 +18,8 @@
       --adm-muted: rgba(244, 243, 238, 0.65);
       --adm-accent: #c9f300;
       --adm-accent-ink: #101400;
-      --adm-border: rgba(244, 243, 238, 0.12);
-      --adm-border-accent: rgba(201, 243, 0, 0.4);
+      --adm-border: rgba(244, 243, 238, 0.14);
+      --adm-border-accent: rgba(201, 243, 0, 0.42);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -34,7 +34,6 @@
     button { cursor: pointer; background: none; border: 0; }
     a { color: inherit; text-decoration: none; }
 
-    /* Security Gate */
     .gate {
       position: fixed; inset: 0; z-index: 1000;
       background: radial-gradient(circle at 50% 35%, #151f0d, #050608 75%);
@@ -69,72 +68,68 @@
     }
     .btn-out:hover, .btn-out.active { border-color: var(--adm-accent); color: var(--adm-accent); }
 
-    /* Top Command Header */
     .topbar {
       position: sticky; top: 0; z-index: 50;
       padding: 12px 24px; background: rgba(5, 6, 8, 0.94); backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--adm-border);
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     }
     .agent-brand { display: flex; align-items: center; gap: 12px; }
     .pill {
       display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px;
-      border-radius: 999px; border: 1px solid var(--border); background: var(--card);
-      font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted);
+      border-radius: 999px; border: 1px solid var(--adm-border); background: var(--adm-card);
+      font-family: 'DM Mono', monospace; font-size: 11px; color: var(--adm-muted);
     }
     .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--adm-accent); box-shadow: 0 0 8px var(--adm-accent); }
     .dot-wait { width: 7px; height: 7px; border-radius: 50%; background: #ffbd2e; }
 
-    /* Agent Workspace */
     .workspace {
       max-width: 1540px; margin: 0 auto; padding: 20px;
       display: grid; grid-template-columns: 240px 1.15fr 0.95fr; gap: 18px; align-items: start;
     }
     .sidebar, .main-deck, .preview-deck {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 20px;
+      background: var(--adm-panel); border: 1px solid var(--adm-border); border-radius: 20px; padding: 20px;
     }
     .sidebar { display: flex; flex-direction: column; gap: 8px; position: sticky; top: 76px; }
     .nav-btn {
       text-align: left; padding: 11px 14px; border-radius: 12px; font-size: 13.5px;
-      color: var(--muted); border: 1px solid transparent; display: flex; justify-content: space-between;
+      color: var(--adm-muted); border: 1px solid transparent; display: flex; justify-content: space-between;
     }
     .nav-btn.active {
-      background: rgba(201, 243, 0, 0.1); border-color: var(--border-accent); color: var(--accent); font-weight: 600;
+      background: rgba(201, 243, 0, 0.1); border-color: var(--adm-border-accent); color: var(--adm-accent); font-weight: 600;
     }
 
     .deck-view { display: none; flex-direction: column; gap: 16px; }
     .deck-view.active { display: flex; }
 
-    /* Autonomous Terminal */
     .agent-terminal {
       height: 340px; overflow-y: auto; padding: 16px; border-radius: 14px;
-      background: #050608; border: 1px solid var(--border); border-left: 2px solid var(--accent);
+      background: #050608; border: 1px solid var(--adm-border); border-left: 2px solid var(--adm-accent);
       font-family: 'DM Mono', monospace; font-size: 12.5px; line-height: 1.65;
       display: flex; flex-direction: column; gap: 10px;
     }
-    .agent-msg.cmd { color: var(--accent); }
-    .agent-msg.bot { color: var(--ink); }
+    .agent-msg.cmd { color: var(--adm-accent); }
+    .agent-msg.bot { color: var(--adm-ink); }
     .agent-msg.diff {
       color: #b7c2d0; font-size: 11px; background: #0c1017;
-      padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
+      padding: 10px 12px; border-radius: 8px; border: 1px solid var(--adm-border);
       white-space: pre-wrap; overflow-x: auto;
     }
     .agent-msg.err { color: #ff8e8e; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .field { display: flex; flex-direction: column; gap: 6px; }
-    .field label { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); text-transform: uppercase; }
+    .field label { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--adm-muted); text-transform: uppercase; }
 
-    /* Live Preview Pane */
     .preview-deck { position: sticky; top: 76px; display: flex; flex-direction: column; gap: 12px; }
     .preview-frame {
       width: 100%; height: 550px; border-radius: 14px;
-      border: 1px solid var(--border-accent); background: #000;
+      border: 1px solid var(--adm-border-accent); background: #000;
       box-shadow: 0 0 28px rgba(201, 243, 0, 0.08);
     }
     .toast {
       position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
-      padding: 12px 24px; border-radius: 999px; background: var(--accent); color: var(--accent-ink);
+      padding: 12px 24px; border-radius: 999px; background: var(--adm-accent); color: var(--adm-accent-ink);
       font-weight: 700; font-size: 13.5px; z-index: 2000; display: none;
       box-shadow: 0 10px 30px rgba(0,0,0,0.8);
     }
@@ -150,21 +145,20 @@
   </style>
 </head>
 <body>
-  <!-- PASSCODE GATE -->
   <div class="gate" id="gate">
     <form class="gate-card" id="login-form">
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
         <img src="assets/images/opareex-mark.svg" alt="" style="width:38px;height:38px;" />
         <div>
-          <div class="mono" style="color:var(--accent);font-size:12px;">OPAREEX AGENT // OS KERNEL</div>
+          <div class="mono" style="color:var(--adm-accent);font-size:12px;">OPAREEX AGENT // OS KERNEL</div>
           <div style="font-weight:700;font-size:18px;">Authenticate Operator</div>
         </div>
       </div>
-      <p style="font-size:13.5px;color:var(--muted);margin-bottom:16px;">
+      <p style="font-size:13.5px;color:var(--adm-muted);margin-bottom:16px;">
         Enter your secret studio passcode to unlock autonomous codebase access, AI co-pilot, and live deploy.
       </p>
       <input class="inp" id="login-pass" type="password" placeholder="Enter studio passcode..." required autocomplete="current-password" />
-      <div id="login-env-info" class="mono" style="font-size:11px;color:var(--muted);margin:12px 0;">Checking system status...</div>
+      <div id="login-env-info" class="mono" style="font-size:11px;color:var(--adm-muted);margin:12px 0;">Checking system status...</div>
       <div id="login-err" class="mono" style="font-size:12px;color:#ff8e8e;margin-bottom:12px;"></div>
       <div style="display:flex;gap:10px;align-items:center;">
         <button class="btn-lime" type="submit" id="login-btn">Unlock Agent OS →</button>
@@ -173,13 +167,12 @@
     </form>
   </div>
 
-  <!-- AGENT TOPBAR -->
   <header class="topbar">
     <div class="agent-brand">
       <img src="assets/images/opareex-mark.svg" alt="" style="width:32px;height:32px;" />
       <div>
-        <div class="mono" style="color:var(--accent);font-size:13px;font-weight:600;">OPAREEX AGENT // AUTONOMOUS STUDIO KERNEL</div>
-        <div class="mono" style="font-size:10.5px;color:var(--muted);">FULL CODEBASE CONTROL · VISION AI ACTIVE</div>
+        <div class="mono" style="color:var(--adm-accent);font-size:13px;font-weight:600;">OPAREEX AGENT // AUTONOMOUS STUDIO KERNEL</div>
+        <div class="mono" style="font-size:10.5px;color:var(--adm-muted);">FULL CODEBASE CONTROL · VISION AI ACTIVE</div>
       </div>
     </div>
 
@@ -192,9 +185,7 @@
     </div>
   </header>
 
-  <!-- AGENT WORKSPACE -->
   <main class="workspace">
-    <!-- Navigation Sidebar -->
     <aside class="sidebar">
       <button class="nav-btn active" data-tab="agent" type="button"><span>1. Agent Terminal &amp; Vision</span><span>⌘</span></button>
       <button class="nav-btn" data-tab="codebase" type="button"><span>2. File Explorer</span><span>📂</span></button>
@@ -205,34 +196,32 @@
       <a class="btn-out" href="index.html" target="_blank" style="margin-top:12px;justify-content:center;">Open Production Site ↗</a>
     </aside>
 
-    <!-- Main Deck -->
     <section class="main-deck">
-      <!-- DECK 1: AUTONOMOUS AGENT TERMINAL + VISION -->
       <div class="deck-view active" id="deck-agent">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <div>
-            <span class="mono" style="color:var(--accent);font-size:11px;">// AUTONOMOUS AI ENGINEER (VISION + CODE)</span>
+            <span class="mono" style="color:var(--adm-accent);font-size:11px;">// AUTONOMOUS AI ENGINEER (VISION + CODE)</span>
             <h2 style="font-size:21px;margin-top:4px;">Command &amp; Drop Screenshots</h2>
           </div>
-          <label class="mono" style="font-size:11px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--muted);">
+          <label class="mono" style="font-size:11px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--adm-muted);">
             <input type="checkbox" id="chk-auto-deploy" checked />
             <span>Auto-Deploy Commits</span>
           </label>
         </div>
 
         <div class="agent-terminal" id="agent-log">
-          <div class="agent-msg bot"><strong>OPAREEX AGENT:</strong> Kernel initialized with Vision capabilities. Type instructions or paste/attach screenshots (Ctrl+V) of UI bugs, and I will fix them directly across the repository.</div>
+          <div class="agent-msg bot"><strong>OPAREEX AGENT:</strong> Kernel initialized with Vision capabilities. Type instructions or paste/attach screenshots (Ctrl+V) of UI bugs, and I will update your site directly.</div>
         </div>
 
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <button class="btn-out q-cmd" data-cmd="Switch 3D hero scene to halo glass prism and set electric lime accent #c9f300" type="button">Use Halo Prism</button>
-          <button class="btn-out q-cmd" data-cmd="Switch 3D hero scene to facet glass shards and set animationSpeed to 1.3" type="button">Use Facet Shards</button>
+          <button class="btn-out q-cmd" data-cmd="Switch 3D hero scene to halo and set electric lime accent #c9f300" type="button">Use Halo Prism</button>
+          <button class="btn-out q-cmd" data-cmd="Switch 3D hero scene to facet and set animationSpeed to 1.3" type="button">Use Facet Shards</button>
           <button class="btn-out q-cmd" data-cmd="Add a new YouTube showreel video titled 'Cyberpunk Motion Lab' to videos list" type="button">+ Add Video Sample</button>
         </div>
 
         <form id="agent-form" style="display:flex; flex-direction:column; gap:10px;">
           <div style="display:flex; gap:10px; align-items:center;">
-            <input class="inp" id="agent-input" type="text" placeholder="agent@opareex:~# Type instructions or drop screenshot..." style="flex:1;" required />
+            <input class="inp" id="agent-input" type="text" placeholder="agent@opareex:~# Type instructions or drop screenshot..." style="flex:1;" />
             <label class="btn-out" style="cursor:pointer; white-space:nowrap; margin:0;" title="Upload or Paste Screenshot">
               <span>📷 Attach Image</span>
               <input type="file" id="ai-file" accept="image/*" style="display:none;" />
@@ -246,10 +235,9 @@
         </form>
       </div>
 
-      <!-- DECK 2: DIRECT FILE EXPLORER & EDITOR -->
       <div class="deck-view" id="deck-codebase">
-        <span class="mono" style="color:var(--accent);font-size:11px;">// DIRECT REPOSITORY FILE CONTROLLER</span>
-        <div style="display:flex;gap:10px;align-items:center;">
+        <span class="mono" style="color:var(--adm-accent);font-size:11px;">// DIRECT REPOSITORY FILE CONTROLLER</span>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
           <select class="inp" id="file-select" style="max-width:320px;">
             <option value="assets/data/site-config.json">assets/data/site-config.json</option>
             <option value="index.html">index.html</option>
@@ -266,12 +254,11 @@
         <textarea class="inp mono" id="file-editor" rows="18" style="font-size:12px;line-height:1.55;white-space:pre;"></textarea>
       </div>
 
-      <!-- DECK 3: 3D HERO & THEME -->
       <div class="deck-view" id="deck-engine">
-        <span class="mono" style="color:var(--accent);font-size:11px;">// 3D SCENE &amp; THEME ENGINE</span>
+        <span class="mono" style="color:var(--adm-accent);font-size:11px;">// 3D SCENE &amp; THEME ENGINE</span>
         <div class="field">
           <label>Active 3D Hero Scene</label>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;" id="hero-mode-picks">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;" id="hero-picks">
             <button class="btn-out" data-hero="halo" type="button">A) Halo Glass Prism</button>
             <button class="btn-out" data-hero="facet" type="button">B) Facet Glass Shards</button>
             <button class="btn-out" data-hero="cube" type="button">C) 3D Dispersion Cube</button>
@@ -298,9 +285,8 @@
         </div>
       </div>
 
-      <!-- DECK 4: BRAND COPY & CHANNELS -->
       <div class="deck-view" id="deck-copy">
-        <span class="mono" style="color:var(--accent);font-size:11px;">// BRAND COPY &amp; STUDIO CHANNELS</span>
+        <span class="mono" style="color:var(--adm-accent);font-size:11px;">// BRAND COPY &amp; STUDIO CHANNELS</span>
         <div class="grid-2">
           <div class="field"><label>Studio Name</label><input class="inp" id="cfg-bname" type="text" /></div>
           <div class="field"><label>Tagline</label><input class="inp" id="cfg-btag" type="text" /></div>
@@ -314,21 +300,19 @@
         </div>
       </div>
 
-      <!-- DECK 5: VIDEOS & WORK -->
       <div class="deck-view" id="deck-videos">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span class="mono" style="color:var(--accent);font-size:11px;">// VIDEO SAMPLES (WORK.HTML)</span>
+          <span class="mono" style="color:var(--adm-accent);font-size:11px;">// VIDEO SAMPLES (WORK.HTML)</span>
           <button class="btn-lime" id="btn-add-video" type="button" style="padding:7px 15px;font-size:12px;">+ Add Video</button>
         </div>
         <div id="video-list" style="display:flex;flex-direction:column;gap:12px;"></div>
       </div>
 
-      <!-- DECK 6: SECURITY & PASSCODE -->
       <div class="deck-view" id="deck-security">
-        <span class="mono" style="color:var(--accent);font-size:11px;">// AGENT SECURITY &amp; ENCRYPTION</span>
+        <span class="mono" style="color:var(--adm-accent);font-size:11px;">// AGENT SECURITY &amp; ENCRYPTION</span>
         <div class="field" style="margin-top:8px;">
           <label>Update Agent Passcode</label>
-          <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Saves an encrypted scrypt hash into <code>assets/data/auth.json</code> on GitHub.</p>
+          <p style="font-size:13px;color:var(--adm-muted);margin-bottom:10px;">Saves an encrypted scrypt hash into <code>assets/data/auth.json</code> on GitHub.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <input class="inp" id="new-passcode" type="password" placeholder="Enter new passcode (min 8 chars)..." style="flex:1;min-width:220px;" />
             <button class="btn-lime" id="btn-change-pass" type="button">Update Passcode</button>
@@ -338,10 +322,9 @@
       </div>
     </section>
 
-    <!-- Right Live Preview Deck -->
     <aside class="preview-deck">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span class="mono" style="font-size:11.5px;color:var(--accent);">AGENT LIVE PREVIEW</span>
+        <span class="mono" style="font-size:11.5px;color:var(--adm-accent);">AGENT LIVE PREVIEW</span>
         <div style="display:flex;gap:6px;">
           <button class="btn-out pv-btn active" data-page="index.html" type="button" style="padding:5px 10px;">Home</button>
           <button class="btn-out pv-btn" data-page="work.html" type="button" style="padding:5px 10px;">Work</button>
@@ -394,12 +377,25 @@
       frame.src = `${activePreview}?preview=1&t=${Date.now()}`;
     }
 
+    function normalizeHeroKey(raw) {
+      const s = String(raw || '').toLowerCase();
+      if (s.includes('facet')) return 'facet';
+      if (s.includes('cube')) return 'cube';
+      if (s.includes('valley')) return 'valley';
+      return 'halo';
+    }
+
     function populateUI() {
       if (!cfg) return;
       cfg.brand = cfg.brand || {};
       cfg.theme = cfg.theme || {};
       cfg.motion = cfg.motion || {};
       cfg.hero = cfg.hero || {};
+
+      const activeHero = normalizeHeroKey(cfg.motion.activeHero);
+      document.querySelectorAll('#hero-picks button').forEach((b) => {
+        b.classList.toggle('active', b.dataset.hero === activeHero);
+      });
 
       document.getElementById('cfg-speed').value = cfg.motion.animationSpeed || 1;
       document.getElementById('lbl-speed').textContent = cfg.motion.animationSpeed || 1;
@@ -420,6 +416,45 @@
       renderVideos();
     }
 
+    document.querySelectorAll('#hero-picks button').forEach((b) => {
+      b.addEventListener('click', () => {
+        cfg.motion = cfg.motion || {};
+        cfg.motion.activeHero = b.dataset.hero;
+        populateUI();
+        pushPreview();
+      });
+    });
+
+    document.getElementById('cfg-speed').addEventListener('input', (e) => {
+      cfg.motion = cfg.motion || {};
+      cfg.motion.animationSpeed = Number(e.target.value);
+      document.getElementById('lbl-speed').textContent = e.target.value;
+      pushPreview();
+    });
+
+    [
+      ['cfg-accent', 'theme', 'accent'],
+      ['cfg-bg', 'theme', 'bg'],
+      ['cfg-ink', 'theme', 'ink'],
+      ['cfg-bname', 'brand', 'name'],
+      ['cfg-btag', 'brand', 'tagline'],
+      ['cfg-email', 'brand', 'email'],
+      ['cfg-fb', 'brand', 'facebook'],
+      ['cfg-ig', 'brand', 'instagram'],
+      ['cfg-hbadge', 'hero', 'badge'],
+      ['cfg-htop', 'hero', 'titleTop'],
+      ['cfg-hbot', 'hero', 'titleBottom'],
+      ['cfg-hlead', 'hero', 'lead']
+    ].forEach(([id, sec, key]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('change', (e) => {
+        cfg[sec] = cfg[sec] || {};
+        cfg[sec][key] = e.target.value;
+        pushPreview();
+      });
+    });
+
     function renderVideos() {
       const wrap = document.getElementById('video-list');
       wrap.innerHTML = '';
@@ -433,7 +468,7 @@
           </div>
           <div class="grid-2">
             <div class="field"><label>Title</label><input class="inp" data-k="title" value="${esc(v.title).replace(/"/g, '&quot;')}" /></div>
-            <div class="field"><label>Type (mp4 / youtube)</label><input class="inp" data-k="type" value="${esc(v.type || 'mp4')}" /></div>
+            <div class="field"><label>Type (mp4 / youtube)</label><input class="inp" data-k="type" value="${esc(v.type || 'youtube')}" /></div>
             <div class="field"><label>Aspect (16:9 / 9:16)</label><input class="inp" data-k="aspect" value="${esc(v.aspect || '16:9')}" /></div>
             <div class="field"><label>Category</label><input class="inp" data-k="category" value="${esc(v.category).replace(/"/g, '&quot;')}" /></div>
             <div class="field" style="grid-column:1/-1;"><label>URL / File Path</label><input class="inp" data-k="src" value="${esc(v.src).replace(/"/g, '&quot;')}" /></div>
@@ -484,13 +519,13 @@
     if (removeImgBtn) {
       removeImgBtn.addEventListener('click', () => {
         attachedImageB64 = null; attachedMime = null;
-        if(fileInput) fileInput.value = '';
+        if (fileInput) fileInput.value = '';
         previewBar.style.display = 'none';
       });
     }
 
     window.addEventListener('paste', (e) => {
-      const items = e.clipboardData.items;
+      const items = e.clipboardData?.items || [];
       for (const item of items) {
         if (item.type.indexOf('image') === 0) {
           const blob = item.getAsFile();
@@ -498,7 +533,7 @@
           reader.onload = function(evt) {
             attachedImageB64 = evt.target.result;
             attachedMime = blob.type;
-            previewName.textContent = 'pasted-screenshot.' + blob.type.split('/')[1];
+            previewName.textContent = 'pasted-screenshot.' + (blob.type.split('/')[1] || 'png');
             previewBar.style.display = 'block';
             toast('Screenshot attached from clipboard!');
           };
@@ -573,14 +608,16 @@
     }
 
     async function executeAgent(cmd) {
-      appendLog(`agent@opareex:~# ${esc(cmd)}`, 'cmd');
+      const cleanCmd = cmd || (attachedImageB64 ? 'Analyze this screenshot and fix any visual issues.' : '');
+      if (!cleanCmd && !attachedImageB64) return;
+      appendLog(`agent@opareex:~# ${esc(cleanCmd)}`, 'cmd');
       agentSend.disabled = true; agentSend.textContent = 'Agent Executing...';
       try {
         const res = await fetch('/api/agent', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            command: cmd,
+            command: cleanCmd,
             imageBase64: attachedImageB64,
             mimeType: attachedMime,
             contextData: { currentConfig: cfg }
@@ -598,13 +635,13 @@
           appendLog(`CONFIG PATCH APPLIED:\n${esc(JSON.stringify(data.configPatch, null, 2))}`, 'diff');
 
           if (document.getElementById('chk-auto-deploy').checked) {
-            await commitAndDeploy('Auto-commit: ' + cmd.slice(0, 60));
+            await commitAndDeploy('Auto-commit: ' + cleanCmd.slice(0, 60));
           }
         }
 
         if (Array.isArray(data.fileEdits) && data.fileEdits.length) {
           for (const edit of data.fileEdits) {
-            appendLog(`Writing file: ${edit.path}...`, 'bot');
+            appendLog(`Writing file: ${esc(edit.path)}...`, 'bot');
             await fetch('/api/agent', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
@@ -612,7 +649,7 @@
                 action: 'write-file',
                 targetFile: edit.path,
                 fileContent: edit.content,
-                commitMessage: `[Opareex Agent] ${cmd.slice(0, 60)}`
+                commitMessage: `[Opareex Agent] ${cleanCmd.slice(0, 60)}`
               })
             });
           }
@@ -620,8 +657,8 @@
         }
 
         attachedImageB64 = null; attachedMime = null;
-        if(fileInput) fileInput.value = '';
-        if(previewBar) previewBar.style.display = 'none';
+        if (fileInput) fileInput.value = '';
+        if (previewBar) previewBar.style.display = 'none';
       } catch (err) {
         appendLog(`ERROR: ${esc(err.message)}`, 'err');
       } finally {
@@ -632,7 +669,7 @@
     document.getElementById('agent-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const val = agentInput.value.trim();
-      if (!val) return;
+      if (!val && !attachedImageB64) return;
       agentInput.value = '';
       executeAgent(val);
     });
@@ -719,7 +756,7 @@
         body: JSON.stringify({ action: 'change-password', newPasscode })
       });
       const data = await res.json();
-      msgEl.style.color = res.ok ? 'var(--accent)' : '#ff8e8e';
+      msgEl.style.color = res.ok ? 'var(--adm-accent)' : '#ff8e8e';
       msgEl.textContent = res.ok ? data.message : data.error;
     });
 
