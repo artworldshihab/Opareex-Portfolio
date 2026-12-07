@@ -52,6 +52,15 @@
       "src": "https://youtu.be/koWgYSGVtCc?si=6wcMmTMYjuuNbXxN",
       "poster": "",
       "note": "Video editing sample"
+    },
+    {
+      "title": "Cyberpunk Motion Lab",
+      "category": "Video Editing",
+      "aspect": "16:9",
+      "type": "youtube",
+      "src": "https://youtu.be/koWgYSGVtCc",
+      "poster": "",
+      "note": "Showreel demo"
     }
   ],
   "projects": [
