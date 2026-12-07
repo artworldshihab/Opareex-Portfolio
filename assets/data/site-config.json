@@ -17,7 +17,7 @@
     "accentInk": "#111500"
   },
   "motion": {
-    "activeHero": "halo",
+    "activeHero": "nightvalley",
     "animationSpeed": 1.2,
     "particleCount": 4500,
     "smoothScroll": true,
