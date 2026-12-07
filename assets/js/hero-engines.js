@@ -54,7 +54,7 @@ export function mountHeroEngine(stageEl, initialMode = 'halo', speedScale = 1) {
   window.addEventListener('pointermove', onPointerMove, { passive: true });
   stageEl.addEventListener('pointerleave', onPointerLeave, { passive: true });
 
-  // 1. HALO ENGINE
+  // 1. HALO PRISM + RAINBOW DISPERSION
   function startHalo() {
     const scene = new THREE.Scene();
     scene.environment = envTex;
@@ -185,7 +185,7 @@ export function mountHeroEngine(stageEl, initialMode = 'halo', speedScale = 1) {
     cleanupMode = () => { cancelAnimationFrame(rafId); window.removeEventListener('resize', layout); prismGeo.dispose(); prismMat.dispose(); };
   }
 
-  // 2. FACET SHARDS ENGINE
+  // 2. FACET SHARDS
   function startFacet() {
     const scene = new THREE.Scene();
     scene.environment = envTex; scene.environmentIntensity = 0.55;
@@ -286,9 +286,12 @@ export function mountHeroEngine(stageEl, initialMode = 'halo', speedScale = 1) {
     }
     layout(); window.addEventListener('resize', layout, { passive: true });
     let dragging = false, lx = 0, ly = 0, vx = 0.004, vy = 0.002;
-    window.addEventListener('pointerdown', (e) => { dragging = true; lx = e.clientX; ly = e.clientY; }, { passive: true });
-    window.addEventListener('pointermove', (e) => { if (!dragging) return; vx = (e.clientX - lx) * 0.008; vy = (e.clientY - ly) * 0.008; lx = e.clientX; ly = e.clientY; }, { passive: true });
-    window.addEventListener('pointerup', () => { dragging = false; }, { passive: true });
+    const onD = (e) => { dragging = true; lx = e.clientX; ly = e.clientY; };
+    const onM = (e) => { if (!dragging) return; vx = (e.clientX - lx) * 0.008; vy = (e.clientY - ly) * 0.008; lx = e.clientX; ly = e.clientY; };
+    const onU = () => { dragging = false; };
+    window.addEventListener('pointerdown', onD, { passive: true });
+    window.addEventListener('pointermove', onM, { passive: true });
+    window.addEventListener('pointerup', onU, { passive: true });
 
     let prev = performance.now();
     function frame(now) {
@@ -300,10 +303,14 @@ export function mountHeroEngine(stageEl, initialMode = 'halo', speedScale = 1) {
       renderer.render(scene, camera);
     }
     rafId = requestAnimationFrame(frame);
-    cleanupMode = () => { cancelAnimationFrame(rafId); window.removeEventListener('resize', layout); cube.geometry.dispose(); cube.material.dispose(); bgPlane.geometry.dispose(); bgPlane.material.dispose(); bgTex.dispose(); };
+    cleanupMode = () => {
+      cancelAnimationFrame(rafId); window.removeEventListener('resize', layout);
+      window.removeEventListener('pointerdown', onD); window.removeEventListener('pointermove', onM); window.removeEventListener('pointerup', onU);
+      cube.geometry.dispose(); cube.material.dispose(); bgPlane.geometry.dispose(); bgPlane.material.dispose(); bgTex.dispose();
+    };
   }
 
-  // 4. VALLEY ENGINE
+  // 4. VALLEY ENGINE (FIXED — NO UNDECLARED uDisperse!)
   function startValley() {
     const scene = new THREE.Scene();
     let W = stageEl.clientWidth || window.innerWidth, H = stageEl.clientHeight || window.innerHeight;
