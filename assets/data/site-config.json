@@ -10,9 +10,9 @@
     "siteUrl": "https://opareex.vercel.app"
   },
   "theme": {
-    "bg": "#07080a",
-    "surfaceSolid": "#111318",
-    "ink": "#f4f3ee",
+    "bg": "#0b0d12",
+    "surfaceSolid": "#141720",
+    "ink": "#f9f8f4",
     "accent": "#c9f300",
     "accentInk": "#111500"
   },
