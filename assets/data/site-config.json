@@ -10,15 +10,15 @@
     "siteUrl": "https://opareex.vercel.app"
   },
   "theme": {
-    "bg": "#0b0d12",
-    "surfaceSolid": "#141720",
-    "ink": "#f9f8f4",
+    "bg": "#07080a",
+    "surfaceSolid": "#111318",
+    "ink": "#f4f3ee",
     "accent": "#c9f300",
     "accentInk": "#111500"
   },
   "motion": {
-    "activeHero": "facet",
-    "animationSpeed": 1.3,
+    "activeHero": "halo",
+    "animationSpeed": 1.2,
     "particleCount": 4500,
     "smoothScroll": true,
     "customCursor": true
