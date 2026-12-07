@@ -5,8 +5,8 @@
     "email": "opareexinfo@gmail.com",
     "facebook": "@opareex",
     "facebookUrl": "https://facebook.com/opareex",
-    "instagram": "@opareex",
-    "instagramUrl": "https://instagram.com/opareex",
+    "instagram": "@oparexx",
+    "instagramUrl": "https://instagram.com/oparexx",
     "siteUrl": "https://opareex.vercel.app"
   },
   "theme": {
@@ -52,15 +52,6 @@
       "src": "https://youtu.be/koWgYSGVtCc?si=6wcMmTMYjuuNbXxN",
       "poster": "",
       "note": "Video editing sample"
-    },
-    {
-      "title": "Cyberpunk Motion Lab",
-      "category": "Video Editing",
-      "aspect": "16:9",
-      "type": "youtube",
-      "src": "https://youtu.be/koWgYSGVtCc",
-      "poster": "",
-      "note": "Showreel demo"
     }
   ],
   "projects": [
