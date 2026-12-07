@@ -1,3 +1,4 @@
+html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,7 +22,6 @@
     .arc-view { position: relative; z-index: 2; padding-bottom: 36px; }
     .arc-view.hidden { display: none; }
     .shelf-viewport { position: relative; width: 100%; height: clamp(340px, 48vh, 480px); perspective: 1400px; overflow: hidden; touch-action: pan-y; cursor: grab; }
-    .shelf-viewport.grabbing { cursor: grabbing; }
     .shelf-stage { position: absolute; left: 50%; top: 48%; width: 0; height: 0; transform-style: preserve-3d; }
     .tape-item { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; cursor: pointer; }
     .tape-face { position: absolute; border-radius: 10px; overflow: hidden; border: 1px solid rgba(244,243,238,0.22); backface-visibility: hidden; background: #101216; }
@@ -32,6 +32,7 @@
     .tape-shade { position: absolute; inset: 0; background: rgba(0,0,0,var(--shade,0)); pointer-events: none; }
     .arc-caption { max-width: 840px; margin: 10px auto 0; padding: 0 var(--pad); display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: center; }
     .arc-arrow { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-solid); display: grid; place-items: center; flex-shrink: 0; }
+    .arc-arrow:hover { border-color: var(--lime); color: var(--lime); }
     .arc-title { font-family: 'Archivo Black', sans-serif; font-size: clamp(24px, 3.4vw, 44px); line-height: 1; margin: 0; }
     .arc-sub { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--lime); letter-spacing: 0.12em; margin-top: 8px; }
     .grid-view { position: relative; z-index: 2; max-width: 1340px; margin: 0 auto; padding: 0 var(--pad) 50px; display: none; }
@@ -65,31 +66,47 @@
   <canvas id="op-ambient-canvas" aria-hidden="true"></canvas>
 
   <header class="site-header">
-    <a class="brand-link" href="index.html"><img class="brand-mark" src="assets/images/opareex-mark.svg" alt="Opareex Logo" /><span class="brand-name">OPAREEX</span></a>
+    <a class="brand-link" href="index.html">
+      <img class="brand-mark" src="assets/images/opareex-mark.svg" alt="Opareex Logo" />
+      <span class="brand-name" data-cfg="brand.name">OPAREEX</span>
+      <span class="brand-sub" data-cfg="brand.tagline">creative, web &amp; AI studio</span>
+    </a>
     <nav class="nav-pill-bar" aria-label="Main navigation">
-      <a href="index.html" data-scramble>Home</a><a href="services.html" data-scramble>Services</a><a href="work.html" aria-current="page" data-scramble>Work</a><a href="about.html" data-scramble>About</a><a href="contact.html" data-scramble>Contact</a>
+      <a href="index.html" data-scramble>Home</a>
+      <a href="services.html" data-scramble>Services</a>
+      <a href="work.html" aria-current="page" data-scramble>Work</a>
+      <a href="about.html" data-scramble>About</a>
+      <a href="contact.html" data-scramble>Contact</a>
     </nav>
     <div class="header-actions">
       <a class="cta-pill desktop-only" href="contact.html">Let’s Work Together →</a>
       <button class="burger-btn" id="burger-btn" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </header>
-  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true"><button class="drawer-close" id="drawer-close" type="button">✕</button><a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html" aria-current="page">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <button class="drawer-close" id="drawer-close" type="button">✕</button>
+    <a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html" aria-current="page">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  </div>
 
   <main>
     <section class="work-top">
-      <div><span class="op-badge"><span class="op-dot"></span>Work &amp; Video Samples</span><h1 class="disp" style="font-size:clamp(40px,5.2vw,76px);margin:14px 0 0;">VIDEO REELS &amp; <span class="serif-italic" style="color:var(--lime);text-transform:none;">CONCEPT ARCHIVE</span></h1></div>
+      <div>
+        <span class="op-badge"><span class="op-dot"></span>Work &amp; Video Samples</span>
+        <h1 class="disp" style="font-size:clamp(40px,5.2vw,76px);margin:14px 0 0;">VIDEO REELS &amp; <span class="serif-italic" style="color:var(--lime);text-transform:none;">CONCEPT ARCHIVE</span></h1>
+      </div>
       <div class="mode-switch"><button id="btn-arc-view" aria-pressed="true" type="button">3D Curved Shelf</button><button id="btn-grid-view" aria-pressed="false" type="button">Flat Grid</button></div>
     </section>
 
-    <div class="disclosure"><div class="disclosure-inner"><strong style="color:var(--lime);">DISCLOSURE:</strong> All items are Concept Demos or Practice Projects. Add videos anytime from <strong>admin.html</strong>.</div></div>
+    <div class="disclosure">
+      <div class="disclosure-inner"><strong style="color:var(--lime);">DISCLOSURE:</strong> Every item below is a clearly labeled <strong>Concept Demo</strong> or <strong>Practice Project</strong>—no fabricated client names or stats. Manage videos anytime from Opareex Agent.</div>
+    </div>
 
     <section class="arc-view" id="arc-view">
       <div class="shelf-viewport" id="shelf-viewport"><div class="shelf-stage" id="shelf-stage"></div></div>
       <div class="arc-caption">
-        <button class="arc-arrow" id="arc-prev" type="button">←</button>
-        <div><h2 class="arc-title" id="arc-title">BOUTIQUE FAQ CONCIERGE</h2><div class="arc-sub" id="arc-sub">CONCEPT DEMO // AI &amp; SUPPORT</div></div>
-        <button class="arc-arrow" id="arc-next" type="button">→</button>
+        <button class="arc-arrow" id="arc-prev" type="button" aria-label="Previous project">←</button>
+        <div><h2 class="arc-title" id="arc-title">LOADING...</h2><div class="arc-sub" id="arc-sub"></div></div>
+        <button class="arc-arrow" id="arc-next" type="button" aria-label="Next project">→</button>
       </div>
     </section>
 
@@ -113,79 +130,16 @@
   <div class="detail-sheet" id="detail-sheet" role="dialog" aria-modal="true"><button class="detail-close" id="detail-close" type="button">CLOSE [ESC] ✕</button><div class="detail-grid" id="detail-grid"></div></div>
 
   <footer class="site-footer">
-    <div class="footer-bottom" style="border-top:0;padding-top:0;width:100%;"><span>© 2026 OPAREEX STUDIO. ALL RIGHTS RESERVED.</span><a href="mailto:opareexinfo@gmail.com" style="color:var(--lime);">opareexinfo@gmail.com</a></div>
+    <div class="footer-grid">
+      <div><a class="brand-link" href="index.html"><img class="brand-mark" src="assets/images/opareex-mark.svg" alt="Opareex Logo" /><span class="brand-name" data-cfg="brand.name">OPAREEX</span></a><p style="color:var(--muted);font-size:14px;max-width:34ch;margin:14px 0 16px;">Independent Creative, Web &amp; AI Automation Studio.</p><a class="mono" style="color:var(--lime);font-size:13.5px;" href="mailto:opareexinfo@gmail.com">opareexinfo@gmail.com ↗</a></div>
+      <div><span class="footer-title">Pages</span><div class="footer-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></div>
+      <div><span class="footer-title">Social</span><div class="footer-links"><a href="https://facebook.com/opareex" target="_blank" rel="noopener noreferrer">Facebook: @opareex</a><a href="https://instagram.com/oparexx" target="_blank" rel="noopener noreferrer">Instagram: @oparexx</a></div></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 OPAREEX STUDIO. ALL RIGHTS RESERVED.</span><span>HTTPS://OPAREEX.VERCEL.APP</span></div>
   </footer>
 
   <script src="assets/js/opareex-core.js"></script>
   <script>
-    // Built-in Instant Fallback Data (so the page never renders blank!)
-    const DEFAULT_DATA = {
-      videos: [
-        {
-          title: "Commercial Motion Reel — Sample 01",
-          category: "Video Editing",
-          aspect: "16:9",
-          type: "mp4",
-          src: "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261116_131908_b6239896-c077-450c-ad91-575153973fcf.mp4",
-          note: "Commercial cinematic edit."
-        },
-        {
-          title: "Kinetic Short-Form Edit — Sample 02",
-          category: "Reels / Shorts",
-          aspect: "9:16",
-          type: "youtube",
-          src: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-          note: "YouTube/Shorts sample reel."
-        }
-      ],
-      projects: [
-        {
-          id: "01",
-          cat: "ai",
-          badge: "Concept Demo",
-          title: "Boutique FAQ Concierge",
-          short: "FAQ CONCIERGE",
-          sub: "AI SUPPORT // GUARDRAILS & HANDOFF",
-          img: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_9e7421de-5902-47f8-81a3-d02392c68fb0.png&w=1100&q=85",
-          desc: "Grounded support widget concept answering catalog and policy inquiries strictly from curated documentation with human escalation.",
-          points: ["Scoped knowledge retrieval with source citations", "Automatic escalation to human support inbox", "Compatible with web chat or official WhatsApp/Instagram APIs"]
-        },
-        {
-          id: "02",
-          cat: "web",
-          badge: "Practice Project",
-          title: "Hex & Editorial Studio",
-          short: "HEX STUDIO",
-          sub: "WEBSITE // BRUTALIST COMMERCE",
-          img: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_bc9dcc9e-09cd-4e45-9072-8d19420c45ac.png&w=1100&q=85",
-          desc: "Acid-lime and obsidian storefront concept pairing condensed typography with clean responsive cards.",
-          points: ["Semantic HTML5 & responsive grid layout", "Accessible keyboard navigation", "Zero bloated page-builder overhead"]
-        },
-        {
-          id: "03",
-          cat: "media",
-          badge: "Concept Demo",
-          title: "Creator Shorts & Silk Kit",
-          short: "CREATOR SHORTS",
-          sub: "VIDEO & MOTION // 9:16 REPURPOSING",
-          img: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115844_e3917370-94ca-4fde-b231-938c6630c739.png&w=1100&q=85",
-          desc: "Multi-aspect video repurposing workflow paired with editable Figma social templates.",
-          points: ["16:9 master cuts converted into tight 9:16 reels", "Synced captions and crisp audio leveling", "Reusable Figma carousel & thumbnail layouts"]
-        },
-        {
-          id: "04",
-          cat: "ai",
-          badge: "Concept Demo",
-          title: "Lead Intake & CRM Sync",
-          short: "CRM ROUTER",
-          sub: "WORKFLOW AUTOMATION // N8N & MAKE",
-          img: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115844_68bb6bd9-4c0b-4fa9-b6ae-e521d48fabeb.png&w=1100&q=85",
-          desc: "Automated intake architecture validating form payloads, logging CRM entries in Notion/Airtable, and alerting your team.",
-          points: ["Schema validation & error notification branches", "Notion / Airtable structured record sync", "Human review step before client follow-up"]
-        }
-      ]
-    };
-
     let PROJECTS = [], VIDEOS = [], tapes = [], N = 1, TOTAL = 3, s = 1, T = 1, lastActive = -1, dragging = false, didDrag = false, dragX0 = 0, dragT0 = 0, rafStarted = false;
     const arcView = document.getElementById('arc-view'), gridView = document.getElementById('grid-view'), btnArc = document.getElementById('btn-arc-view'), btnGrid = document.getElementById('btn-grid-view');
     btnArc.addEventListener('click', () => { btnArc.setAttribute('aria-pressed','true'); btnGrid.setAttribute('aria-pressed','false'); arcView.classList.remove('hidden'); gridView.classList.remove('active'); });
@@ -196,19 +150,23 @@
         const u = new URL(url);
         let id = u.searchParams.get('v');
         if (!id && u.pathname.includes('/shorts/')) id = u.pathname.split('/shorts/')[1].split('/')[0];
-        if (!id && u.hostname === 'youtu.be') id = u.pathname.slice(1);
+        if (!id && u.pathname.includes('/embed/')) id = u.pathname.split('/embed/')[1].split('/')[0];
+        if (!id && u.hostname.includes('youtu.be')) id = u.pathname.replace(/^\/+/, '').split('/')[0];
         return id ? `https://www.youtube.com/embed/${id}?rel=0` : url;
       } catch { return url; }
     }
 
     function renderAll(cfg) {
-      PROJECTS = (cfg && Array.isArray(cfg.projects) && cfg.projects.length) ? cfg.projects : DEFAULT_DATA.projects;
-      VIDEOS = (cfg && Array.isArray(cfg.videos) && cfg.videos.length) ? cfg.videos : DEFAULT_DATA.videos;
+      PROJECTS = cfg.projects || [];
+      VIDEOS = cfg.videos || [];
 
       const vg = document.getElementById('video-grid'); vg.innerHTML = '';
       VIDEOS.forEach((v) => {
         const card = document.createElement('article'); card.className = 'video-card tilt-card';
-        const media = v.type === 'youtube' ? `<iframe src="${toYouTubeEmbed(v.src)}" title="${v.title}" allowfullscreen loading="lazy"></iframe>` : `<video controls playsinline preload="metadata" src="${v.src}"></video>`;
+        const isYT = v.type === 'youtube' || /youtube\.com|youtu\.be/i.test(v.src || '');
+        const media = isYT
+          ? `<iframe src="${toYouTubeEmbed(v.src)}" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`
+          : `<video controls playsinline preload="metadata" ${v.poster ? `poster="${v.poster}"` : ''} src="${v.src}"></video>`;
         card.innerHTML = `<div class="video-frame ${v.aspect === '9:16' ? 'vertical' : ''}">${media}</div><div style="display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:11px;color:var(--lime);"><span>${v.category}</span><span>${v.aspect || '16:9'}</span></div><h3 style="font-family:'Archivo Black',sans-serif;font-size:20px;margin:0;">${v.title}</h3><p style="font-size:14px;color:var(--muted);margin:0;">${v.note || ''}</p>`;
         vg.appendChild(card);
       });
@@ -288,9 +246,8 @@
     document.getElementById('detail-close').addEventListener('click', () => detailSheet.classList.remove('open'));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') detailSheet.classList.remove('open'); });
 
-    // Initial render with fallback immediately, then hydrate if config arrives
-    renderAll(window.OPAREEX_CONFIG || DEFAULT_DATA);
     window.addEventListener('opareex:config', (e) => renderAll(e.detail));
+    if (window.OPAREEX_CONFIG) renderAll(window.OPAREEX_CONFIG);
   </script>
 </body>
 </html>
