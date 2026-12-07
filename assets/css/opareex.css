@@ -1,4 +1,15 @@
-/* Fix unwanted highlights on social handles */
-.footer-social, .social-link, footer a {
-  background: transparent !important;
+/* OPAREEX STUDIO KERNEL STYLES - BLACK SCREEN FIX */
+body {
+  background-color: #0b0d12 !important;
+  color: #f9f8f4 !important;
+  overflow-x: hidden;
+}
+.canvas-container, canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
 }
