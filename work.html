@@ -125,17 +125,17 @@
           title: "Commercial Motion Reel — Sample 01",
           category: "Video Editing",
           aspect: "16:9",
+          type: "youtube",
+          src: "https://youtu.be/koWgYSGVtCc?si=6wcMmTMYjuuNbXxN",
+          note: "Video editing sample."
+        },
+        {
+          title: "Motion Showcase — Sample 02",
+          category: "Motion Graphics",
+          aspect: "16:9",
           type: "mp4",
           src: "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261116_131908_b6239896-c077-450c-ad91-575153973fcf.mp4",
           note: "Commercial cinematic edit."
-        },
-        {
-          title: "Kinetic Short-Form Edit — Sample 02",
-          category: "Reels / Shorts",
-          aspect: "9:16",
-          type: "youtube",
-          src: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-          note: "YouTube/Shorts sample reel."
         }
       ],
       projects: [
@@ -208,7 +208,10 @@
       const vg = document.getElementById('video-grid'); vg.innerHTML = '';
       VIDEOS.forEach((v) => {
         const card = document.createElement('article'); card.className = 'video-card tilt-card';
-        const media = v.type === 'youtube' ? `<iframe src="${toYouTubeEmbed(v.src)}" title="${v.title}" allowfullscreen loading="lazy"></iframe>` : `<video controls playsinline preload="metadata" src="${v.src}"></video>`;
+        const isYT = v.type === 'youtube' || /youtu\.be|youtube\.com/i.test(v.src || '');
+        const media = isYT
+          ? `<iframe src="${toYouTubeEmbed(v.src)}" title="${v.title}" allowfullscreen loading="lazy"></iframe>`
+          : `<video controls playsinline preload="metadata" src="${v.src}"></video>`;
         card.innerHTML = `<div class="video-frame ${v.aspect === '9:16' ? 'vertical' : ''}">${media}</div><div style="display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:11px;color:var(--lime);"><span>${v.category}</span><span>${v.aspect || '16:9'}</span></div><h3 style="font-family:'Archivo Black',sans-serif;font-size:20px;margin:0;">${v.title}</h3><p style="font-size:14px;color:var(--muted);margin:0;">${v.note || ''}</p>`;
         vg.appendChild(card);
       });
@@ -239,9 +242,9 @@
     const shelfViewport = document.getElementById('shelf-viewport'), arcTitle = document.getElementById('arc-title'), arcSub = document.getElementById('arc-sub');
     document.getElementById('arc-prev').addEventListener('click', () => { T -= 1; });
     document.getElementById('arc-next').addEventListener('click', () => { T += 1; });
-    shelfViewport.addEventListener('pointerdown', (e) => { dragging = true; didDrag = false; dragX0 = e.clientX; dragT0 = T; shelfViewport.setPointerCapture(e.pointerId); });
+    shelfViewport.addEventListener('pointerdown', (e) => { dragging = true; didDrag = false; dragX0 = e.clientX; dragT0 = T; shelfViewport.classList.add('grabbing'); shelfViewport.setPointerCapture(e.pointerId); });
     shelfViewport.addEventListener('pointermove', (e) => { if (!dragging) return; const dx = e.clientX - dragX0; if (Math.abs(dx) > 6) didDrag = true; if (didDrag) T = dragT0 - dx / 130; });
-    shelfViewport.addEventListener('pointerup', () => { if (!dragging) return; dragging = false; T = Math.round(T); });
+    shelfViewport.addEventListener('pointerup', () => { if (!dragging) return; dragging = false; shelfViewport.classList.remove('grabbing'); T = Math.round(T); });
 
     let lastT = performance.now();
     function tick(now) {
