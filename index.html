@@ -28,38 +28,45 @@
   </script>
 
   <style>
+    /* FULL-SCREEN FIXED 3D + OCTOPUS BACKGROUND STAGE */
     .bg-master-stage {
       position: fixed;
       inset: 0;
+      width: 100vw;
+      height: 100vh;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 30%, #151d0d 0%, #07080a 75%);
-    }
-    #fx-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      z-index: 1;
+      background: radial-gradient(circle at 50% 35%, #12180c 0%, #060709 78%);
     }
     .hero-3d-stage {
-      position: absolute;
+      position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: none;
+    }
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
       z-index: 2;
-      pointer-events: auto;
+      pointer-events: none;
     }
     .hero-scrim {
-      position: absolute;
+      position: fixed;
       inset: 0;
       z-index: 3;
       pointer-events: none;
-      background:
-        radial-gradient(circle at 65% 50%, rgba(7, 8, 10, 0.08) 0%, rgba(7, 8, 10, 0.72) 68%, #07080a 100%),
-        linear-gradient(180deg, rgba(7, 8, 10, 0.35) 0%, transparent 40%, rgba(7, 8, 10, 0.94) 100%);
+      background: radial-gradient(circle at 60% 45%, transparent 25%, rgba(6, 7, 9, 0.58) 100%);
+    }
+
+    main, .site-footer {
+      position: relative;
+      z-index: 4;
     }
 
     .hero-wrap {
@@ -68,7 +75,7 @@
       overflow: hidden;
       display: flex;
       align-items: center;
-      z-index: 2;
+      z-index: 4;
     }
     .hero-inner {
       position: relative;
@@ -169,32 +176,70 @@
     .engine-dock {
       position: absolute; left: var(--pad); bottom: 24px; z-index: 6;
       display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 5px;
-      border-radius: 999px; background: rgba(11, 13, 18, 0.88); border: 1px solid var(--border); backdrop-filter: blur(10px);
+      border-radius: 999px; background: rgba(11, 13, 18, 0.9); border: 1px solid var(--border); backdrop-filter: blur(10px);
     }
     .engine-btn { padding: 7px 14px; border-radius: 999px; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); transition: all 0.2s ease; }
     .engine-btn[aria-pressed="true"] { background: var(--lime); color: var(--lime-ink); font-weight: 700; }
     .engine-hint { position: absolute; right: var(--pad); bottom: 30px; z-index: 6; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--lime); letter-spacing: 0.08em; pointer-events: none; }
 
     /* Marquee */
-    .marquee-bar { position: relative; z-index: 2; overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 14px 0; background: rgba(7,8,10,0.86); }
+    .marquee-bar { position: relative; z-index: 4; overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 14px 0; background: rgba(7,8,10,0.82); backdrop-filter: blur(8px); }
     .marquee-track { display: flex; width: max-content; gap: 40px; animation: marquee 28s linear infinite; will-change: transform; }
     .marquee-bar:hover .marquee-track { animation-play-state: paused; }
     .marquee-track span { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; display: inline-flex; gap: 18px; align-items: center; }
     .marquee-track span::after { content: "◆"; color: var(--lime); font-size: 9px; }
     @keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
 
-    /* Reel Categories */
-    .reel-showcase-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; margin-top: 24px; }
-    .reel-category-card {
-      background: var(--surface-solid); border: 1px solid var(--border); border-radius: 24px;
-      padding: 26px; display: flex; flex-direction: column; gap: 16px;
-      transition: transform 0.28s var(--ease), border-color 0.28s ease;
+    /* REAL MOTION CARDS (SPOTLIGHT SHEEN + 3D SPRING TILT + INTERNAL MOTION) */
+    .motion-card {
+      position: relative;
+      overflow: hidden;
+      background: rgba(17, 19, 24, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      transition: transform 0.35s var(--ease), border-color 0.28s ease, box-shadow 0.35s var(--ease);
+      will-change: transform;
     }
-    .reel-category-card:hover { border-color: var(--lime-border); transform: translateY(-4px); }
+    .motion-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(320px circle at var(--mx, -500px) var(--my, -500px), rgba(201, 243, 0, 0.15), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .motion-card:hover::before { opacity: 1; }
+    .motion-card:hover {
+      border-color: var(--lime-border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 28px rgba(201, 243, 0, 0.1);
+    }
+
+    /* Animated Equalizer & Timeline inside Reel Cards */
+    .reel-showcase-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; margin-top: 24px; }
+    .reel-category-card { padding: 26px; display: flex; flex-direction: column; gap: 16px; }
     .reel-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .reel-thumb { aspect-ratio: 9 / 14; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #090b0e; position: relative; }
-    .reel-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
-    .reel-category-card:hover .reel-thumb img { transform: scale(1.04); }
+    .reel-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+    .reel-category-card:hover .reel-thumb img { transform: scale(1.06); }
+    .reel-scanline {
+      position: absolute; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--lime), transparent);
+      box-shadow: 0 0 12px var(--lime);
+      animation: scanSweep 3.2s linear infinite;
+      opacity: 0.7; pointer-events: none;
+    }
+    @keyframes scanSweep {
+      0% { top: -5%; }
+      100% { top: 105%; }
+    }
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 14px; }
+    .eq-bars i { width: 3px; background: var(--lime); border-radius: 2px; animation: eqPulse 0.9s ease-in-out infinite alternate; }
+    .eq-bars i:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bars i:nth-child(3) { animation-delay: 0.4s; }
+    .eq-bars i:nth-child(4) { animation-delay: 0.15s; }
+    @keyframes eqPulse { from { height: 3px; } to { height: 14px; } }
     .reel-tag { position: absolute; left: 8px; bottom: 8px; padding: 3px 9px; border-radius: 999px; background: rgba(7,8,10,0.88); border: 1px solid var(--lime-border); font-family: 'DM Mono', monospace; font-size: 9.5px; color: var(--lime); }
 
     /* Jack Character Reveal */
@@ -202,28 +247,42 @@
     .char-manifesto span { opacity: 0.2; transition: opacity 0.12s linear; }
     .char-manifesto span.lit { opacity: 1; text-shadow: 0 0 14px rgba(201, 243, 0, 0.45); }
 
-    /* Jack Sticky Stacking Cards */
-    .stack-wrap { display: flex; flex-direction: column; gap: 28px; position: relative; }
+    /* Jack Sticky Stacking Cards (With Real Scroll Depth Scale) */
+    .stack-wrap { display: flex; flex-direction: column; gap: 32px; position: relative; padding-bottom: 20px; }
     .stack-card {
-      position: sticky; top: calc(92px + var(--idx, 0) * 22px); background: var(--surface-solid); border: 1.5px solid var(--border);
-      border-radius: 26px; padding: clamp(22px, 3vw, 36px); display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; align-items: center;
-      box-shadow: 0 -12px 42px rgba(0, 0, 0, 0.65); transition: border-color 0.25s ease, transform 0.25s var(--ease);
+      position: sticky;
+      top: calc(92px + var(--idx, 0) * 24px);
+      background: rgba(17, 19, 24, 0.94);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border);
+      border-radius: 26px;
+      padding: clamp(22px, 3vw, 36px);
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.72);
+      transform-origin: center top;
+      will-change: transform, opacity;
+      transition: border-color 0.25s ease;
     }
-    .stack-card:hover { border-color: var(--lime-border); transform: translateY(-4px); }
+    .stack-card:hover { border-color: var(--lime-border); }
     .stack-img { border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid var(--border); background: #090b0f; }
-    .stack-img img { width: 100%; height: 100%; object-fit: cover; }
+    .stack-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+    .stack-card:hover .stack-img img { transform: scale(1.05); }
 
     /* Grids */
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-    .srv-tile, .why-tile, .step-tile { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .srv-tile, .why-tile, .step-tile { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
     .srv-tile h3 { font-size: 19px; margin: 6px 0; font-weight: 700; }
     .srv-tile p, .why-tile p, .step-tile p { margin: 0; font-size: 14px; color: var(--muted); }
     .tile-top { display: flex; justify-content: space-between; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--lime); text-transform: uppercase; }
 
     /* Level Up CTA */
     .level-up-box {
-      background: linear-gradient(135deg, rgba(201, 243, 0, 0.12) 0%, rgba(13, 16, 22, 0.96) 65%);
+      background: linear-gradient(135deg, rgba(201, 243, 0, 0.12) 0%, rgba(13, 16, 22, 0.92) 65%);
+      backdrop-filter: blur(14px);
       border: 1.5px solid var(--lime-border); border-radius: 28px; padding: clamp(34px, 5vw, 64px);
       text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px;
       box-shadow: 0 24px 60px rgba(0,0,0,0.8), 0 0 35px rgba(201, 243, 0, 0.15);
@@ -248,8 +307,11 @@
   <div class="op-cursor-dot" id="op-cursor-dot" aria-hidden="true"></div>
   <div class="op-cursor-ring" id="op-cursor-ring" aria-hidden="true"></div>
 
+  <!-- FULL-SCREEN FIXED 3D + OCTOPUS TENTACLE WEB STAGE -->
   <div class="bg-master-stage" aria-hidden="true">
+    <div class="hero-3d-stage" id="hero-3d-stage"></div>
     <canvas id="fx-canvas"></canvas>
+    <div class="hero-scrim"></div>
   </div>
 
   <header class="site-header">
@@ -283,11 +345,8 @@
   </div>
 
   <main>
-    <!-- 1. HERO SECTION (4-MODE 3D ENGINE + ANIME MALE MATRIX SCAN + FLOATING BADGES) -->
+    <!-- 1. HERO SECTION -->
     <section class="hero-wrap">
-      <div class="hero-3d-stage" id="hero-3d-stage" aria-hidden="true"></div>
-      <div class="hero-scrim" aria-hidden="true"></div>
-
       <div class="hero-inner">
         <div class="hero-copy">
           <span class="op-badge"><span class="op-dot"></span><span data-cfg="hero.badge">Opareex // Creative, Web &amp; AI Automation Studio</span></span>
@@ -351,12 +410,12 @@
       </div>
 
       <div class="engine-dock" role="group" aria-label="Switch 3D Hero Scene">
-        <button class="engine-btn" data-mode="halo" aria-pressed="true" type="button">Halo Prism</button>
+        <button class="engine-btn" data-mode="halo" aria-pressed="false" type="button">Halo Prism</button>
         <button class="engine-btn" data-mode="facet" aria-pressed="false" type="button">Facet Shards</button>
         <button class="engine-btn" data-mode="cube" aria-pressed="false" type="button">3D Cube</button>
-        <button class="engine-btn" data-mode="valley" aria-pressed="false" type="button">Night Valley</button>
+        <button class="engine-btn" data-mode="valley" aria-pressed="true" type="button">Night Valley</button>
       </div>
-      <div class="engine-hint" id="engine-hint">MOVE CURSOR TO STEER 3D OPTICS</div>
+      <div class="engine-hint" id="engine-hint">FULL-SCREEN NIGHT VALLEY + OCTOPUS WEB ACTIVE</div>
     </section>
 
     <!-- MARQUEE -->
@@ -380,29 +439,29 @@
       </div>
 
       <div class="reel-showcase-grid">
-        <div class="reel-category-card tilt-card reveal">
+        <div class="reel-category-card motion-card reveal">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <span class="mono" style="color:var(--lime);font-size:12px;">CATEGORY // 01</span>
-            <span class="op-badge" style="padding:4px 10px;font-size:11px;">High-Retention</span>
+            <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           </div>
           <h3 class="disp" style="font-size:26px;margin:0;">Talking Head Mastercuts</h3>
           <p style="color:var(--muted);font-size:14.5px;margin:0;">Crisp jump-cut pacing, dynamic zooms, motion subtitles, and clean sound leveling built for watch-time.</p>
           <div class="reel-strip">
-            <div class="reel-thumb"><img crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115844_e3917370-94ca-4fde-b231-938c6630c739.png&w=600&q=80" alt="Talking Head" /><span class="reel-tag">9:16 Pod / Talk</span></div>
-            <div class="reel-thumb"><img crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_9e7421de-5902-47f8-81a3-d02392c68fb0.png&w=600&q=80" alt="Creator Pacing" /><span class="reel-tag">Creator Pacing</span></div>
+            <div class="reel-thumb"><img crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115844_e3917370-94ca-4fde-b231-938c6630c739.png&w=600&q=80" alt="Talking Head" /><span class="reel-scanline"></span><span class="reel-tag">9:16 Pod / Talk</span></div>
+            <div class="reel-thumb"><img crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_9e7421de-5902-47f8-81a3-d02392c68fb0.png&w=600&q=80" alt="Creator Pacing" /><span class="reel-scanline"></span><span class="reel-tag">Creator Pacing</span></div>
           </div>
         </div>
 
-        <div class="reel-category-card tilt-card reveal">
+        <div class="reel-category-card motion-card reveal">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <span class="mono" style="color:var(--lime);font-size:12px;">CATEGORY // 02</span>
-            <span class="op-badge" style="padding:4px 10px;font-size:11px;">Visual VFX</span>
+            <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           </div>
           <h3 class="disp" style="font-size:26px;margin:0;">Motion Graphics &amp; VFX</h3>
           <p style="color:var(--muted);font-size:14.5px;margin:0;">Kinetic typography, UI callouts, animated charts, and layered sound design for product explainers.</p>
           <div class="reel-strip">
-            <div class="reel-thumb"><img crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_bc9dcc9e-09cd-4e45-9072-8d19420c45ac.png&w=600&q=80" alt="Kinetic Type" /><span class="reel-tag">Kinetic Typography</span></div>
-            <div class="reel-thumb"><img crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115844_68bb6bd9-4c0b-4fa9-b6ae-e521d48fabeb.png&w=600&q=80" alt="Explainer" /><span class="reel-tag">Animated Explainer</span></div>
+            <div class="reel-thumb"><img crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_bc9dcc9e-09cd-4e45-9072-8d19420c45ac.png&w=600&q=80" alt="Kinetic Type" /><span class="reel-scanline"></span><span class="reel-tag">Kinetic Typography</span></div>
+            <div class="reel-thumb"><img crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115844_68bb6bd9-4c0b-4fa9-b6ae-e521d48fabeb.png&w=600&q=80" alt="Explainer" /><span class="reel-scanline"></span><span class="reel-tag">Animated Explainer</span></div>
           </div>
         </div>
       </div>
@@ -428,17 +487,17 @@
       </div>
 
       <div class="grid-3">
-        <a class="srv-tile tilt-card reveal" href="services.html#suite-01"><div><div class="tile-top"><span>01 // Automation</span><span>n8n · Make</span></div><h3>AI &amp; Workflow Automation</h3><p>Webhook pipelines linking forms, CRMs, Notion, and scoped AI with error handling.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
-        <a class="srv-tile tilt-card reveal" href="services.html#suite-02"><div><div class="tile-top"><span>02 // Messaging</span><span>Official APIs</span></div><h3>Customer Support &amp; Messaging</h3><p>Grounded FAQ assistants built on official Web, WhatsApp, Instagram, and Discord APIs.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
-        <a class="srv-tile tilt-card reveal" href="services.html#suite-03"><div><div class="tile-top"><span>03 // Web</span><span>HTML5 · Three.js</span></div><h3>Website &amp; Landing Pages</h3><p>Bespoke responsive websites engineered for clarity, 120fps motion, and SEO.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
-        <a class="srv-tile tilt-card reveal" href="services.html#suite-04"><div><div class="tile-top"><span>04 // Video</span><span>16:9 &amp; 9:16</span></div><h3>Video &amp; Content Repurposing</h3><p>YouTube mastercuts and repurposed Reels/Shorts with synced captions and clean mix.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
-        <a class="srv-tile tilt-card reveal" href="services.html#suite-05"><div><div class="tile-top"><span>05 // Design</span><span>Figma Kits</span></div><h3>Social Media Design</h3><p>Editorial carousels, thumbnails, and reusable Figma brand kits for cohesive feeds.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
-        <a class="srv-tile tilt-card reveal" href="services.html#suite-06"><div><div class="tile-top"><span>06 // Partnerships</span><span>Media Kits</span></div><h3>Brand Collaboration Support</h3><p>Media kits, sponsor decks, and rate cards (design &amp; tooling only—no guaranteed deals).</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
-        <a class="srv-tile tilt-card reveal" href="services.html#suite-07" style="grid-column:1 / -1;"><div><div class="tile-top"><span>07 // Custom AI</span><span>Internal Tools · Official APIs</span></div><h3>Custom AI-Powered Digital Solutions</h3><p>Internal knowledge search tools, web utilities, and API bridges scoped around your real permissions.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
+        <a class="srv-tile motion-card reveal" href="services.html#suite-01"><div><div class="tile-top"><span>01 // Automation</span><span>n8n · Make</span></div><h3>AI &amp; Workflow Automation</h3><p>Webhook pipelines linking forms, CRMs, Notion, and scoped AI with error handling.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
+        <a class="srv-tile motion-card reveal" href="services.html#suite-02"><div><div class="tile-top"><span>02 // Messaging</span><span>Official APIs</span></div><h3>Customer Support &amp; Messaging</h3><p>Grounded FAQ assistants built on official Web, WhatsApp, Instagram, and Discord APIs.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
+        <a class="srv-tile motion-card reveal" href="services.html#suite-03"><div><div class="tile-top"><span>03 // Web</span><span>HTML5 · Three.js</span></div><h3>Website &amp; Landing Pages</h3><p>Bespoke responsive websites engineered for clarity, 120fps motion, and SEO.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
+        <a class="srv-tile motion-card reveal" href="services.html#suite-04"><div><div class="tile-top"><span>04 // Video</span><span>16:9 &amp; 9:16</span></div><h3>Video &amp; Content Repurposing</h3><p>YouTube mastercuts and repurposed Reels/Shorts with synced captions and clean mix.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
+        <a class="srv-tile motion-card reveal" href="services.html#suite-05"><div><div class="tile-top"><span>05 // Design</span><span>Figma Kits</span></div><h3>Social Media Design</h3><p>Editorial carousels, thumbnails, and reusable Figma brand kits for cohesive feeds.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
+        <a class="srv-tile motion-card reveal" href="services.html#suite-06"><div><div class="tile-top"><span>06 // Partnerships</span><span>Media Kits</span></div><h3>Brand Collaboration Support</h3><p>Media kits, sponsor decks, and rate cards (design &amp; tooling only—no guaranteed deals).</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
+        <a class="srv-tile motion-card reveal" href="services.html#suite-07" style="grid-column:1 / -1;"><div><div class="tile-top"><span>07 // Custom AI</span><span>Internal Tools · Official APIs</span></div><h3>Custom AI-Powered Digital Solutions</h3><p>Internal knowledge search tools, web utilities, and API bridges scoped around your real permissions.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
       </div>
     </section>
 
-    <!-- 5. STACKING CONCEPT CARDS -->
+    <!-- 5. STACKING CONCEPT CARDS (WITH REAL SCROLL SCALE DEPTH) -->
     <section class="container section-pad">
       <div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:34px;">
         <div>
@@ -478,16 +537,16 @@
         <span class="op-badge"><span class="op-dot"></span>Why Opareex &amp; Process</span>
         <h2 class="disp" style="font-size:clamp(30px,3.4vw,48px);margin:14px 0 24px;">BUILT WITH <span class="serif-italic" style="color:var(--lime);text-transform:none;">DISCIPLINE</span></h2>
         <div class="grid-4" style="margin-bottom:24px;">
-          <div class="why-tile"><span class="mono" style="color:var(--lime);font-size:12px;">01 / DIRECT</span><strong>Direct Maker Access</strong><p>Collaborate straight with the builders—zero account managers.</p></div>
-          <div class="why-tile"><span class="mono" style="color:var(--lime);font-size:12px;">02 / HONEST</span><strong>Official APIs Only</strong><p>Meta, YouTube &amp; Discord workflows built within official OAuth rules.</p></div>
-          <div class="why-tile"><span class="mono" style="color:var(--lime);font-size:12px;">03 / OWNED</span><strong>100% Ownership</strong><p>Full source code, Figma design files, and assets transferred cleanly.</p></div>
-          <div class="why-tile"><span class="mono" style="color:var(--lime);font-size:12px;">04 / WARRANTY</span><strong>14-Day Support</strong><p>14 calendar days of post-launch defect fixes included.</p></div>
+          <div class="why-tile motion-card"><span class="mono" style="color:var(--lime);font-size:12px;">01 / DIRECT</span><strong>Direct Maker Access</strong><p>Collaborate straight with the builders—zero account managers.</p></div>
+          <div class="why-tile motion-card"><span class="mono" style="color:var(--lime);font-size:12px;">02 / HONEST</span><strong>Official APIs Only</strong><p>Meta, YouTube &amp; Discord workflows built within official OAuth rules.</p></div>
+          <div class="why-tile motion-card"><span class="mono" style="color:var(--lime);font-size:12px;">03 / OWNED</span><strong>100% Ownership</strong><p>Full source code, Figma design files, and assets transferred cleanly.</p></div>
+          <div class="why-tile motion-card"><span class="mono" style="color:var(--lime);font-size:12px;">04 / WARRANTY</span><strong>14-Day Support</strong><p>14 calendar days of post-launch defect fixes included.</p></div>
         </div>
         <div class="grid-4">
-          <div class="step-tile" style="border-color:var(--lime-border);"><span class="disp" style="font-size:30px;color:var(--lime);">01</span><strong>Discover</strong><p>Scope goals &amp; API permissions.</p></div>
-          <div class="step-tile"><span class="disp" style="font-size:30px;color:var(--lime);">02</span><strong>Create</strong><p>Focused design &amp; build sprints.</p></div>
-          <div class="step-tile"><span class="disp" style="font-size:30px;color:var(--lime);">03</span><strong>Refine</strong><p>Cross-device QA &amp; polish.</p></div>
-          <div class="step-tile"><span class="disp" style="font-size:30px;color:var(--lime);">04</span><strong>Deliver</strong><p>Live launch &amp; clean handover.</p></div>
+          <div class="step-tile motion-card" style="border-color:var(--lime-border);"><span class="disp" style="font-size:30px;color:var(--lime);">01</span><strong>Discover</strong><p>Scope goals &amp; API permissions.</p></div>
+          <div class="step-tile motion-card"><span class="disp" style="font-size:30px;color:var(--lime);">02</span><strong>Create</strong><p>Focused design &amp; build sprints.</p></div>
+          <div class="step-tile motion-card"><span class="disp" style="font-size:30px;color:var(--lime);">03</span><strong>Refine</strong><p>Cross-device QA &amp; polish.</p></div>
+          <div class="step-tile motion-card"><span class="disp" style="font-size:30px;color:var(--lime);">04</span><strong>Deliver</strong><p>Live launch &amp; clean handover.</p></div>
         </div>
       </div>
     </section>
@@ -523,10 +582,9 @@
     <div class="footer-bottom"><span>© 2026 OPAREEX STUDIO. ALL RIGHTS RESERVED.</span><span>HTTPS://OPAREEX.VERCEL.APP</span></div>
   </footer>
 
-  <!-- Background Particles, Live Matrix Code, Spotlight & Stealth Shortcut (Works independently of WebGL!) -->
   <script>
     (function () {
-      // 1. Background Constellation Particles
+      // 1. OCTOPUS TENTACLE + CONSTELLATION WEB BACKGROUND CONNECTED TO MOUSE
       const cvs = document.getElementById('fx-canvas');
       if (cvs) {
         const ctx = cvs.getContext('2d');
@@ -537,31 +595,116 @@
           cvs.width = Math.floor(w * dpr); cvs.height = Math.floor(h * dpr);
         }
         resize(); window.addEventListener('resize', resize, { passive: true });
-        const ptr = { x: w * 0.5, y: h * 0.5, sx: w * 0.5, sy: h * 0.5 };
-        window.addEventListener('pointermove', (e) => { ptr.x = e.clientX; ptr.y = e.clientY; }, { passive: true });
-        const stars = Array.from({ length: 80 }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 24, vy: -12 - Math.random() * 24, r: 1.2 + Math.random() * 2.2, lime: Math.random() > 0.35 }));
+
+        const ptr = { x: w * 0.5, y: h * 0.5, sx: w * 0.5, sy: h * 0.5, active: false };
+        window.addEventListener('pointermove', (e) => {
+          ptr.x = e.clientX; ptr.y = e.clientY; ptr.active = true;
+        }, { passive: true });
+
+        const NODES = 68;
+        const nodes = Array.from({ length: NODES }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 26,
+          vy: (Math.random() - 0.5) * 26,
+          r: 1.4 + Math.random() * 2.2,
+          phase: Math.random() * Math.PI * 2,
+          lime: Math.random() > 0.3
+        }));
+
         let last = performance.now();
-        function draw(now) {
-          requestAnimationFrame(draw);
+        function drawOctopusWeb(now) {
+          requestAnimationFrame(drawOctopusWeb);
           if (document.hidden) { last = now; return; }
           const dt = Math.min((now - last) / 1000, 0.05); last = now;
-          ptr.sx += (ptr.x - ptr.sx) * (1 - Math.exp(-12 * dt));
-          ptr.sy += (ptr.y - ptr.sy) * (1 - Math.exp(-12 * dt));
+          const tSec = now * 0.001;
+
+          // Idle sweep if pointer hasn't moved yet
+          const tx = ptr.active ? ptr.x : w * 0.55 + Math.sin(tSec * 0.6) * w * 0.18;
+          const ty = ptr.active ? ptr.y : h * 0.45 + Math.cos(tSec * 0.45) * h * 0.14;
+          ptr.sx += (tx - ptr.sx) * (1 - Math.exp(-14 * dt));
+          ptr.sy += (ty - ptr.sy) * (1 - Math.exp(-14 * dt));
+
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           ctx.clearRect(0, 0, w, h);
+
           const accentHex = getComputedStyle(document.documentElement).getPropertyValue('--lime').trim() || '#c9f300';
-          const spot = ctx.createRadialGradient(ptr.sx, ptr.sy, 0, ptr.sx, ptr.sy, Math.max(w, h) * 0.45);
-          spot.addColorStop(0, accentHex + '24'); spot.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.fillStyle = spot; ctx.fillRect(0, 0, w, h);
-          for (const s of stars) {
-            s.x = (s.x + s.vx * dt + w) % w;
-            s.y = (s.y + s.vy * dt + h) % h;
-            ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-            ctx.fillStyle = s.lime ? accentHex + 'cc' : 'rgba(244,243,238,0.35)';
-            ctx.fill();
+
+          // Soft cursor aura
+          const aura = ctx.createRadialGradient(ptr.sx, ptr.sy, 0, ptr.sx, ptr.sy, 260);
+          aura.addColorStop(0, accentHex + '22');
+          aura.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = aura;
+          ctx.fillRect(ptr.sx - 260, ptr.sy - 260, 520, 520);
+
+          // Update nodes
+          for (let i = 0; i < NODES; i++) {
+            const n = nodes[i];
+            n.x += n.vx * dt;
+            n.y += n.vy * dt;
+            if (n.x < 0 || n.x > w) n.vx *= -1;
+            if (n.y < 0 || n.y > h) n.vy *= -1;
+            n.x = Math.max(0, Math.min(w, n.x));
+            n.y = Math.max(0, Math.min(h, n.y));
+          }
+
+          // Connect nearby nodes (web mesh) + Organic curved octopus tentacles to cursor!
+          const maxTentacleDist = 250;
+          const maxNodeLink = 125;
+
+          for (let i = 0; i < NODES; i++) {
+            const n = nodes[i];
+            const dx = n.x - ptr.sx;
+            const dy = n.y - ptr.sy;
+            const dist = Math.hypot(dx, dy);
+
+            if (dist < maxTentacleDist) {
+              const strength = 1 - dist / maxTentacleDist;
+              // Organic waving Bezier control point (gives real octopus tentacle motion!)
+              const midX = (ptr.sx + n.x) * 0.5;
+              const midY = (ptr.sy + n.y) * 0.5;
+              const wave = Math.sin(tSec * 3.2 + n.phase) * 34 * strength;
+              const nx = -dy / (dist || 1);
+              const ny = dx / (dist || 1);
+
+              ctx.strokeStyle = `rgba(201, 243, 0, ${(strength * 0.62).toFixed(3)})`;
+              ctx.lineWidth = 0.8 + strength * 1.8;
+              ctx.beginPath();
+              ctx.moveTo(ptr.sx, ptr.sy);
+              ctx.quadraticCurveTo(midX + nx * wave, midY + ny * wave, n.x, n.y);
+              ctx.stroke();
+
+              // Brighter tip node when linked
+              ctx.beginPath();
+              ctx.arc(n.x, n.y, n.r + strength * 2.2, 0, Math.PI * 2);
+              ctx.fillStyle = accentHex;
+              ctx.fill();
+            } else {
+              ctx.beginPath();
+              ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+              ctx.fillStyle = n.lime ? accentHex + 'aa' : 'rgba(244,243,238,0.35)';
+              ctx.fill();
+            }
+
+            // Node-to-node subtle web filaments
+            for (let j = i + 1; j < NODES; j++) {
+              const m = nodes[j];
+              const ndx = n.x - m.x;
+              const ndy = n.y - m.y;
+              const ndist = Math.hypot(ndx, ndy);
+              if (ndist < maxNodeLink) {
+                const alpha = (1 - ndist / maxNodeLink) * 0.14;
+                ctx.strokeStyle = `rgba(244, 243, 238, ${alpha.toFixed(3)})`;
+                ctx.lineWidth = 0.7;
+                ctx.beginPath();
+                ctx.moveTo(n.x, n.y);
+                ctx.lineTo(m.x, m.y);
+                ctx.stroke();
+              }
+            }
           }
         }
-        requestAnimationFrame(draw);
+        requestAnimationFrame(drawOctopusWeb);
       }
 
       // 2. Live Matrix Rain inside Male Operator
@@ -627,7 +770,48 @@
         requestAnimationFrame(tickSpot);
       }
 
-      // 4. Stealth Admin Entry (Ctrl+Shift+O OR Triple-Click Logo)
+      // 4. REAL MOTION CARDS: 3D Tilt + Cursor Spotlight Sheen + Sticky Stack Scroll Depth
+      if (window.matchMedia('(pointer: fine)').matches) {
+        document.querySelectorAll('.motion-card').forEach((card) => {
+          card.addEventListener('pointermove', (e) => {
+            const r = card.getBoundingClientRect();
+            const px = e.clientX - r.left;
+            const py = e.clientY - r.top;
+            card.style.setProperty('--mx', `${px}px`);
+            card.style.setProperty('--my', `${py}px`);
+            const rx = -((py / r.height) - 0.5) * 6.5;
+            const ry = ((px / r.width) - 0.5) * 6.5;
+            card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translate3d(0, -6px, 0)`;
+          });
+          card.addEventListener('pointerleave', () => {
+            card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0)';
+          });
+        });
+      }
+
+      const stackCards = Array.from(document.querySelectorAll('.stack-card'));
+      function updateStackDepth() {
+        if (window.innerWidth <= 960) {
+          stackCards.forEach((c) => { c.style.transform = ''; c.style.opacity = ''; });
+          return;
+        }
+        stackCards.forEach((card, i) => {
+          const next = stackCards[i + 1];
+          if (!next) {
+            card.style.transform = 'scale(1)';
+            return;
+          }
+          const r = card.getBoundingClientRect();
+          const nr = next.getBoundingClientRect();
+          const overlap = Math.max(0, Math.min(1, (r.bottom - nr.top) / 260));
+          const scale = 1 - overlap * 0.06;
+          card.style.transform = `scale(${scale.toFixed(3)})`;
+        });
+      }
+      window.addEventListener('scroll', updateStackDepth, { passive: true });
+      updateStackDepth();
+
+      // 5. Stealth Admin Entry (Ctrl+Shift+O OR Triple-Click Logo)
       window.addEventListener('keydown', (e) => {
         if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'o') {
           e.preventDefault(); window.location.href = 'admin.html';
@@ -647,7 +831,7 @@
 
   <script src="assets/js/opareex-core.js"></script>
 
-  <!-- 4-Mode 3D WebGL Engine + Morphing Word + Character Reveal -->
+  <!-- 4-Mode Full-Screen 3D WebGL Engine + Morphing Word + Character Reveal -->
   <script type="module">
     import { mountHeroEngine } from './assets/js/hero-engines.js';
 
@@ -656,22 +840,22 @@
     const modeBtns = document.querySelectorAll('.engine-btn');
     const HINTS = {
       halo: 'MOVE CURSOR TO STEER 3D PRISM OPTICS',
-      facet: 'MOVE CURSOR TO TILT SHARDS · CLICK TO SHATTER',
+      facet: 'MOVE CURSOR TO TILT SHARDS · CLICK STAGE TO SHATTER',
       cube: 'DRAG TO ROTATE 3D REFRACTIVE CUBOID',
-      valley: 'MOVE CURSOR TO BEND THE NIGHT VALLEY'
+      valley: 'FULL-SCREEN NIGHT VALLEY + OCTOPUS WEB ACTIVE'
     };
 
     function normalizeMode(raw) {
       const s = String(raw || '').toLowerCase();
       if (s.includes('facet')) return 'facet';
       if (s.includes('cube')) return 'cube';
-      if (s.includes('valley')) return 'valley';
-      return 'halo';
+      if (s.includes('halo')) return 'halo';
+      return 'valley';
     }
 
     let engine = null;
     try {
-      engine = mountHeroEngine(stage, 'halo', 1);
+      engine = mountHeroEngine(stage, 'valley', 1);
     } catch (e) {
       console.warn('3D fallback active:', e);
     }
@@ -680,10 +864,20 @@
       const m = normalizeMode(raw);
       if (engine) engine.setMode(m);
       modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
-      if (hint) hint.textContent = HINTS[m] || HINTS.halo;
+      if (hint) hint.textContent = HINTS[m] || HINTS.valley;
     }
 
     modeBtns.forEach((b) => b.addEventListener('click', () => setActiveMode(b.dataset.mode)));
+
+    // Allow clicking empty hero background to trigger Facet shatter
+    const heroWrap = document.querySelector('.hero-wrap');
+    if (heroWrap) {
+      heroWrap.addEventListener('click', (e) => {
+        if (!e.target.closest('a, button, .spotlight-frame, .engine-dock')) {
+          if (engine) engine.triggerAction();
+        }
+      });
+    }
 
     window.addEventListener('opareex:config', (e) => {
       const cfg = e.detail;
