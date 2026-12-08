@@ -557,5 +557,52 @@
 
     formEl.addEventListener('submit', (e) => { e.preventDefault(); const val = inputEl.value; inputEl.value = ''; sendQuery(val); });
     quickEl.querySelectorAll('.op-adv-chip').forEach((chip) => chip.addEventListener('click', () => sendQuery(chip.getAttribute('data-q'))));
+// Liquid Sliding Nav Pill (Glides to hovered link, returns cleanly to active page)
+  (function initNavPillSlider() {
+    const nav = document.querySelector('.nav-pill-bar');
+    if (!nav) return;
+    const links = Array.from(nav.querySelectorAll('a'));
+    if (!links.length) return;
+
+    const slider = document.createElement('span');
+    slider.className = 'nav-pill-slider';
+    slider.setAttribute('aria-hidden', 'true');
+    nav.prepend(slider);
+
+    const activeLink = nav.querySelector('a[aria-current="page"]') || links[0];
+
+    function moveTo(target, instant) {
+      if (!target) return;
+      links.forEach((a) => a.classList.toggle('pill-lit', a === target));
+      const x = target.offsetLeft;
+      const w = target.offsetWidth;
+      if (instant) {
+        const prev = slider.style.transition;
+        slider.style.transition = 'none';
+        slider.style.width = w + 'px';
+        slider.style.transform = `translate3d(${x}px, 0, 0)`;
+        slider.style.opacity = '1';
+        void slider.offsetWidth;
+        slider.style.transition = prev;
+      } else {
+        slider.style.width = w + 'px';
+        slider.style.transform = `translate3d(${x}px, 0, 0)`;
+        slider.style.opacity = '1';
+      }
+    }
+
+    moveTo(activeLink, true);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => moveTo(activeLink, true));
+    }
+    window.addEventListener('resize', () => moveTo(activeLink, true), { passive: true });
+
+    links.forEach((a) => {
+      a.addEventListener('pointerenter', () => moveTo(a, false));
+      a.addEventListener('focus', () => moveTo(a, false));
+    });
+    nav.addEventListener('pointerleave', () => moveTo(activeLink, false));
+    nav.addEventListener('focusout', (e) => {
+      if (!nav.contains(e.relatedTarget)) moveTo(activeLink, false);
+    });
   })();
-})();
