@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OPAREEX CORE OS — CENTRAL SCRIPT (120FPS ENGINE, UX & CLIENT ADVISOR)
+   OPAREEX CORE OS — CENTRAL SCRIPT (240HZ ENGINE, UX & CLIENT ADVISOR)
    ========================================================================== */
 (function () {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -32,7 +32,6 @@
     window.dispatchEvent(new CustomEvent('opareex:config', { detail: cfg }));
   }
 
-  // Load configuration with preview support
   (async function loadConfig() {
     const params = new URLSearchParams(window.location.search);
     if (params.get('preview') === '1') {
@@ -54,15 +53,22 @@
     } catch {}
   })();
 
-  // Scroll Progress Hairline
+  // rAF-throttled Scroll Progress Hairline (prevents layout thrashing)
   const progressBar = document.getElementById('scroll-progress');
+  let progressTicking = false;
   function updateProgress() {
+    progressTicking = false;
     if (!progressBar) return;
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
     progressBar.style.transform = `scaleX(${ratio})`;
   }
-  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('scroll', () => {
+    if (!progressTicking) {
+      progressTicking = true;
+      requestAnimationFrame(updateProgress);
+    }
+  }, { passive: true });
   updateProgress();
 
   // Mobile Drawer Control
@@ -90,7 +96,7 @@
         }
       });
     },
-    { threshold: 0.08 }
+    { threshold: 0.06 }
   );
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
@@ -117,37 +123,50 @@
     });
   });
 
-  // Magnetic 3D Card Tilt
+  // Zero-Fight 240Hz Magnetic 3D Card Tilt (no CSS transition while moving)
   if (finePointer && !reducedMotion) {
     document.querySelectorAll('.tilt-card').forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = `perspective(1000px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg) translate3d(0,-3px,0)`;
+      let rect = null;
+      let rafId = 0;
+      let tx = 0, ty = 0;
+
+      card.addEventListener('pointerenter', () => {
+        rect = card.getBoundingClientRect();
+        card.classList.remove('is-resetting');
       });
+      card.addEventListener('pointermove', (e) => {
+        if (!rect) rect = card.getBoundingClientRect();
+        tx = (e.clientX - rect.left) / rect.width - 0.5;
+        ty = (e.clientY - rect.top) / rect.height - 0.5;
+        if (!rafId) {
+          rafId = requestAnimationFrame(() => {
+            rafId = 0;
+            card.style.transform = `perspective(1000px) rotateX(${(-ty * 4).toFixed(2)}deg) rotateY(${(tx * 4).toFixed(2)}deg) translate3d(0,-3px,0)`;
+          });
+        }
+      }, { passive: true });
       card.addEventListener('pointerleave', () => {
+        rect = null;
+        if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+        card.classList.add('is-resetting');
         card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translate3d(0,0,0)';
       });
     });
   }
 
-  // 120fps Custom Cursor + Light Ambient Particles
+  // 240fps Custom Cursor + Lightweight Ambient Particles (dpr=1 for zero fill-rate lag)
   const dot = document.getElementById('op-cursor-dot');
   const ring = document.getElementById('op-cursor-ring');
   const canvas = document.getElementById('op-ambient-canvas');
   const ctx = canvas ? canvas.getContext('2d', { alpha: true }) : null;
 
   let w = window.innerWidth, h = window.innerHeight;
-  let dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-
   function resize() {
     w = window.innerWidth;
     h = window.innerHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, 1.75);
     if (canvas) {
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
+      canvas.width = w;
+      canvas.height = h;
     }
   }
   resize();
@@ -187,17 +206,35 @@
       window.OPAREEX_POINTER.active = true;
     }, { passive: true });
     bindCursorHover(document);
+
+    const noaStage = document.getElementById('noa-showcase');
+    if (noaStage) {
+      noaStage.addEventListener('pointerenter', () => {
+        if (noaStage.dataset.phase === 'ready') document.body.classList.add('cursor-hidden-stage');
+      });
+      noaStage.addEventListener('pointermove', () => {
+        document.body.classList.toggle('cursor-hidden-stage', noaStage.dataset.phase === 'ready');
+      }, { passive: true });
+      noaStage.addEventListener('pointerleave', () => {
+        document.body.classList.remove('cursor-hidden-stage');
+      });
+    }
   }
 
-  const COUNT = 48;
+  const COUNT = ctx ? 34 : 0;
   const px = new Float32Array(COUNT), py = new Float32Array(COUNT);
   const pvx = new Float32Array(COUNT), pvy = new Float32Array(COUNT);
   const pr = new Float32Array(COUNT), plime = new Uint8Array(COUNT);
   for (let i = 0; i < COUNT; i++) {
     px[i] = Math.random() * w; py[i] = Math.random() * h;
     pvx[i] = (Math.random() - 0.5) * 14; pvy[i] = -8 - Math.random() * 14;
-    pr[i] = 0.9 + Math.random() * 1.7; plime[i] = Math.random() > 0.45 ? 1 : 0;
+    pr[i] = 0.9 + Math.random() * 1.6; plime[i] = Math.random() > 0.45 ? 1 : 0;
   }
+
+  let cachedAccent = '#c9f300';
+  window.addEventListener('opareex:config', (e) => {
+    if (e.detail?.theme?.accent) cachedAccent = e.detail.theme.accent;
+  });
 
   let last = performance.now();
   function loop(now) {
@@ -206,31 +243,38 @@
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
 
-    const kDot = 1 - Math.exp(-34 * dt);
-    const kRing = 1 - Math.exp(-15 * dt);
-    dotX += (targetX - dotX) * kDot;
-    dotY += (targetY - dotY) * kDot;
-    ringX += (targetX - ringX) * kRing;
-    ringY += (targetY - ringY) * kRing;
-
     if (finePointer && dot && ring) {
-      dot.style.transform = `translate3d(${dotX}px, ${dotY}px, 0)`;
-      ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+      const kDot = 1 - Math.exp(-36 * dt);
+      const kRing = 1 - Math.exp(-16 * dt);
+      dotX += (targetX - dotX) * kDot;
+      dotY += (targetY - dotY) * kDot;
+      ringX += (targetX - ringX) * kRing;
+      ringY += (targetY - ringY) * kRing;
+      dot.style.transform = `translate3d(${dotX.toFixed(2)}px, ${dotY.toFixed(2)}px, 0)`;
+      ring.style.transform = `translate3d(${ringX.toFixed(2)}px, ${ringY.toFixed(2)}px, 0)`;
     }
 
     if (ctx) {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
-      const accentHex = getComputedStyle(document.documentElement).getPropertyValue('--lime').trim() || '#c9f300';
+      ctx.fillStyle = cachedAccent + '70';
       for (let i = 0; i < COUNT; i++) {
         px[i] += pvx[i] * dt; py[i] += pvy[i] * dt;
         if (px[i] < -10) px[i] = w + 10;
-        if (px[i] > w + 10) px[i] = -10;
+        else if (px[i] > w + 10) px[i] = -10;
         if (py[i] < -10) py[i] = h + 10;
-        ctx.beginPath();
-        ctx.arc(px[i], py[i], pr[i], 0, Math.PI * 2);
-        ctx.fillStyle = plime[i] ? accentHex + '77' : 'rgba(244, 243, 238, 0.22)';
-        ctx.fill();
+        if (plime[i]) {
+          ctx.beginPath();
+          ctx.arc(px[i], py[i], pr[i], 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.fillStyle = 'rgba(244, 243, 238, 0.2)';
+      for (let i = 0; i < COUNT; i++) {
+        if (!plime[i]) {
+          ctx.beginPath();
+          ctx.arc(px[i], py[i], pr[i], 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
     }
   }
@@ -254,25 +298,24 @@
         position: fixed; right: 22px; bottom: 22px; z-index: 75;
         display: inline-flex; align-items: center; gap: 10px;
         height: 46px; padding: 0 18px; border-radius: 999px;
-        background: rgba(14, 17, 23, 0.92); color: var(--ink, #f4f3ee);
+        background: #0e1117; color: var(--ink, #f4f3ee);
         border: 1px solid var(--lime-border, rgba(201,243,0,0.45));
-        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
         box-shadow: 0 14px 36px rgba(0,0,0,0.65), 0 0 22px rgba(201,243,0,0.18);
         font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500;
-        cursor: pointer; transition: transform 0.25s cubic-bezier(0.16,1,0.3,1), border-color 0.2s ease, box-shadow 0.25s ease;
+        cursor: pointer; transition: transform 0.22s cubic-bezier(0.16,1,0.3,1), border-color 0.2s ease;
       }
-      .op-adv-fab:hover { transform: translateY(-2px); border-color: var(--lime, #c9f300); box-shadow: 0 18px 42px rgba(0,0,0,0.8), 0 0 28px rgba(201,243,0,0.32); }
+      .op-adv-fab:hover { transform: translateY(-2px); border-color: var(--lime, #c9f300); }
       .op-adv-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--lime, #c9f300); box-shadow: 0 0 10px var(--lime, #c9f300); }
       .op-adv-panel {
         position: fixed; right: 22px; bottom: 78px; z-index: 78;
         width: min(390px, calc(100vw - 28px)); max-height: min(560px, calc(100svh - 108px));
-        background: rgba(11, 13, 18, 0.96); color: var(--ink, #f4f3ee);
+        background: #0b0d12; color: var(--ink, #f4f3ee);
         border: 1px solid var(--lime-border, rgba(201,243,0,0.4));
-        border-radius: 22px; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+        border-radius: 22px;
         box-shadow: 0 28px 80px rgba(0,0,0,0.85), 0 0 32px rgba(201,243,0,0.12);
         display: flex; flex-direction: column; overflow: hidden;
         opacity: 0; transform: translate3d(0, 14px, 0) scale(0.97); pointer-events: none;
-        transition: opacity 0.28s cubic-bezier(0.16,1,0.3,1), transform 0.28s cubic-bezier(0.16,1,0.3,1);
+        transition: opacity 0.24s cubic-bezier(0.16,1,0.3,1), transform 0.24s cubic-bezier(0.16,1,0.3,1);
       }
       .op-adv-panel.open { opacity: 1; transform: translate3d(0, 0, 0) scale(1); pointer-events: auto; }
       .op-adv-head {
@@ -307,9 +350,7 @@
         background: var(--lime, #c9f300); color: var(--lime-ink, #111500);
         font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 700; text-decoration: none;
       }
-      .op-adv-quick {
-        padding: 0 14px 10px; display: flex; flex-wrap: wrap; gap: 6px;
-      }
+      .op-adv-quick { padding: 0 14px 10px; display: flex; flex-wrap: wrap; gap: 6px; }
       .op-adv-chip {
         padding: 5px 11px; border-radius: 999px; font-size: 11.5px;
         background: rgba(201,243,0,0.08); border: 1px solid var(--lime-border, rgba(201,243,0,0.35));
@@ -318,12 +359,12 @@
       .op-adv-chip:hover { background: var(--lime, #c9f300); color: var(--lime-ink, #111500); }
       .op-adv-form {
         padding: 12px; border-top: 1px solid var(--border, rgba(244,243,238,0.12));
-        display: flex; gap: 8px; align-items: center; background: rgba(7,8,10,0.7);
+        display: flex; gap: 8px; align-items: center; background: #07080a;
       }
       .op-adv-input {
         flex: 1; padding: 10px 13px; border-radius: 999px;
         border: 1px solid var(--border, rgba(244,243,238,0.16));
-        background: #07080a; color: var(--ink, #f4f3ee); font-size: 13.5px; outline: none;
+        background: #0d1016; color: var(--ink, #f4f3ee); font-size: 13.5px; outline: none;
       }
       .op-adv-input:focus { border-color: var(--lime, #c9f300); }
       .op-adv-send {
@@ -398,7 +439,6 @@
       const wrap = document.createElement('div');
       wrap.className = 'op-adv-msg ' + (role === 'user' ? 'user' : 'bot');
       wrap.textContent = text;
-
       if (role !== 'user' && suggestedService) {
         const br = document.createElement('br');
         const link = document.createElement('a');
@@ -408,7 +448,6 @@
         wrap.appendChild(br);
         wrap.appendChild(link);
       }
-
       msgsEl.appendChild(wrap);
       msgsEl.scrollTop = msgsEl.scrollHeight;
       return wrap;
@@ -473,8 +512,7 @@
         saveHistory();
       } catch {
         typingNode.remove();
-        const fallback = 'I could not reach the live studio line right now. Please share your project brief on contact.html or email opareexinfo@gmail.com.';
-        appendMessage('model', fallback, null);
+        appendMessage('model', 'I could not reach the live studio line right now. Please share your project brief on contact.html or email opareexinfo@gmail.com.', null);
       } finally {
         sendBtn.disabled = false;
         inputEl.disabled = false;
