@@ -4,317 +4,315 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Contact — Opareex | Let's Work Together</title>
-  <meta name="description" content="Build your project scope with Opareex. Pick services, target platforms, timeline, and budget—or reach us directly at opareexinfo@gmail.com." />
+  <meta name="description" content="Build your project scope with Opareex, watch live brief code compilation, print your thermal studio dispatch slip, or email opareexinfo@gmail.com." />
   <link rel="canonical" href="https://opareex.vercel.app/contact.html" />
   <meta property="og:site_name" content="Opareex" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Contact — Opareex Studio" />
-  <meta property="og:description" content="Interactive project scope builder and direct builder intake for Opareex Studio." />
+  <meta property="og:description" content="Interactive project scope builder, live code compiler, and on-demand thermal dispatch printer for Opareex Studio." />
   <meta property="og:url" content="https://opareex.vercel.app/contact.html" />
   <meta property="og:image" content="https://opareex.vercel.app/assets/images/opareex-mark.svg" />
   <link rel="icon" type="image/svg+xml" href="assets/images/opareex-mark.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/opareex.css" />
 
   <style>
-    /* Fullscreen Interactive Signal Canvas */
-    #contact-fx {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 1;
-      pointer-events: none;
-      display: block;
-    }
-
+    #contact-fx { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none; display: block; }
     main, .site-footer { position: relative; z-index: 3; }
 
     .contact-hero {
-      max-width: 1340px;
-      margin: 0 auto;
-      padding: 118px var(--pad) 34px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 24px;
+      max-width: 1340px; margin: 0 auto; padding: 118px var(--pad) 34px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px;
     }
 
-    /* Live Studio Radar Widget */
     .radar-card {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 14px 20px;
-      border-radius: 18px;
-      background: rgba(15, 17, 22, 0.88);
-      border: 1px solid var(--lime-border);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+      display: flex; align-items: center; gap: 16px; padding: 14px 20px; border-radius: 18px;
+      background: #0e1116; border: 1px solid var(--lime-border); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
     }
-    .radar-ring {
-      position: relative;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid var(--lime-border);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .radar-sweep {
-      position: absolute;
-      inset: 2px;
-      border-radius: 50%;
-      background: conic-gradient(from 0deg, rgba(201, 243, 0, 0.55), transparent 45%);
-      animation: radarSpin 2.6s linear infinite;
-    }
-    .radar-core {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--lime);
-      box-shadow: 0 0 12px var(--lime);
-      position: relative;
-      z-index: 2;
-    }
+    .radar-ring { position: relative; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--lime-border); display: grid; place-items: center; flex-shrink: 0; }
+    .radar-sweep { position: absolute; inset: 2px; border-radius: 50%; background: conic-gradient(from 0deg, rgba(201, 243, 0, 0.55), transparent 45%); animation: radarSpin 2.6s linear infinite; }
+    .radar-core { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 12px var(--lime); position: relative; z-index: 2; }
     @keyframes radarSpin { to { transform: rotate(360deg); } }
 
     .contact-layout {
-      max-width: 1340px;
-      margin: 0 auto;
-      padding: 0 var(--pad) 96px;
-      display: grid;
-      grid-template-columns: 1.38fr 0.92fr;
-      gap: 26px;
-      align-items: start;
+      max-width: 1340px; margin: 0 auto; padding: 0 var(--pad) 96px;
+      display: grid; grid-template-columns: 1.25fr 1.05fr; gap: 26px; align-items: start;
     }
 
-    /* Motion Spotlight Card */
     .motion-card {
-      position: relative;
-      overflow: hidden;
-      background: rgba(15, 17, 22, 0.88);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: clamp(22px, 3vw, 36px);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      position: relative; overflow: hidden; background: rgba(15, 17, 22, 0.94);
+      border: 1px solid var(--border); border-radius: 24px;
+      padding: clamp(22px, 3vw, 34px); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
       transition: border-color 0.25s ease;
     }
     .motion-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(340px circle at var(--mx, -400px) var(--my, -400px), rgba(201, 243, 0, 0.11), transparent 70%);
-      opacity: 0;
-      transition: opacity 0.25s ease;
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(320px circle at var(--mx, -400px) var(--my, -400px), rgba(201, 243, 0, 0.1), transparent 70%);
+      opacity: 0; transition: opacity 0.25s ease;
     }
     .motion-card:hover::before { opacity: 1; }
     .motion-card:hover { border-color: var(--lime-border); }
 
-    /* Animated 3-Slot Scope Builder */
-    .scope-slots {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin: 12px 0 18px;
-    }
+    .scope-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0 18px; }
     .scope-slot {
-      min-height: 94px;
-      border-radius: 16px;
-      border: 1.5px dashed rgba(244, 243, 238, 0.2);
-      background: rgba(255, 255, 255, 0.02);
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      transition: transform 0.35s var(--ease), border-color 0.25s ease, background 0.25s ease;
+      min-height: 94px; border-radius: 16px; border: 1.5px dashed rgba(244, 243, 238, 0.2);
+      background: rgba(255, 255, 255, 0.02); padding: 13px;
+      display: flex; flex-direction: column; justify-content: space-between; position: relative;
+      transition: transform 0.32s var(--ease), border-color 0.22s ease, background 0.22s ease;
     }
     .scope-slot.filled {
-      border-style: solid;
-      border-color: var(--lime-border);
+      border-style: solid; border-color: var(--lime-border);
       background: linear-gradient(155deg, rgba(201, 243, 0, 0.12), rgba(14, 17, 22, 0.96));
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 18px rgba(201, 243, 0, 0.1);
-      animation: slotPop 0.42s var(--ease);
+      animation: slotPop 0.38s var(--ease);
     }
-    @keyframes slotPop {
-      0% { opacity: 0.4; transform: translate3d(0, -10px, 0) scale(0.92); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    }
+    @keyframes slotPop { 0% { opacity: 0.4; transform: translate3d(0, -8px, 0) scale(0.94); } 100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
     .slot-remove {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: rgba(7, 8, 10, 0.85);
-      font-size: 11px;
-      display: none;
-      place-items: center;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border-radius: 50%;
+      border: 1px solid var(--border); background: rgba(7, 8, 10, 0.9); font-size: 11px;
+      display: none; place-items: center; transition: transform 0.2s ease, border-color 0.2s ease;
     }
     .scope-slot.filled .slot-remove { display: grid; }
     .slot-remove:hover { border-color: var(--lime); color: var(--lime); transform: rotate(90deg); }
 
-    /* Interactive Pills */
     .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .pick-pill {
-      padding: 8px 15px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-solid);
-      color: var(--muted);
-      font-size: 13px;
-      transition: transform 0.22s var(--ease), border-color 0.2s ease, color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-solid); color: var(--muted); font-size: 13px;
+      transition: transform 0.2s var(--ease), border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
     }
-    .pick-pill:hover {
-      border-color: var(--lime-border);
-      color: var(--ink);
-      transform: translate3d(0, -2px, 0);
-    }
-    .pick-pill[aria-pressed="true"] {
-      background: var(--lime);
-      color: var(--lime-ink);
-      border-color: var(--lime);
-      font-weight: 700;
-      box-shadow: 0 0 18px rgba(201, 243, 0, 0.32);
-    }
+    .pick-pill:hover { border-color: var(--lime-border); color: var(--ink); transform: translate3d(0, -2px, 0); }
+    .pick-pill[aria-pressed="true"] { background: var(--lime); color: var(--lime-ink); border-color: var(--lime); font-weight: 700; box-shadow: 0 0 18px rgba(201, 243, 0, 0.32); }
 
-    /* Animated Official API Disclosure Drawer */
     .api-notice {
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
-      margin-top: 0;
-      border-radius: 14px;
-      background: rgba(201, 243, 0, 0.06);
-      border: 1px solid transparent;
-      transition: max-height 0.45s var(--ease), opacity 0.35s ease, margin-top 0.35s ease, padding 0.35s ease, border-color 0.35s ease;
+      max-height: 0; opacity: 0; overflow: hidden; margin-top: 0; border-radius: 14px;
+      background: rgba(201, 243, 0, 0.06); border: 1px solid transparent;
+      transition: max-height 0.4s var(--ease), opacity 0.3s ease, margin-top 0.3s ease, padding 0.3s ease, border-color 0.3s ease;
     }
-    .api-notice.open {
-      max-height: 220px;
-      opacity: 1;
-      margin-top: 14px;
-      padding: 14px 16px;
-      border-color: var(--lime-border);
-    }
+    .api-notice.open { max-height: 220px; opacity: 1; margin-top: 14px; padding: 14px 16px; border-color: var(--lime-border); }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 22px;
-    }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
     .field { display: flex; flex-direction: column; gap: 7px; }
     .field.full { grid-column: 1 / -1; }
-    .field label {
-      font-family: 'DM Mono', monospace;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-    }
+    .field label { font-family: 'DM Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
     .field input, .field textarea {
-      width: 100%;
-      font: inherit;
-      font-size: 15px;
-      padding: 13px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(7, 8, 10, 0.85);
-      color: var(--ink);
+      width: 100%; font: inherit; font-size: 15px; padding: 13px 16px; border-radius: 12px;
+      border: 1px solid var(--border); background: #07080a; color: var(--ink);
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .field input:focus, .field textarea:focus {
-      border-color: var(--lime);
-      box-shadow: 0 0 0 3px rgba(201, 243, 0, 0.12);
-      outline: none;
-    }
+    .field input:focus, .field textarea:focus { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(201, 243, 0, 0.12); outline: none; }
     .field textarea { min-height: 122px; resize: vertical; }
 
-    /* Right Sidebar: Live Telemetry Blueprint */
-    .sticky-side { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 18px; }
-    .meter-track {
-      width: 100%;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(244, 243, 238, 0.1);
-      overflow: hidden;
-      margin: 10px 0 6px;
+    /* ========================================================================
+       RIGHT COLUMN: REAL-TIME SYNTAX-HIGHLIGHTED BRIEF CODE COMPILER IDE
+       ======================================================================== */
+    .sticky-side { position: sticky; top: 92px; display: flex; flex-direction: column; gap: 18px; }
+    .meter-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(244, 243, 238, 0.1); overflow: hidden; margin: 10px 0 6px; }
+    .meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #a6cf00, var(--lime)); box-shadow: 0 0 12px var(--lime); transition: width 0.45s var(--ease); }
+
+    .ide-window {
+      border-radius: 18px; overflow: hidden; background: #06080c;
+      border: 1px solid rgba(201, 243, 0, 0.28);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
-    .meter-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #a6cf00, var(--lime));
-      box-shadow: 0 0 12px var(--lime);
-      transition: width 0.5s var(--ease);
+    .ide-titlebar {
+      padding: 10px 14px; background: #0d1017; border-bottom: 1px solid rgba(244, 243, 238, 0.1);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .blueprint-terminal {
-      position: relative;
-      padding: 14px;
-      border-radius: 14px;
-      background: #06070a;
-      border: 1px solid var(--border);
-      border-left: 2px solid var(--lime);
-      font-family: 'DM Mono', monospace;
-      font-size: 11.5px;
-      line-height: 1.65;
-      color: var(--muted);
-      white-space: pre-wrap;
-      max-height: 220px;
+    .ide-dots { display: flex; gap: 6px; }
+    .ide-dots i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+    .ide-dots i:nth-child(1) { background: #ff5f56; }
+    .ide-dots i:nth-child(2) { background: #ffbd2e; }
+    .ide-dots i:nth-child(3) { background: #27c93f; }
+    .ide-tab {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--lime);
+      background: rgba(201, 243, 0, 0.08); border: 1px solid rgba(201, 243, 0, 0.24);
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .ide-body {
+      padding: 14px 12px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; line-height: 1.68;
+      max-height: 310px; overflow-y: auto; display: grid; grid-template-columns: 28px 1fr; gap: 8px;
+    }
+    .ide-gutter { color: rgba(244, 243, 238, 0.25); text-align: right; user-select: none; }
+    .ide-code { white-space: pre-wrap; word-break: break-word; color: #dbe1ec; }
+    .tk-cm { color: #637083; font-style: italic; }
+    .tk-kw { color: #7fa8ff; }
+    .tk-key { color: #c9f300; }
+    .tk-str { color: #f5dfb2; }
+    .tk-num { color: #7ce8c3; }
+    .tk-cursor {
+      display: inline-block; width: 7px; height: 13px; background: var(--lime);
+      vertical-align: middle; margin-left: 3px; animation: blinkCur 0.9s steps(2) infinite;
+    }
+    @keyframes blinkCur { 50% { opacity: 0; } }
+    .ide-console {
+      padding: 9px 14px; background: #040508; border-top: 1px solid rgba(244, 243, 238, 0.08);
+      font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #8cd8a8;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .slip-actions { display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px; margin-top: 14px; }
+
+    /* ========================================================================
+       ON-DEMAND CINEMATIC THERMAL PRINTER THEATER (HIDDEN UNTIL TRIGGERED!)
+       ======================================================================== */
+    .printer-theater {
+      position: fixed; inset: 0; z-index: 120;
+      background: rgba(4, 5, 8, 0.9);
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      padding: clamp(20px, 4vh, 48px) 16px 36px;
       overflow-y: auto;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.28s ease;
     }
+    .printer-theater.open { opacity: 1; pointer-events: auto; }
+
+    .theater-rig {
+      width: 100%; max-width: 440px;
+      transform: translate3d(0, 48px, 0) scale(0.86);
+      opacity: 0;
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    }
+    .printer-theater.open .theater-rig {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+    }
+
+    .pos-chassis {
+      position: relative; z-index: 4;
+      background: linear-gradient(180deg, #252b36 0%, #141821 58%, #0b0d12 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 22px; padding: 18px 18px 15px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9), 0 0 50px rgba(201, 243, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .pos-vents { height: 8px; margin-bottom: 12px; background: repeating-linear-gradient(90deg, rgba(0,0,0,0.7) 0 6px, transparent 6px 12px); border-radius: 4px; opacity: 0.75; }
+    .pos-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .pos-model { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: #f4f3ee; }
+    .pos-controls { display: flex; align-items: center; gap: 8px; }
+    .pos-hw-btn {
+      padding: 5px 10px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #0a0c10; color: var(--muted); font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; letter-spacing: 0.08em; cursor: pointer;
+    }
+    .pos-hw-btn.on { border-color: var(--lime-border); color: var(--lime); }
+
+    .pos-oled {
+      display: flex; justify-content: space-between; align-items: center; padding: 10px 12px;
+      border-radius: 10px; margin-bottom: 12px; background: #030604;
+      border: 1px solid rgba(201, 243, 0, 0.35);
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.95), 0 0 20px rgba(201, 243, 0, 0.1);
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--lime);
+    }
+    .oled-led { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px var(--lime); margin-right: 8px; }
+    .oled-led.printing { background: #ffbd2e; box-shadow: 0 0 14px #ffbd2e; animation: pulseDot 0.2s linear infinite; }
+
+    .pos-cutter-lip {
+      position: relative; height: 20px; border-radius: 9px;
+      background: linear-gradient(180deg, #040507 0%, #1d222c 70%, #090b0f 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 8px 14px rgba(0, 0, 0, 0.98);
+      overflow: hidden;
+    }
+    .pos-heat-beam {
+      position: absolute; left: 0; top: 5px; width: 42%; height: 3px;
+      background: linear-gradient(90deg, transparent, #c9f300, #fff, transparent);
+      opacity: 0; pointer-events: none;
+    }
+    .pos-heat-beam.active { opacity: 1; animation: heatSweep 0.34s linear infinite alternate; }
+    @keyframes heatSweep { from { transform: translateX(-10%); } to { transform: translateX(150%); } }
+
+    .receipt-chute {
+      position: relative; z-index: 2; margin: -9px 14px 0; overflow: hidden; padding-bottom: 16px;
+    }
+    .receipt-paper {
+      position: relative;
+      background:
+        repeating-linear-gradient(0deg, rgba(0,0,0,0.016) 0 2px, transparent 2px 4px),
+        linear-gradient(180deg, #dad4c2 0%, #f7f4eb 24px, #f5f2e6 100%);
+      color: #121418; padding: 24px 18px 24px;
+      font-family: 'JetBrains Mono', 'DM Mono', monospace; font-size: 11px; line-height: 1.5;
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.88);
+      transform: translate3d(0, -104%, 0);
+      will-change: transform;
+    }
+    .receipt-paper::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 20px; background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent); pointer-events: none; }
+    .receipt-paper::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 11px;
+      background: linear-gradient(135deg, #f5f2e6 50%, transparent 50%), linear-gradient(225deg, #f5f2e6 50%, transparent 50%);
+      background-size: 11px 11px; background-repeat: repeat-x;
+    }
+    .receipt-paper.feeding { animation: mechanicalStepFeed 1.45s linear forwards; }
+    .receipt-paper.ejected { transform: translate3d(0, 0%, 0); }
+    @keyframes mechanicalStepFeed {
+      0%   { transform: translate3d(0, -104%, 0); }
+      14%  { transform: translate3d(0, -86%, 0); }
+      20%  { transform: translate3d(0, -84%, 0); }
+      35%  { transform: translate3d(0, -64%, 0); }
+      41%  { transform: translate3d(0, -61%, 0); }
+      57%  { transform: translate3d(0, -39%, 0); }
+      63%  { transform: translate3d(0, -36%, 0); }
+      81%  { transform: translate3d(0, -14%, 0); }
+      87%  { transform: translate3d(0, -11%, 0); }
+      100% { transform: translate3d(0, 0%, 0); }
+    }
+
+    .rcpt-head-logo { display: flex; align-items: center; justify-content: center; gap: 9px; margin-bottom: 4px; }
+    .rcpt-head-logo img { width: 24px; height: 24px; filter: brightness(0) contrast(1.4); }
+    .rcpt-brand { font-family: 'Archivo Black', sans-serif; font-size: 18px; letter-spacing: 0.06em; color: #090b0e; }
+    .rcpt-sub { text-align: center; font-size: 9px; letter-spacing: 0.14em; color: #464b54; text-transform: uppercase; }
+    .rcpt-invert-bar { margin: 10px 0; padding: 5px 8px; background: #121418; color: #f5f2e6; text-align: center; font-weight: 800; font-size: 10.5px; letter-spacing: 0.16em; }
+    .rcpt-dash { border-top: 1.5px dashed rgba(18, 20, 24, 0.38); margin: 9px 0; }
+    .rcpt-double { border-top: 2px solid #121418; border-bottom: 1px solid #121418; height: 4px; margin: 9px 0; }
+    .rcpt-row { display: flex; justify-content: space-between; gap: 10px; font-size: 10px; margin: 2px 0; }
+    .rcpt-label { color: #4f5460; text-transform: uppercase; flex-shrink: 0; }
+    .rcpt-val { color: #0b0d10; font-weight: 700; text-align: right; word-break: break-word; }
+    .rcpt-table-head { display: grid; grid-template-columns: 26px 1fr 48px; gap: 6px; font-size: 9.5px; font-weight: 800; border-bottom: 1px solid #121418; padding-bottom: 3px; margin-bottom: 5px; }
+    .rcpt-item { display: grid; grid-template-columns: 26px 1fr 48px; gap: 6px; font-size: 10.5px; font-weight: 600; padding: 2px 0; }
+    .rcpt-item span:last-child { text-align: right; }
+    .rcpt-desc-box { background: rgba(18, 20, 24, 0.055); border-left: 3px solid #121418; padding: 6px 8px; font-size: 10px; color: #1b1e24; margin-top: 6px; white-space: pre-wrap; word-break: break-word; max-height: 82px; overflow: hidden; }
+    .rcpt-verify-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+    .rcpt-qr { width: 56px; height: 56px; padding: 3px; border: 1.5px solid #121418; display: grid; grid-template-columns: repeat(9, 1fr); gap: 1px; flex-shrink: 0; background: #f5f2e6; }
+    .rcpt-qr i { display: block; background: transparent; }
+    .rcpt-qr i.on { background: #121418; }
+    .rcpt-stamp-box { flex: 1; text-align: center; }
+    .rcpt-stamp { display: inline-block; padding: 5px 9px; border: 2px solid #121418; font-size: 9.5px; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase; transform: rotate(-2deg); opacity: 0; }
+    .rcpt-stamp.slam { animation: stampSlam 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .rcpt-stamp.dispatched { border-color: #1f5c00; color: #1f5c00; background: rgba(154, 214, 0, 0.22); }
+    @keyframes stampSlam { 0% { opacity: 0; transform: scale(2.1) rotate(-8deg); } 100% { opacity: 1; transform: scale(1) rotate(-2deg); } }
+    .rcpt-barcode-wrap { display: flex; flex-direction: column; align-items: center; margin-top: 10px; }
+    .rcpt-barcode { height: 28px; width: 92%; display: flex; align-items: stretch; justify-content: center; gap: 1.5px; }
+    .rcpt-barcode span { background: #121418; display: block; }
+
+    .theater-actions {
+      margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+      opacity: 0; transform: translate3d(0, 12px, 0); transition: opacity 0.3s ease, transform 0.3s var(--ease);
+    }
+    .theater-actions.ready { opacity: 1; transform: translate3d(0, 0, 0); }
+
     .direct-box {
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      background: var(--surface-solid); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
       transition: border-color 0.25s ease, transform 0.25s var(--ease);
     }
     .direct-box:hover { border-color: var(--lime-border); transform: translate3d(4px, 0, 0); }
     .direct-box small { display: block; font-family: 'DM Mono', monospace; font-size: 10.5px; color: var(--muted); text-transform: uppercase; }
     .direct-box strong { color: var(--lime); font-size: 14px; }
 
-    .status-banner {
-      display: none;
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 14px;
-      font-size: 14px;
-      line-height: 1.55;
-      animation: slotPop 0.35s var(--ease);
-    }
+    .status-banner { display: none; margin-top: 16px; padding: 16px; border-radius: 14px; font-size: 14px; line-height: 1.55; animation: slotPop 0.35s var(--ease); }
     .status-banner.show { display: block; }
     .status-banner.err { background: rgba(255, 86, 86, 0.14); border: 1px solid rgba(255, 86, 86, 0.55); color: #ffd4d4; }
     .status-banner.ok { background: rgba(201, 243, 0, 0.12); border: 1px solid var(--lime-border); color: var(--lime); }
 
-    @media (max-width: 980px) {
-      .contact-layout, .form-grid { grid-template-columns: 1fr; }
-      .sticky-side { position: static; }
-    }
-    @media (max-width: 640px) {
-      .scope-slots { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 980px) { .contact-layout, .form-grid { grid-template-columns: 1fr; } .sticky-side { position: static; } }
+    @media (max-width: 640px) { .scope-slots, .slip-actions { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <div class="op-cursor-dot" id="op-cursor-dot" aria-hidden="true"></div>
   <div class="op-cursor-ring" id="op-cursor-ring" aria-hidden="true"></div>
-
-  <!-- Interactive Signal & Octopus Web Canvas -->
   <canvas id="contact-fx" aria-hidden="true"></canvas>
 
   <header class="site-header">
@@ -340,15 +338,11 @@
 
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <button class="drawer-close" id="drawer-close" type="button" aria-label="Close menu">✕</button>
-    <a href="index.html">Home</a>
-    <a href="services.html">Services</a>
-    <a href="work.html">Work</a>
-    <a href="about.html">About</a>
+    <a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a>
     <a href="contact.html" aria-current="page">Let’s Work Together</a>
   </div>
 
   <main>
-    <!-- HERO + LIVE STUDIO RADAR CLOCK -->
     <section class="contact-hero">
       <div>
         <span class="op-badge"><span class="op-dot"></span>Project Inquiry // Direct Builder Intake</span>
@@ -357,15 +351,12 @@
           <span class="line-mask"><span class="line-rise d1"><span class="serif-italic" style="color:var(--lime);text-transform:none;">Together.</span></span></span>
         </h1>
         <p style="font-size:17px;color:var(--muted);max-width:54ch;margin:0;">
-          Configure your scope below and watch your live project blueprint compile in real time.
+          Configure your scope below—watch your brief compile into live code, then hit Print or Download to fire the thermal dispatch machine.
         </p>
       </div>
 
       <div class="radar-card reveal">
-        <div class="radar-ring" aria-hidden="true">
-          <div class="radar-sweep"></div>
-          <div class="radar-core"></div>
-        </div>
+        <div class="radar-ring" aria-hidden="true"><div class="radar-sweep"></div><div class="radar-core"></div></div>
         <div>
           <div class="mono" style="font-size:11px;color:var(--lime);letter-spacing:0.1em;">STUDIO RADAR // ONLINE</div>
           <div class="mono" id="studio-clock" style="font-size:14px;font-weight:600;margin-top:2px;">--:--:-- BST</div>
@@ -375,17 +366,8 @@
     </section>
 
     <section class="contact-layout">
-      <!-- LEFT: INTERACTIVE ANIMATED SCOPE BUILDER -->
       <div class="motion-card reveal">
-        <form id="inquiry-form" name="project-intake" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-          <input type="hidden" name="form-name" value="project-intake" />
-          <p style="display:none"><label>Leave blank: <input name="bot-field" /></label></p>
-          <input type="hidden" name="services" id="h-services" value="" />
-          <input type="hidden" name="platforms" id="h-platforms" value="" />
-          <input type="hidden" name="timeline" id="h-timeline" value="" />
-          <input type="hidden" name="budget" id="h-budget" value="" />
-
-          <!-- Step 01: 3-Slot Scope Builder -->
+        <form id="inquiry-form" novalidate>
           <div>
             <span class="mono" style="font-size:11.5px;color:var(--lime);text-transform:uppercase;letter-spacing:0.1em;">01. Active Scope Slots (Pick Services Below) *</span>
             <div class="scope-slots" id="scope-slots">
@@ -404,7 +386,6 @@
             </div>
           </div>
 
-          <!-- Step 02: Target Platforms + Smart Official API Notice -->
           <div style="margin-top:24px;">
             <span class="mono" style="display:block;font-size:11.5px;color:var(--lime);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;">02. Target Platforms / Official APIs (Optional)</span>
             <div class="pill-row" id="platform-picks">
@@ -422,7 +403,6 @@
             </div>
           </div>
 
-          <!-- Step 03 & 04: Timeline & Budget -->
           <div class="form-grid">
             <div>
               <span class="mono" style="display:block;font-size:11.5px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;">03. Desired Timeline *</span>
@@ -443,161 +423,198 @@
             </div>
           </div>
 
-          <!-- Step 05: Contact Inputs -->
           <div class="form-grid">
-            <div class="field">
-              <label for="f-name">Full Name *</label>
-              <input id="f-name" name="name" type="text" placeholder="Your full name" required />
-            </div>
-            <div class="field">
-              <label for="f-email">Email Address *</label>
-              <input id="f-email" name="email" type="email" placeholder="you@company.com" required />
-            </div>
-            <div class="field">
-              <label for="f-org">Brand / Company / Handle</label>
-              <input id="f-org" name="organization" type="text" placeholder="Company or @handle" />
-            </div>
-            <div class="field">
-              <label for="f-link">Website / Channel URL</label>
-              <input id="f-link" name="reference_link" type="url" placeholder="https://..." />
-            </div>
-            <div class="field full">
-              <label for="f-desc">Project Description *</label>
-              <textarea id="f-desc" name="description" placeholder="Tell us what you're launching, automating, or editing..." required></textarea>
-            </div>
+            <div class="field"><label for="f-name">Full Name *</label><input id="f-name" name="name" type="text" placeholder="Your full name" required /></div>
+            <div class="field"><label for="f-email">Email Address *</label><input id="f-email" name="email" type="email" placeholder="you@company.com" required /></div>
+            <div class="field"><label for="f-org">Brand / Company / Handle</label><input id="f-org" name="organization" type="text" placeholder="Company or @handle" /></div>
+            <div class="field"><label for="f-link">Website / Channel URL</label><input id="f-link" name="reference_link" type="url" placeholder="https://..." /></div>
+            <div class="field full"><label for="f-desc">Project Description *</label><textarea id="f-desc" name="description" placeholder="Tell us what you're launching, automating, or editing..." required></textarea></div>
           </div>
 
           <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px;">
-            <button class="cta-pill" id="btn-submit" type="submit">Transmit Project Brief →</button>
-            <button class="outline-pill" id="btn-copy" type="button">Copy Brief Text</button>
-            <a class="outline-pill" id="btn-mailto" href="mailto:opareexinfo@gmail.com">Open Email App</a>
+            <button class="cta-pill" id="btn-submit" type="submit">Print &amp; Dispatch Brief →</button>
+            <button class="outline-pill" id="btn-copy" type="button">Copy &amp; Print Brief</button>
+            <a class="outline-pill" id="btn-mailto" href="mailto:opareexinfo@gmail.com">Send via Email App ↗</a>
           </div>
 
           <div class="status-banner" id="form-status" role="status" aria-live="polite"></div>
         </form>
       </div>
 
-      <!-- RIGHT: LIVE TELEMETRY BLUEPRINT + DIRECT CHANNELS -->
+      <!-- RIGHT: LIVE SYNTAX-HIGHLIGHTED BRIEF CODE COMPILER (NO RECEIPT SHOWN UNTIL PRINT/COPY/DOWNLOAD!) -->
       <aside class="sticky-side">
         <div class="motion-card reveal">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="mono" style="font-size:11.5px;color:var(--lime);">// BRIEF COMPLETENESS</span>
+            <span class="mono" style="font-size:11.5px;color:var(--lime);">// LIVE BRIEF COMPILER</span>
             <span class="mono" id="meter-pct" style="font-size:13px;font-weight:700;color:var(--lime);">0%</span>
           </div>
           <div class="meter-track"><div class="meter-fill" id="meter-fill"></div></div>
-          <p id="meter-hint" style="font-size:12.5px;color:var(--muted);margin:0 0 14px;">Select at least 1 service to begin compiling your brief.</p>
-          <div class="blueprint-terminal" id="blueprint-out">OPAREEX BRIEF // AWAITING INPUT...</div>
+          <p id="meter-hint" style="font-size:12.5px;color:var(--muted);margin:0 0 14px;">Select at least 1 service to compile your live studio payload.</p>
+
+          <div class="ide-window" aria-label="Real-Time Brief Payload Code">
+            <div class="ide-titlebar">
+              <div class="ide-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="ide-tab">brief.payload.ts</span>
+              <span class="mono" style="font-size:10px;color:var(--dim);" id="ide-status">LIVE SYNC</span>
+            </div>
+            <div class="ide-body">
+              <div class="ide-gutter" id="ide-gutter" aria-hidden="true">1</div>
+              <div class="ide-code" id="ide-code"></div>
+            </div>
+            <div class="ide-console" id="ide-console">&gt; compiler ready. awaiting scope selection...</div>
+          </div>
+
+          <div class="slip-actions">
+            <button class="outline-pill" id="btn-print-trigger" type="button" style="justify-content:center;">⎙ Print Dispatch Slip</button>
+            <button class="cta-pill" id="btn-download-trigger" type="button" style="justify-content:center;">Download Receipt PNG ↓</button>
+          </div>
         </div>
 
         <div class="motion-card reveal" style="display:flex;flex-direction:column;gap:12px;">
           <span class="op-badge" style="align-self:flex-start;"><span class="op-dot"></span>Direct Channels</span>
           <div class="direct-box">
-            <div>
-              <small>Gmail</small>
-              <strong><a href="mailto:opareexinfo@gmail.com">opareexinfo@gmail.com</a></strong>
-            </div>
+            <div><small>Gmail</small><strong><a href="mailto:opareexinfo@gmail.com">opareexinfo@gmail.com</a></strong></div>
             <button class="outline-pill" id="copy-email" type="button" style="height:32px;padding:0 12px;font-size:12px;">Copy</button>
           </div>
           <div class="direct-box">
-            <div>
-              <small>Facebook</small>
-              <strong><a href="https://facebook.com/opareex" target="_blank" rel="noopener noreferrer">@opareex</a></strong>
-            </div>
+            <div><small>Facebook</small><strong><a href="https://facebook.com/opareex" target="_blank" rel="noopener noreferrer">@opareex</a></strong></div>
             <a class="outline-pill" href="https://facebook.com/opareex" target="_blank" rel="noopener noreferrer" style="height:32px;padding:0 12px;font-size:12px;">Open ↗</a>
           </div>
           <div class="direct-box">
-            <div>
-              <small>Instagram</small>
-              <strong><a href="https://instagram.com/oparexx" target="_blank" rel="noopener noreferrer">@oparexx</a></strong>
-            </div>
-            <a class="outline-pill" href="https://instagram.com/oparexx" target="_blank" rel="noopener noreferrer" style="height:32px;padding:0 12px;font-size:12px;">Open ↗</a>
+            <div><small>Instagram</small><strong><a href="https://instagram.com/opareex" target="_blank" rel="noopener noreferrer">@opareex</a></strong></div>
+            <a class="outline-pill" href="https://instagram.com/opareex" target="_blank" rel="noopener noreferrer" style="height:32px;padding:0 12px;font-size:12px;">Open ↗</a>
           </div>
         </div>
       </aside>
     </section>
   </main>
 
+  <!-- ON-DEMAND CINEMATIC THERMAL PRINTER THEATER (ONLY APPEARS WHEN PRINTING/COPYING/DOWNLOADING!) -->
+  <div class="printer-theater" id="printer-theater" role="dialog" aria-modal="true" aria-label="Opareex Thermal Dispatch Printer">
+    <div class="theater-rig">
+      <div class="pos-chassis">
+        <div class="pos-vents" aria-hidden="true"></div>
+        <div class="pos-header">
+          <span class="pos-model">OPX-T90X // THERMAL DISPATCH</span>
+          <div class="pos-controls">
+            <button class="pos-hw-btn on" id="btn-sfx-toggle" type="button">SFX: ON</button>
+            <button class="pos-hw-btn" id="btn-close-theater" type="button">✕ CLOSE</button>
+          </div>
+        </div>
+        <div class="pos-oled">
+          <span><i class="oled-led" id="printer-led"></i><span id="printer-status">BOOTING TERMINAL...</span></span>
+          <span id="oled-score">0%</span>
+        </div>
+        <div class="pos-cutter-lip">
+          <div class="pos-heat-beam" id="pos-heat-beam"></div>
+        </div>
+      </div>
+
+      <div class="receipt-chute">
+        <article class="receipt-paper" id="receipt-paper">
+          <div class="rcpt-head-logo">
+            <img src="assets/images/opareex-mark.svg" alt="" />
+            <span class="rcpt-brand">OPAREEX STUDIO</span>
+          </div>
+          <div class="rcpt-sub">CREATIVE · WEB · AI AUTOMATION</div>
+          <div class="rcpt-sub">OPAREEXINFO@GMAIL.COM · @OPAREEX</div>
+
+          <div class="rcpt-invert-bar">PROJECT DISPATCH MANIFEST</div>
+
+          <div class="rcpt-row"><span class="rcpt-label">TERMINAL</span><span class="rcpt-val">OPX-T90X // DIRECT</span></div>
+          <div class="rcpt-row"><span class="rcpt-label">TXN REF</span><span class="rcpt-val" id="rcpt-id">OPX-2026-0001</span></div>
+          <div class="rcpt-row"><span class="rcpt-label">ISSUED (BST)</span><span class="rcpt-val" id="rcpt-time">--/--/---- --:--</span></div>
+
+          <div class="rcpt-double"></div>
+          <div class="rcpt-table-head"><span>NO</span><span>SCOPE / DISCIPLINE</span><span style="text-align:right;">STAT</span></div>
+          <div id="rcpt-services"></div>
+
+          <div class="rcpt-dash"></div>
+          <div class="rcpt-row"><span class="rcpt-label">PLATFORMS</span><span class="rcpt-val" id="rcpt-platforms">NOT SPECIFIED</span></div>
+          <div class="rcpt-row"><span class="rcpt-label">TIMELINE</span><span class="rcpt-val" id="rcpt-timeline">NOT SPECIFIED</span></div>
+          <div class="rcpt-row"><span class="rcpt-label">EST. BUDGET</span><span class="rcpt-val" id="rcpt-budget">NOT SPECIFIED</span></div>
+
+          <div class="rcpt-dash"></div>
+          <div class="rcpt-row"><span class="rcpt-label">CLIENT</span><span class="rcpt-val" id="rcpt-client-name">-</span></div>
+          <div class="rcpt-row"><span class="rcpt-label">EMAIL</span><span class="rcpt-val" id="rcpt-client-email">-</span></div>
+          <div class="rcpt-row"><span class="rcpt-label">ORG/HANDLE</span><span class="rcpt-val" id="rcpt-client-org">-</span></div>
+          <div class="rcpt-desc-box" id="rcpt-desc">Project notes...</div>
+
+          <div class="rcpt-verify-row">
+            <div class="rcpt-qr" id="rcpt-qr" aria-hidden="true"></div>
+            <div class="rcpt-stamp-box">
+              <div class="rcpt-stamp" id="rcpt-stamp">VERIFIED // READY</div>
+              <div style="font-size:8.5px;color:#4f5460;margin-top:5px;">100% CODE IP · 14D SUPPORT</div>
+            </div>
+          </div>
+
+          <div class="rcpt-barcode-wrap">
+            <div class="rcpt-barcode" id="rcpt-barcode" aria-hidden="true"></div>
+            <div style="font-size:9px;letter-spacing:0.18em;color:#464b54;margin-top:4px;" id="rcpt-bar-code-text">* OPX-2026-0001 *</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="theater-actions" id="theater-actions">
+        <button class="cta-pill" id="btn-theater-download" type="button">↓ Download Receipt PNG</button>
+        <a class="outline-pill" id="btn-theater-mail" href="mailto:opareexinfo@gmail.com">↗ Send via Email App</a>
+        <button class="outline-pill" id="btn-theater-reprint" type="button">⎙ Reprint</button>
+      </div>
+    </div>
+  </div>
+
   <footer class="site-footer">
     <div class="footer-grid">
       <div>
-        <a class="brand-link" href="index.html">
-          <img class="brand-mark" src="assets/images/opareex-mark.svg" alt="Opareex Logo" />
-          <span class="brand-name">OPAREEX</span>
-        </a>
-        <p style="color:var(--muted);font-size:14px;max-width:34ch;margin:14px 0 16px;">
-          Independent Creative, Web &amp; AI Automation Studio crafting websites, motion content, and official-API systems.
-        </p>
+        <a class="brand-link" href="index.html"><img class="brand-mark" src="assets/images/opareex-mark.svg" alt="Opareex Logo" /><span class="brand-name">OPAREEX</span></a>
+        <p style="color:var(--muted);font-size:14px;max-width:34ch;margin:14px 0 16px;">Independent Creative, Web &amp; AI Automation Studio crafting websites, motion content, and official-API systems.</p>
         <a class="mono" style="color:var(--lime);font-size:13.5px;" href="mailto:opareexinfo@gmail.com">opareexinfo@gmail.com ↗</a>
       </div>
       <div>
         <span class="footer-title">Services</span>
         <div class="footer-links">
-          <a href="services.html#suite-01">AI &amp; Workflow Automation</a>
-          <a href="services.html#suite-02">Customer Support &amp; Messaging</a>
-          <a href="services.html#suite-03">Website &amp; Landing Pages</a>
-          <a href="services.html#suite-04">Video Editing &amp; Repurposing</a>
-          <a href="services.html#suite-05">Social Media Design</a>
-          <a href="services.html#suite-06">Brand Collaboration Support</a>
-          <a href="services.html#suite-07">Custom AI Solutions</a>
+          <a href="services.html#suite-01">AI &amp; Workflow Automation</a><a href="services.html#suite-02">Customer Support &amp; Messaging</a>
+          <a href="services.html#suite-03">Website &amp; Landing Pages</a><a href="services.html#suite-04">Video Editing &amp; Repurposing</a>
+          <a href="services.html#suite-05">Social Media Design</a><a href="services.html#suite-06">Brand Collaboration Support</a><a href="services.html#suite-07">Custom AI Solutions</a>
         </div>
       </div>
-      <div>
-        <span class="footer-title">Pages</span>
-        <div class="footer-links">
-          <a href="index.html">Home</a>
-          <a href="services.html">Services</a>
-          <a href="work.html">Work</a>
-          <a href="about.html">About</a>
-          <a href="contact.html">Contact</a>
-        </div>
-      </div>
-      <div>
-        <span class="footer-title">Social</span>
-        <div class="footer-links">
-          <a href="https://facebook.com/opareex" target="_blank" rel="noopener noreferrer">Facebook: @opareex</a>
-          <a href="https://instagram.com/oparexx" target="_blank" rel="noopener noreferrer">Instagram: @oparexx</a>
-          <a href="mailto:opareexinfo@gmail.com">Gmail: opareexinfo@gmail.com</a>
-        </div>
-      </div>
+      <div><span class="footer-title">Pages</span><div class="footer-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></div>
+      <div><span class="footer-title">Social</span><div class="footer-links"><a href="https://facebook.com/opareex" target="_blank" rel="noopener noreferrer">Facebook: @opareex</a><a href="https://instagram.com/opareex" target="_blank" rel="noopener noreferrer">Instagram: @opareex</a><a href="mailto:opareexinfo@gmail.com">Gmail: opareexinfo@gmail.com</a></div></div>
     </div>
-    <div class="footer-bottom">
-      <span>© 2026 OPAREEX STUDIO. ALL RIGHTS RESERVED.</span>
-      <span>HTTPS://OPAREEX.VERCEL.APP</span>
-    </div>
+    <div class="footer-bottom"><span>© 2026 OPAREEX STUDIO. ALL RIGHTS RESERVED.</span><span>HTTPS://OPAREEX.VERCEL.APP</span></div>
   </footer>
 
   <script src="assets/js/opareex-core.js"></script>
   <script>
-    // 1. 120FPS INTERACTIVE OCTOPUS SIGNAL CANVAS + PARTICLE BURSTS ON CLICK
+    // 1. 240HZ SIGNAL CANVAS
     (function () {
       const cvs = document.getElementById('contact-fx');
       if (!cvs) return;
-      const ctx = cvs.getContext('2d');
-      let w = window.innerWidth, h = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const ctx = cvs.getContext('2d', { alpha: true });
+      let w = window.innerWidth, h = window.innerHeight;
+      function resize() { w = window.innerWidth; h = window.innerHeight; cvs.width = w; cvs.height = h; }
+      resize(); window.addEventListener('resize', resize, { passive: true });
 
-      function resize() {
-        w = window.innerWidth; h = window.innerHeight;
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        cvs.width = Math.floor(w * dpr); cvs.height = Math.floor(h * dpr);
-      }
-      resize();
-      window.addEventListener('resize', resize, { passive: true });
+      const stamp = document.createElement('canvas');
+      stamp.width = 260; stamp.height = 260;
+      const sCtx = stamp.getContext('2d');
+      const g = sCtx.createRadialGradient(130, 130, 0, 130, 130, 130);
+      g.addColorStop(0, 'rgba(201, 243, 0, 0.13)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      sCtx.fillStyle = g; sCtx.fillRect(0, 0, 260, 260);
 
       const ptr = { x: w * 0.5, y: h * 0.5, sx: w * 0.5, sy: h * 0.5, active: false };
       window.addEventListener('pointermove', (e) => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.active = true; }, { passive: true });
 
-      const nodes = Array.from({ length: 56 }, () => ({
+      const nodes = Array.from({ length: 28 }, () => ({
         x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 24, vy: (Math.random() - 0.5) * 24,
-        r: 1.2 + Math.random() * 2, phase: Math.random() * Math.PI * 2
+        vx: (Math.random() - 0.5) * 22, vy: (Math.random() - 0.5) * 22,
+        r: 1.4 + Math.random() * 1.8, phase: Math.random() * Math.PI * 2
       }));
-
       const bursts = [];
       window.spawnContactBurst = function (x, y) {
-        for (let i = 0; i < 16; i++) {
-          const ang = (Math.PI * 2 * i) / 16 + Math.random() * 0.3;
-          const spd = 70 + Math.random() * 140;
-          bursts.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, r: 1.6 + Math.random() * 2 });
+        for (let i = 0; i < 14; i++) {
+          const ang = (Math.PI * 2 * i) / 14 + Math.random() * 0.3, spd = 70 + Math.random() * 140;
+          bursts.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, r: 1.6 + Math.random() * 1.8 });
         }
       };
 
@@ -607,52 +624,38 @@
         if (document.hidden) { last = now; return; }
         const dt = Math.min((now - last) / 1000, 0.05); last = now;
         const t = now * 0.001;
-
         const tx = ptr.active ? ptr.x : w * 0.5 + Math.sin(t * 0.5) * w * 0.16;
         const ty = ptr.active ? ptr.y : h * 0.4 + Math.cos(t * 0.4) * h * 0.12;
-        ptr.sx += (tx - ptr.sx) * (1 - Math.exp(-14 * dt));
-        ptr.sy += (ty - ptr.sy) * (1 - Math.exp(-14 * dt));
+        const k = 1 - Math.exp(-16 * dt);
+        ptr.sx += (tx - ptr.sx) * k; ptr.sy += (ty - ptr.sy) * k;
 
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(stamp, ptr.sx - 130, ptr.sy - 130);
 
-        const accent = getComputedStyle(document.documentElement).getPropertyValue('--lime').trim() || '#c9f300';
-
-        // Subtle cursor aura
-        const g = ctx.createRadialGradient(ptr.sx, ptr.sy, 0, ptr.sx, ptr.sy, 240);
-        g.addColorStop(0, accent + '1f'); g.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = g; ctx.fillRect(ptr.sx - 240, ptr.sy - 240, 480, 480);
-
-        for (const n of nodes) {
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
           n.x += n.vx * dt; n.y += n.vy * dt;
           if (n.x < 0 || n.x > w) n.vx *= -1;
           if (n.y < 0 || n.y > h) n.vy *= -1;
-
           const dx = n.x - ptr.sx, dy = n.y - ptr.sy, dist = Math.hypot(dx, dy);
-          if (dist < 240) {
-            const s = 1 - dist / 240;
-            const mx = (ptr.sx + n.x) * 0.5, my = (ptr.sy + n.y) * 0.5;
-            const wave = Math.sin(t * 3 + n.phase) * 30 * s;
+          if (dist < 220) {
+            const s = 1 - dist / 220;
+            const wave = Math.sin(t * 3 + n.phase) * 26 * s;
             const nx = -dy / (dist || 1), ny = dx / (dist || 1);
-            ctx.strokeStyle = `rgba(201, 243, 0, ${(s * 0.55).toFixed(3)})`;
-            ctx.lineWidth = 0.8 + s * 1.5;
-            ctx.beginPath(); ctx.moveTo(ptr.sx, ptr.sy); ctx.quadraticCurveTo(mx + nx * wave, my + ny * wave, n.x, n.y); ctx.stroke();
-          }
-          ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-          ctx.fillStyle = dist < 240 ? accent : 'rgba(244,243,238,0.28)';
-          ctx.fill();
+            ctx.strokeStyle = `rgba(201, 243, 0, ${(s * 0.52).toFixed(2)})`;
+            ctx.lineWidth = 0.8 + s * 1.4;
+            ctx.beginPath(); ctx.moveTo(ptr.sx, ptr.sy); ctx.quadraticCurveTo((ptr.sx + n.x) * 0.5 + nx * wave, (ptr.sy + n.y) * 0.5 + ny * wave, n.x, n.y); ctx.stroke();
+            ctx.fillStyle = '#c9f300';
+          } else ctx.fillStyle = 'rgba(244,243,238,0.26)';
+          ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
         }
-
-        // Particle Bursts
         for (let i = bursts.length - 1; i >= 0; i--) {
           const b = bursts[i];
           b.x += b.vx * dt; b.y += b.vy * dt;
-          b.vx *= Math.pow(0.15, dt); b.vy *= Math.pow(0.15, dt);
-          b.life -= dt * 1.8;
+          b.vx *= Math.pow(0.15, dt); b.vy *= Math.pow(0.15, dt); b.life -= dt * 1.8;
           if (b.life <= 0) { bursts.splice(i, 1); continue; }
           ctx.beginPath(); ctx.arc(b.x, b.y, b.r * b.life, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(201, 243, 0, ${b.life.toFixed(2)})`;
-          ctx.fill();
+          ctx.fillStyle = `rgba(201, 243, 0, ${b.life.toFixed(2)})`; ctx.fill();
         }
       }
       requestAnimationFrame(draw);
@@ -664,34 +667,31 @@
       function tickClock() {
         if (!clockEl) return;
         try {
-          const bst = new Intl.DateTimeFormat('en-GB', {
+          clockEl.textContent = new Intl.DateTimeFormat('en-GB', {
             timeZone: 'Asia/Dhaka', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
-          }).format(new Date());
-          clockEl.textContent = `${bst} BST (UTC+6)`;
-        } catch {
-          clockEl.textContent = new Date().toLocaleTimeString();
-        }
+          }).format(new Date()) + ' BST (UTC+6)';
+        } catch { clockEl.textContent = new Date().toLocaleTimeString(); }
       }
-      tickClock();
-      setInterval(tickClock, 1000);
+      tickClock(); setInterval(tickClock, 1000);
     })();
 
     // 3. Card Spotlight Sheen
     if (window.matchMedia('(pointer: fine)').matches) {
       document.querySelectorAll('.motion-card').forEach((card) => {
+        let rect = null, rafId = 0, mx = 0, my = 0;
+        card.addEventListener('pointerenter', () => { rect = card.getBoundingClientRect(); });
         card.addEventListener('pointermove', (e) => {
-          const r = card.getBoundingClientRect();
-          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-          card.style.setProperty('--my', `${e.clientY - r.top}px`);
-        });
+          if (!rect) rect = card.getBoundingClientRect();
+          mx = e.clientX - rect.left; my = e.clientY - rect.top;
+          if (!rafId) { rafId = requestAnimationFrame(() => { rafId = 0; card.style.setProperty('--mx', `${mx}px`); card.style.setProperty('--my', `${my}px`); }); }
+        }, { passive: true });
+        card.addEventListener('pointerleave', () => { rect = null; });
       });
     }
 
-    // 4. Stealth Admin Shortcut (Ctrl+Shift+O or 3x Logo Click)
+    // 4. Stealth Admin Entry
     window.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'o') {
-        e.preventDefault(); window.location.href = 'admin.html';
-      }
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'o') { e.preventDefault(); window.location.href = 'admin.html'; }
     });
     let logoClicks = 0;
     const logoEl = document.getElementById('brand-logo');
@@ -703,7 +703,7 @@
       });
     }
 
-    // 5. Scope Builder, Live Telemetry Blueprint, Official API Notice & Form Submission
+    // 5. LIVE BRIEF CODE COMPILER + ON-DEMAND CINEMATIC THERMAL PRINTER THEATER
     (function () {
       const form = document.getElementById('inquiry-form');
       const serviceBtns = document.querySelectorAll('#service-picks .pick-pill');
@@ -711,14 +711,8 @@
       const timelineBtns = document.querySelectorAll('#timeline-picks .pick-pill');
       const budgetBtns = document.querySelectorAll('#budget-picks .pick-pill');
       const slotEls = document.querySelectorAll('.scope-slot');
-
       const apiNotice = document.getElementById('api-notice');
       const apiNoticeText = document.getElementById('api-notice-text');
-
-      const hServices = document.getElementById('h-services');
-      const hPlatforms = document.getElementById('h-platforms');
-      const hTimeline = document.getElementById('h-timeline');
-      const hBudget = document.getElementById('h-budget');
 
       const nameEl = document.getElementById('f-name');
       const emailEl = document.getElementById('f-email');
@@ -729,8 +723,41 @@
       const meterPct = document.getElementById('meter-pct');
       const meterFill = document.getElementById('meter-fill');
       const meterHint = document.getElementById('meter-hint');
-      const blueprintOut = document.getElementById('blueprint-out');
+      const ideGutter = document.getElementById('ide-gutter');
+      const ideCode = document.getElementById('ide-code');
+      const ideConsole = document.getElementById('ide-console');
 
+      // On-Demand Theater Elements
+      const theater = document.getElementById('printer-theater');
+      const heatBeam = document.getElementById('pos-heat-beam');
+      const printerLed = document.getElementById('printer-led');
+      const printerStatus = document.getElementById('printer-status');
+      const oledScore = document.getElementById('oled-score');
+      const btnSfx = document.getElementById('btn-sfx-toggle');
+      const btnCloseTheater = document.getElementById('btn-close-theater');
+      const theaterActions = document.getElementById('theater-actions');
+
+      const receiptPaper = document.getElementById('receipt-paper');
+      const rcptIdEl = document.getElementById('rcpt-id');
+      const rcptTimeEl = document.getElementById('rcpt-time');
+      const rcptServicesEl = document.getElementById('rcpt-services');
+      const rcptPlatformsEl = document.getElementById('rcpt-platforms');
+      const rcptTimelineEl = document.getElementById('rcpt-timeline');
+      const rcptBudgetEl = document.getElementById('rcpt-budget');
+      const rcptNameEl = document.getElementById('rcpt-client-name');
+      const rcptEmailEl = document.getElementById('rcpt-client-email');
+      const rcptOrgEl = document.getElementById('rcpt-client-org');
+      const rcptDescEl = document.getElementById('rcpt-desc');
+      const rcptQrEl = document.getElementById('rcpt-qr');
+      const rcptStampEl = document.getElementById('rcpt-stamp');
+      const rcptBarcodeEl = document.getElementById('rcpt-barcode');
+      const rcptBarTextEl = document.getElementById('rcpt-bar-code-text');
+
+      const btnPrintTrigger = document.getElementById('btn-print-trigger');
+      const btnDownloadTrigger = document.getElementById('btn-download-trigger');
+      const btnTheaterDownload = document.getElementById('btn-theater-download');
+      const btnTheaterMail = document.getElementById('btn-theater-mail');
+      const btnTheaterReprint = document.getElementById('btn-theater-reprint');
       const submitBtn = document.getElementById('btn-submit');
       const copyBtn = document.getElementById('btn-copy');
       const mailtoBtn = document.getElementById('btn-mailto');
@@ -741,116 +768,194 @@
       const selectedPlatforms = new Set();
       let selectedTimeline = '';
       let selectedBudget = '';
+      let isDispatched = false;
+      let sfxEnabled = true;
+      let currentScore = 0;
 
-      function burstFromEvent(e) {
-        if (window.spawnContactBurst && e && e.clientX) {
-          window.spawnContactBurst(e.clientX, e.clientY);
+      const receiptCode = 'OPX-2026-' + String(Math.floor(1000 + Math.random() * 8999));
+      rcptIdEl.textContent = receiptCode;
+      rcptBarTextEl.textContent = `* ${receiptCode} *`;
+
+      let cachedBrandLogoImg = null;
+      fetch('assets/images/opareex-mark.svg')
+        .then((r) => (r.ok ? r.text() : ''))
+        .then((svgText) => {
+          if (!svgText) return;
+          const img = new Image();
+          img.onload = () => { cachedBrandLogoImg = img; };
+          img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgText);
+        }).catch(() => {});
+
+      btnSfx.addEventListener('click', () => {
+        sfxEnabled = !sfxEnabled;
+        btnSfx.classList.toggle('on', sfxEnabled);
+        btnSfx.textContent = sfxEnabled ? 'SFX: ON' : 'SFX: OFF';
+      });
+
+      function playThermalSound() {
+        if (!sfxEnabled) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        try {
+          const ac = new AudioCtx();
+          const now = ac.currentTime;
+          for (let i = 0; i < 7; i++) {
+            const osc = ac.createOscillator(), gain = ac.createGain();
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(580 + (i % 2) * 180, now + 0.18 + i * 0.16);
+            gain.gain.setValueAtTime(0.024, now + 0.18 + i * 0.16);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18 + i * 0.16 + 0.05);
+            osc.connect(gain); gain.connect(ac.destination);
+            osc.start(now + 0.18 + i * 0.16); osc.stop(now + 0.18 + i * 0.16 + 0.055);
+          }
+          // Paper cut snap
+          const cutOsc = ac.createOscillator(), cutGain = ac.createGain();
+          cutOsc.type = 'triangle';
+          cutOsc.frequency.setValueAtTime(1100, now + 1.45);
+          cutOsc.frequency.exponentialRampToValueAtTime(180, now + 1.54);
+          cutGain.gain.setValueAtTime(0.05, now + 1.45);
+          cutGain.gain.exponentialRampToValueAtTime(0.001, now + 1.55);
+          cutOsc.connect(cutGain); cutGain.connect(ac.destination);
+          cutOsc.start(now + 1.45); cutOsc.stop(now + 1.56);
+          setTimeout(() => ac.close().catch(() => {}), 1800);
+        } catch {}
+      }
+
+      function getBstTimestamp() {
+        try {
+          return new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Dhaka', year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', hour12: false
+          }).format(new Date()) + ' BST';
+        } catch { return new Date().toLocaleString(); }
+      }
+
+      const qrMatrix = [];
+      let seed = 0;
+      for (let i = 0; i < receiptCode.length; i++) seed = (seed * 31 + receiptCode.charCodeAt(i)) >>> 0;
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          const inTL = r < 3 && c < 3, inTR = r < 3 && c >= 6, inBL = r >= 6 && c < 3;
+          let on = false;
+          if (inTL || inTR || inBL) { const lr = r % 6, lc = c % 6; on = lr === 0 || lr === 2 || lc === 0 || lc === 2 || (lr === 1 && lc === 1); }
+          else { seed = (seed * 1664525 + 1013904223) >>> 0; on = (seed & 1) === 1; }
+          qrMatrix.push(on);
         }
       }
+      rcptQrEl.innerHTML = qrMatrix.map((on) => `<i class="${on ? 'on' : ''}"></i>`).join('');
+
+      const barcodeBars = [];
+      for (let i = 0; i < (receiptCode + 'OPAREEX').length; i++) {
+        const ch = (receiptCode + 'OPAREEX').charCodeAt(i);
+        barcodeBars.push((ch % 3) + 1, ((ch >> 2) % 2) + 1, ((ch >> 4) % 3) + 1);
+      }
+      rcptBarcodeEl.innerHTML = barcodeBars.map((w, i) => `<span style="width:${w * 1.6}px;opacity:${i % 2 === 0 ? 1 : 0.1};"></span>`).join('');
+
+      function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+      function logCompiler(msg) { ideConsole.textContent = `> [${getBstTimestamp().slice(12, 17)}] ${msg}`; }
+
+      function renderLiveCodeCompiler() {
+        const svcs = selectedServices.length ? selectedServices.map((s) => `<span class="tk-str">"${esc(s)}"</span>`).join(', ') : `<span class="tk-cm">/* pick service */</span>`;
+        const plats = selectedPlatforms.size ? Array.from(selectedPlatforms).map((p) => `<span class="tk-str">"${esc(p)}"</span>`).join(', ') : `<span class="tk-cm">/* optional */</span>`;
+        const descPreview = (descEl.value.trim() || '...').replace(/\n/g, ' ').slice(0, 72);
+
+        const lines = [
+          `<span class="tk-cm">// OPAREEX BRIEF COMPILER · ${receiptCode}</span>`,
+          `<span class="tk-kw">const</span> <span class="tk-key">dispatchPayload</span> = {`,
+          `  <span class="tk-key">services</span>: [${svcs}],`,
+          `  <span class="tk-key">platforms</span>: [${plats}],`,
+          `  <span class="tk-key">timeline</span>: <span class="tk-str">"${esc(selectedTimeline || 'PENDING')}"</span>,`,
+          `  <span class="tk-key">budget</span>: <span class="tk-str">"${esc(selectedBudget || 'FLEXIBLE')}"</span>,`,
+          `  <span class="tk-key">client</span>: {`,
+          `    <span class="tk-key">name</span>: <span class="tk-str">"${esc(nameEl.value.trim() || '')}"</span>,`,
+          `    <span class="tk-key">email</span>: <span class="tk-str">"${esc(emailEl.value.trim() || '')}"</span>,`,
+          `    <span class="tk-key">handle</span>: <span class="tk-str">"${esc(orgEl.value.trim() || '')}"</span>`,
+          `  },`,
+          `  <span class="tk-key">brief</span>: <span class="tk-str">"${esc(descPreview)}"</span>,`,
+          `  <span class="tk-key">readiness</span>: <span class="tk-num">${currentScore}%</span>`,
+          `};<span class="tk-cursor"></span>`
+        ];
+        ideGutter.innerHTML = lines.map((_, i) => i + 1).join('<br>');
+        ideCode.innerHTML = lines.join('\n');
+      }
+
+      function burstFromEvent(e) { if (window.spawnContactBurst && e && e.clientX) window.spawnContactBurst(e.clientX, e.clientY); }
 
       function updateApiNotice() {
         const notes = [];
-        platformBtns.forEach((b) => {
-          if (selectedPlatforms.has(b.dataset.val) && b.dataset.apiNote) {
-            notes.push(b.dataset.apiNote);
-          }
-        });
-        if (notes.length) {
-          apiNoticeText.textContent = notes.join(' ');
-          apiNotice.classList.add('open');
-        } else {
-          apiNotice.classList.remove('open');
-        }
+        platformBtns.forEach((b) => { if (selectedPlatforms.has(b.dataset.val) && b.dataset.apiNote) notes.push(b.dataset.apiNote); });
+        if (notes.length) { apiNoticeText.textContent = notes.join(' '); apiNotice.classList.add('open'); }
+        else apiNotice.classList.remove('open');
       }
 
       function renderSlots() {
         slotEls.forEach((slot, i) => {
           const val = selectedServices[i];
           const labelSpan = slot.querySelector('span:nth-child(2)');
-          if (val) {
-            slot.classList.add('filled');
-            labelSpan.textContent = val;
-            labelSpan.style.color = 'var(--ink)';
-            labelSpan.style.fontWeight = '600';
-          } else {
-            slot.classList.remove('filled');
-            labelSpan.textContent = i === 0 ? 'Select primary service' : 'Optional add-on';
-            labelSpan.style.color = 'var(--muted)';
-            labelSpan.style.fontWeight = '400';
-          }
+          if (val) { slot.classList.add('filled'); labelSpan.textContent = val; labelSpan.style.color = 'var(--ink)'; labelSpan.style.fontWeight = '600'; }
+          else { slot.classList.remove('filled'); labelSpan.textContent = i === 0 ? 'Select primary service' : 'Optional add-on'; labelSpan.style.color = 'var(--muted)'; labelSpan.style.fontWeight = '400'; }
         });
-        serviceBtns.forEach((b) => {
-          b.setAttribute('aria-pressed', String(selectedServices.includes(b.dataset.val)));
-        });
+        serviceBtns.forEach((b) => b.setAttribute('aria-pressed', String(selectedServices.includes(b.dataset.val))));
         syncBrief();
       }
 
       slotEls.forEach((slot, i) => {
         slot.querySelector('.slot-remove').addEventListener('click', (e) => {
           burstFromEvent(e);
-          if (selectedServices[i]) {
-            selectedServices.splice(i, 1);
-            renderSlots();
-          }
+          if (selectedServices[i]) { const rem = selectedServices.splice(i, 1)[0]; logCompiler(`removed module: ${rem}`); renderSlots(); }
         });
       });
 
       serviceBtns.forEach((btn) => {
         btn.addEventListener('click', (e) => {
-          burstFromEvent(e);
-          const val = btn.dataset.val;
-          const idx = selectedServices.indexOf(val);
-          if (idx > -1) selectedServices.splice(idx, 1);
-          else selectedServices.push(val);
+          burstFromEvent(e); isDispatched = false;
+          const val = btn.dataset.val, idx = selectedServices.indexOf(val);
+          if (idx > -1) { selectedServices.splice(idx, 1); logCompiler(`detached: ${val}`); }
+          else { selectedServices.push(val); logCompiler(`+linked module: ${val}`); }
           renderSlots();
         });
       });
 
       platformBtns.forEach((btn) => {
         btn.addEventListener('click', (e) => {
-          burstFromEvent(e);
+          burstFromEvent(e); isDispatched = false;
           const val = btn.dataset.val;
-          if (selectedPlatforms.has(val)) selectedPlatforms.delete(val);
-          else selectedPlatforms.add(val);
+          if (selectedPlatforms.has(val)) { selectedPlatforms.delete(val); logCompiler(`platform off: ${val}`); }
+          else { selectedPlatforms.add(val); logCompiler(`+api target: ${val}`); }
           btn.setAttribute('aria-pressed', String(selectedPlatforms.has(val)));
-          updateApiNotice();
-          syncBrief();
+          updateApiNotice(); syncBrief();
         });
       });
 
       timelineBtns.forEach((btn) => {
         btn.addEventListener('click', (e) => {
-          burstFromEvent(e);
+          burstFromEvent(e); isDispatched = false;
           selectedTimeline = btn.dataset.val;
           timelineBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-          syncBrief();
+          logCompiler(`timeline set -> ${selectedTimeline}`); syncBrief();
         });
       });
 
       budgetBtns.forEach((btn) => {
         btn.addEventListener('click', (e) => {
-          burstFromEvent(e);
+          burstFromEvent(e); isDispatched = false;
           selectedBudget = btn.dataset.val;
           budgetBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-          syncBrief();
+          logCompiler(`budget tier -> ${selectedBudget}`); syncBrief();
         });
       });
 
       function compileBrief() {
         return [
-          'OPAREEX PROJECT BRIEF',
-          '---------------------',
+          `OPAREEX STUDIO DISPATCH // ${receiptCode}`, `ISSUED: ${getBstTimestamp()}`,
+          '----------------------------------------',
           'Services: ' + (selectedServices.join(', ') || 'None selected'),
           'Platforms: ' + (Array.from(selectedPlatforms).join(', ') || 'Not specified'),
           'Timeline: ' + (selectedTimeline || 'Not specified'),
           'Budget: ' + (selectedBudget || 'Not specified'),
-          'Name: ' + (nameEl.value.trim() || '-'),
-          'Email: ' + (emailEl.value.trim() || '-'),
-          'Handle/Brand: ' + (orgEl.value.trim() || '-'),
-          'Link: ' + (linkEl.value.trim() || '-'),
-          '',
-          'Description:',
-          descEl.value.trim() || '-'
+          'Client: ' + (nameEl.value.trim() || '-'), 'Email: ' + (emailEl.value.trim() || '-'),
+          'Org/Handle: ' + (orgEl.value.trim() || '-'), 'URL: ' + (linkEl.value.trim() || '-'),
+          '', 'Description:', descEl.value.trim() || '-'
         ].join('\n');
       }
 
@@ -861,53 +966,232 @@
         if (nameEl.value.trim().length > 1) score += 15;
         if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) score += 20;
         if (descEl.value.trim().length >= 10) score += 20;
+        currentScore = score;
 
-        meterPct.textContent = `${score}%`;
-        meterFill.style.width = `${score}%`;
+        meterPct.textContent = `${score}%`; meterFill.style.width = `${score}%`;
+        oledScore.textContent = `${score}% ARMED`;
 
-        if (score < 25) meterHint.textContent = 'Step 1: Pick at least one service to unlock scope.';
+        if (score < 25) meterHint.textContent = 'Step 1: Pick at least one service to compile scope.';
         else if (score < 45) meterHint.textContent = 'Step 2: Choose your desired timeline.';
-        else if (score < 80) meterHint.textContent = 'Step 3: Add your name and valid email.';
-        else if (score < 100) meterHint.textContent = 'Almost ready: Add a short project description (10+ chars).';
-        else meterHint.textContent = 'Brief 100% ready for builder transmission!';
+        else if (score < 80) meterHint.textContent = 'Step 3: Add your full name and valid email.';
+        else if (score < 100) meterHint.textContent = 'Almost ready: Add project description (10+ chars).';
+        else meterHint.textContent = '100% Compiled! Click Print, Copy, or Download to fire the thermal slip.';
+      }
+
+      function syncReceiptDOM() {
+        rcptTimeEl.textContent = getBstTimestamp();
+        rcptServicesEl.innerHTML = selectedServices.length
+          ? selectedServices.map((srv, idx) => `<div class="rcpt-item"><span>${String(idx + 1).padStart(2, '0')}</span><span>${esc(srv)}</span><span>[OK]</span></div>`).join('')
+          : '<div class="rcpt-item"><span>01</span><span>Awaiting selection...</span><span>--</span></div>';
+        rcptPlatformsEl.textContent = Array.from(selectedPlatforms).join(', ') || 'NOT SPECIFIED';
+        rcptTimelineEl.textContent = selectedTimeline || 'NOT SPECIFIED';
+        rcptBudgetEl.textContent = selectedBudget || 'NOT SPECIFIED';
+        rcptNameEl.textContent = nameEl.value.trim() || '-';
+        rcptEmailEl.textContent = emailEl.value.trim() || '-';
+        rcptOrgEl.textContent = orgEl.value.trim() || '-';
+        rcptDescEl.textContent = descEl.value.trim() || 'Project scope drafted via Opareex Studio.';
+
+        if (isDispatched) { rcptStampEl.textContent = 'DISPATCHED // <24H TRIAGE'; rcptStampEl.classList.add('dispatched'); }
+        else { rcptStampEl.textContent = 'VERIFIED // READY'; rcptStampEl.classList.remove('dispatched'); }
       }
 
       function syncBrief() {
-        hServices.value = selectedServices.join(', ');
-        hPlatforms.value = Array.from(selectedPlatforms).join(', ');
-        hTimeline.value = selectedTimeline;
-        hBudget.value = selectedBudget;
         const text = compileBrief();
-        blueprintOut.textContent = text;
-        mailtoBtn.href = `mailto:opareexinfo@gmail.com?subject=${encodeURIComponent('Opareex Project Inquiry')}&body=${encodeURIComponent(text)}`;
+        const mailUrl = `mailto:opareexinfo@gmail.com?subject=${encodeURIComponent('Opareex Project Dispatch ' + receiptCode)}&body=${encodeURIComponent(text)}`;
+        mailtoBtn.href = mailUrl;
+        btnTheaterMail.href = mailUrl;
         updateCompleteness();
+        renderLiveCodeCompiler();
+        syncReceiptDOM();
       }
 
-      [nameEl, emailEl, orgEl, linkEl, descEl].forEach((el) => el.addEventListener('input', syncBrief));
+      [nameEl, emailEl, orgEl, linkEl, descEl].forEach((el) => {
+        el.addEventListener('input', () => {
+          isDispatched = false;
+          logCompiler(`updating client.${el.name || 'field'}...`);
+          syncBrief();
+        });
+      });
 
       const qService = new URLSearchParams(window.location.search).get('service');
       if (qService) {
         serviceBtns.forEach((b) => {
-          if (b.dataset.val.toLowerCase() === qService.toLowerCase() && !selectedServices.includes(b.dataset.val)) {
-            selectedServices.push(b.dataset.val);
-          }
+          if (b.dataset.val.toLowerCase() === qService.toLowerCase() && !selectedServices.includes(b.dataset.val)) selectedServices.push(b.dataset.val);
         });
         renderSlots();
       }
 
-      function showStatus(msg, ok) {
-        statusEl.textContent = msg;
-        statusEl.className = 'status-banner show ' + (ok ? 'ok' : 'err');
+      function wrapLines(ctx, text, maxW) {
+        const words = String(text || '-').split(/\s+/), lines = [];
+        let cur = '';
+        for (const w of words) {
+          const test = cur ? cur + ' ' + w : w;
+          if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = w; } else cur = test;
+        }
+        if (cur) lines.push(cur);
+        return lines.length ? lines : ['-'];
       }
+
+      function downloadThermalSlipPng() {
+        const W = 840, padX = 56, innerW = W - padX * 2;
+        const mCtx = document.createElement('canvas').getContext('2d');
+        mCtx.font = '500 19px "JetBrains Mono", "DM Mono", monospace';
+        const descLines = wrapLines(mCtx, descEl.value.trim() || 'Project scope drafted via Opareex Studio Dispatch Terminal.', innerW - 28);
+        const srvList = selectedServices.length ? selectedServices : ['Awaiting primary service'];
+        const H = 840 + srvList.length * 36 + descLines.length * 28 + 180;
+
+        const c = document.createElement('canvas'); c.width = W; c.height = H;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#07080a'; ctx.fillRect(0, 0, W, H);
+
+        const paperL = 28, paperR = W - 28, paperT = 28, paperB = H - 28;
+        ctx.fillStyle = '#f5f2e6';
+        ctx.beginPath(); ctx.moveTo(paperL, paperT + 12);
+        for (let x = paperL; x < paperR; x += 18) { ctx.lineTo(x + 9, paperT); ctx.lineTo(Math.min(x + 18, paperR), paperT + 12); }
+        ctx.lineTo(paperR, paperB - 12);
+        for (let x = paperR; x > paperL; x -= 18) { ctx.lineTo(x - 9, paperB); ctx.lineTo(Math.max(x - 18, paperL), paperB - 12); }
+        ctx.closePath(); ctx.fill();
+
+        ctx.fillStyle = 'rgba(0,0,0,0.018)';
+        for (let sy = paperT + 16; sy < paperB - 16; sy += 6) ctx.fillRect(paperL, sy, paperR - paperL, 2);
+
+        let y = 92;
+        if (cachedBrandLogoImg) {
+          ctx.save(); ctx.filter = 'brightness(0) contrast(1.4)';
+          ctx.drawImage(cachedBrandLogoImg, W / 2 - 178, y - 34, 42, 42); ctx.restore();
+        }
+        ctx.fillStyle = '#090b0e'; ctx.textAlign = 'center'; ctx.font = '900 34px "Archivo Black", sans-serif';
+        ctx.fillText('OPAREEX STUDIO', cachedBrandLogoImg ? W / 2 + 24 : W / 2, y);
+        y += 30; ctx.fillStyle = '#464b54'; ctx.font = '600 16px "JetBrains Mono", monospace';
+        ctx.fillText('CREATIVE · WEB · AI AUTOMATION', W / 2, y);
+        y += 24; ctx.fillText('OPAREEXINFO@GMAIL.COM  |  @OPAREEX', W / 2, y);
+
+        y += 24; ctx.fillStyle = '#121418'; ctx.fillRect(padX, y, innerW, 38);
+        ctx.fillStyle = '#f5f2e6'; ctx.font = '800 19px "JetBrains Mono", monospace';
+        ctx.fillText('PROJECT DISPATCH MANIFEST // OPX-T90X', W / 2, y + 25);
+
+        function drawDash(py) { ctx.save(); ctx.strokeStyle = 'rgba(18, 20, 24, 0.38)'; ctx.lineWidth = 2; ctx.setLineDash([8, 6]); ctx.beginPath(); ctx.moveTo(padX, py); ctx.lineTo(W - padX, py); ctx.stroke(); ctx.restore(); }
+        function drawRow(label, val, py) {
+          ctx.textAlign = 'left'; ctx.fillStyle = '#4f5460'; ctx.font = '600 18px "JetBrains Mono", monospace'; ctx.fillText(label, padX, py);
+          ctx.textAlign = 'right'; ctx.fillStyle = '#0b0d10'; ctx.font = '700 18px "JetBrains Mono", monospace';
+          const v = String(val || '-'); ctx.fillText(v.length > 34 ? v.slice(0, 32) + '..' : v, W - padX, py);
+        }
+
+        y += 72; drawRow('TERMINAL', 'OPX-T90X // DIRECT', y); y += 30; drawRow('TXN REF', receiptCode, y); y += 30;
+        drawRow('ISSUED (BST)', getBstTimestamp(), y); y += 22;
+        ctx.fillStyle = '#121418'; ctx.fillRect(padX, y, innerW, 3); ctx.fillRect(padX, y + 6, innerW, 1.5);
+
+        y += 38; ctx.textAlign = 'left'; ctx.fillStyle = '#121418'; ctx.font = '800 17px "JetBrains Mono", monospace';
+        ctx.fillText('NO   SCOPE / DISCIPLINE', padX, y); ctx.textAlign = 'right'; ctx.fillText('STAT', W - padX, y);
+        y += 12; ctx.fillRect(padX, y, innerW, 2); y += 30;
+        srvList.forEach((srv, idx) => { drawRow(`${String(idx + 1).padStart(2, '0')}   ${srv}`, selectedServices.length ? '[OK]' : '--', y); y += 34; });
+
+        drawDash(y); y += 34;
+        drawRow('PLATFORMS', Array.from(selectedPlatforms).join(', ') || 'NOT SPECIFIED', y); y += 30;
+        drawRow('TIMELINE', selectedTimeline || 'NOT SPECIFIED', y); y += 30;
+        drawRow('EST. BUDGET', selectedBudget || 'NOT SPECIFIED', y); y += 24;
+        drawDash(y); y += 34;
+        drawRow('CLIENT', nameEl.value.trim() || '-', y); y += 30;
+        drawRow('EMAIL', emailEl.value.trim() || '-', y); y += 30;
+        drawRow('ORG/HANDLE', orgEl.value.trim() || '-', y); y += 34;
+
+        const boxH = descLines.length * 28 + 26;
+        ctx.fillStyle = 'rgba(18, 20, 24, 0.06)'; ctx.fillRect(padX, y, innerW, boxH);
+        ctx.fillStyle = '#121418'; ctx.fillRect(padX, y, 5, boxH);
+        ctx.textAlign = 'left'; ctx.font = '500 18px "JetBrains Mono", monospace';
+        descLines.forEach((ln, idx) => ctx.fillText(ln, padX + 18, y + 32 + idx * 28));
+        y += boxH + 34;
+
+        const qrSize = 114, qrX = padX, qrY = y;
+        ctx.strokeStyle = '#121418'; ctx.lineWidth = 3; ctx.strokeRect(qrX, qrY, qrSize, qrSize);
+        const cell = (qrSize - 16) / 9;
+        for (let r = 0; r < 9; r++) for (let col = 0; col < 9; col++) if (qrMatrix[r * 9 + col]) {
+          ctx.fillStyle = '#121418'; ctx.fillRect(qrX + 8 + col * cell, qrY + 8 + r * cell, cell - 1, cell - 1);
+        }
+
+        const stampTxt = isDispatched ? 'DISPATCHED // <24H TRIAGE' : 'VERIFIED // READY';
+        ctx.save(); ctx.translate(W - padX - 210, qrY + 52); ctx.rotate(-0.03);
+        ctx.strokeStyle = isDispatched ? '#1f5c00' : '#121418'; ctx.lineWidth = 3.5; ctx.strokeRect(-195, -24, 390, 46);
+        ctx.fillStyle = isDispatched ? '#1f5c00' : '#121418'; ctx.textAlign = 'center'; ctx.font = '800 19px "JetBrains Mono", monospace';
+        ctx.fillText(stampTxt, 0, 6); ctx.restore();
+        ctx.fillStyle = '#4f5460'; ctx.textAlign = 'center'; ctx.font = '600 14px "JetBrains Mono", monospace';
+        ctx.fillText('100% CODE IP · 14-DAY DEFECT SUPPORT', W - padX - 210, qrY + 106);
+        y += qrSize + 44;
+
+        let bx = (W - 460) / 2;
+        barcodeBars.forEach((bw, i) => {
+          const barW = bw * 4.1;
+          if (i % 2 === 0) { ctx.fillStyle = '#121418'; ctx.fillRect(bx, y, barW, 54); }
+          bx += barW + 2.5;
+        });
+        y += 80; ctx.fillStyle = '#464b54'; ctx.textAlign = 'center'; ctx.font = '600 15px "JetBrains Mono", monospace';
+        ctx.fillText(`* ${receiptCode} // OPAREEX STUDIO DISPATCH *`, W / 2, y);
+
+        const a = document.createElement('a'); a.download = `Opareex-Dispatch-${receiptCode}.png`; a.href = c.toDataURL('image/png'); a.click();
+      }
+
+      // CINEMATIC ON-DEMAND PRINTER MACHINE SEQUENCE
+      let printTimer1 = null, printTimer2 = null;
+      function launchPrinterTheater(autoDownloadPng) {
+        syncBrief();
+        clearTimeout(printTimer1); clearTimeout(printTimer2);
+
+        theater.classList.add('open');
+        theaterActions.classList.remove('ready');
+        rcptStampEl.classList.remove('slam');
+        receiptPaper.classList.remove('feeding', 'ejected');
+        printerLed.classList.add('printing');
+        heatBeam.classList.add('active');
+        printerStatus.textContent = 'HEATING THERMAL HEAD...';
+
+        // Reset paper inside machine before feeding out
+        void receiptPaper.offsetWidth;
+
+        printTimer1 = setTimeout(() => {
+          printerStatus.textContent = 'PRINTING MANIFEST...';
+          receiptPaper.classList.add('feeding');
+          playThermalSound();
+        }, 220);
+
+        printTimer2 = setTimeout(() => {
+          heatBeam.classList.remove('active');
+          printerLed.classList.remove('printing');
+          printerStatus.textContent = isDispatched ? 'DISPATCHED · CUT OK' : 'PRINTED · READY';
+          receiptPaper.classList.remove('feeding');
+          receiptPaper.classList.add('ejected');
+          rcptStampEl.classList.add('slam');
+          theaterActions.classList.add('ready');
+          if (autoDownloadPng) downloadThermalSlipPng();
+        }, 1720);
+      }
+
+      function closePrinterTheater() {
+        clearTimeout(printTimer1); clearTimeout(printTimer2);
+        heatBeam.classList.remove('active');
+        printerLed.classList.remove('printing');
+        theater.classList.remove('open');
+      }
+
+      btnCloseTheater.addEventListener('click', closePrinterTheater);
+      theater.addEventListener('click', (e) => { if (e.target === theater) closePrinterTheater(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && theater.classList.contains('open')) closePrinterTheater(); });
+
+      btnPrintTrigger.addEventListener('click', (e) => { burstFromEvent(e); launchPrinterTheater(false); });
+      btnDownloadTrigger.addEventListener('click', (e) => { burstFromEvent(e); launchPrinterTheater(true); });
+      btnTheaterReprint.addEventListener('click', () => launchPrinterTheater(false));
+      btnTheaterDownload.addEventListener('click', () => downloadThermalSlipPng());
+
+      function showStatus(msg, ok) { statusEl.textContent = msg; statusEl.className = 'status-banner show ' + (ok ? 'ok' : 'err'); }
 
       copyBtn.addEventListener('click', (e) => {
         burstFromEvent(e);
-        if (!navigator.clipboard) { showStatus('Clipboard unavailable. Please use "Open Email App".', false); return; }
-        navigator.clipboard.writeText(compileBrief()).then(() => {
-          const prev = copyBtn.textContent;
-          copyBtn.textContent = 'Copied!';
-          setTimeout(() => { copyBtn.textContent = prev; }, 1800);
-        });
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(compileBrief()).then(() => {
+            const prev = copyBtn.textContent; copyBtn.textContent = 'Copied!';
+            setTimeout(() => { copyBtn.textContent = prev; }, 1800);
+          }).catch(() => {});
+        }
+        launchPrinterTheater(false);
       });
 
       if (copyEmailBtn) {
@@ -915,8 +1199,7 @@
           burstFromEvent(e);
           if (!navigator.clipboard) return;
           navigator.clipboard.writeText('opareexinfo@gmail.com').then(() => {
-            copyEmailBtn.textContent = 'Copied!';
-            setTimeout(() => { copyEmailBtn.textContent = 'Copy'; }, 1800);
+            copyEmailBtn.textContent = 'Copied!'; setTimeout(() => { copyEmailBtn.textContent = 'Copy'; }, 1800);
           });
         });
       }
@@ -931,34 +1214,14 @@
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) { showStatus('Please enter a valid email address.', false); emailEl.focus(); return; }
         if (descEl.value.trim().length < 10) { showStatus('Please describe your project (at least 10 characters).', false); descEl.focus(); return; }
 
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Transmitting...';
+        submitBtn.disabled = true; submitBtn.textContent = 'Firing Thermal Printer...';
+        isDispatched = true;
+        logCompiler(`DISPATCH CONFIRMED -> ${receiptCode}`);
+        try { if (navigator.clipboard) await navigator.clipboard.writeText(compileBrief()).catch(() => {}); } catch {}
 
-        try {
-          const res = await fetch('/', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams(new FormData(form)).toString()
-          });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          showStatus('Brief received! Opareex will respond within 24 hours.', true);
-          form.reset();
-          selectedServices.length = 0;
-          selectedPlatforms.clear();
-          selectedTimeline = '';
-          selectedBudget = '';
-          [...platformBtns, ...timelineBtns, ...budgetBtns].forEach((b) => b.setAttribute('aria-pressed', 'false'));
-          updateApiNotice();
-          renderSlots();
-        } catch (err) {
-          showStatus(
-            'Direct static POST endpoint is not active on this host (' + err.message + '). Please click "Open Email App" (opareexinfo@gmail.com) or "Copy Brief Text" — your entire compiled brief is ready.',
-            false
-          );
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Transmit Project Brief →';
-        }
+        launchPrinterTheater(false);
+        showStatus(`Ticket ${receiptCode} compiled & printed! Download your PNG receipt slip or click "Send via Email App" to transmit directly.`, true);
+        submitBtn.disabled = false; submitBtn.textContent = 'Print & Dispatch Brief →';
       });
 
       renderSlots();
