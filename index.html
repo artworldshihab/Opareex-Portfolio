@@ -29,24 +29,9 @@
   </script>
 
   <style>
-    @font-face {
-      font-family: "Geist";
-      src: url("https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2") format("woff2");
-      font-weight: 100 900;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "Geist Mono";
-      src: url("https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrcdmg.woff2") format("woff2");
-      font-weight: 100 900;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "Instrument Serif";
-      src: url("https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjg.woff2") format("woff2");
-      font-weight: 400;
-      font-display: swap;
-    }
+    @font-face { font-family: "Geist"; src: url("https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: "Geist Mono"; src: url("https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrcdmg.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: "Instrument Serif"; src: url("https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjg.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
     :root {
       --color-night: #0f110d;
@@ -54,71 +39,28 @@
       --color-dots: #c9d4b8;
       --color-tech: #7fa8a3;
       --color-muted: #7f8a6a;
-      --color-surface: #fff;
-      --color-ink: #111;
-      --color-line: #1111111a;
     }
 
-    /* FULL-SCREEN FIXED NIGHT VALLEY + OCTOPUS BACKGROUND STAGE */
     .bg-master-stage {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
+      position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0;
+      pointer-events: none; overflow: hidden;
       background: radial-gradient(circle at 50% 35%, #12180c 0%, #060709 78%);
     }
-    .hero-3d-stage {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 1;
-      pointer-events: none;
-    }
-    #fx-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      display: block;
-      z-index: 2;
-      pointer-events: none;
-    }
+    .hero-3d-stage, #fx-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; display: block; }
+    .hero-3d-stage { z-index: 1; }
+    #fx-canvas { z-index: 2; }
     .hero-scrim {
-      position: fixed;
-      inset: 0;
-      z-index: 3;
-      pointer-events: none;
+      position: fixed; inset: 0; z-index: 3; pointer-events: none;
       background: radial-gradient(circle at 60% 45%, transparent 25%, rgba(6, 7, 9, 0.58) 100%);
     }
 
-    main, .site-footer {
-      position: relative;
-      z-index: 4;
-    }
+    main, .site-footer { position: relative; z-index: 4; }
 
-    .hero-wrap {
-      position: relative;
-      min-height: 100svh;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      z-index: 4;
-    }
+    .hero-wrap { position: relative; min-height: 100svh; overflow: hidden; display: flex; align-items: center; z-index: 4; }
     .hero-inner {
-      position: relative;
-      z-index: 4;
-      max-width: 1340px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 104px var(--pad) 76px;
-      display: grid;
-      grid-template-columns: 1.04fr 1fr;
-      align-items: center;
-      gap: clamp(20px, 3.5vw, 48px);
+      position: relative; z-index: 4; max-width: 1340px; width: 100%; margin: 0 auto;
+      padding: 104px var(--pad) 76px; display: grid; grid-template-columns: 1.04fr 1fr;
+      align-items: center; gap: clamp(20px, 3.5vw, 48px);
     }
     .hero-copy { max-width: 620px; position: relative; z-index: 5; }
     .hero-title { font-size: clamp(44px, 5.8vw, 88px); line-height: 0.92; margin: 18px 0 22px; }
@@ -127,224 +69,121 @@
     .hero-lead { font-size: clamp(16px, 1.3vw, 19px); color: var(--muted); max-width: 52ch; margin: 0 0 28px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 
-    /* 66,000-DOT WEBGL BUST SHOWCASE */
+    /* 66,000-DOT WEBGL SCULPTURE SHOWCASE */
     .noa-showcase {
-      position: relative;
-      width: 100%;
-      height: clamp(440px, 68svh, 640px);
-      border-radius: 28px;
-      overflow: hidden;
+      position: relative; width: 100%; height: clamp(440px, 68svh, 640px);
+      border-radius: 28px; overflow: hidden; contain: layout style paint;
       background: radial-gradient(circle at 50% 50%, rgba(15, 17, 13, 0.92) 0%, rgba(15, 17, 13, 0.65) 68%, rgba(7, 8, 10, 0.15) 100%);
       border: 1px solid rgba(201, 212, 184, 0.18);
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
-      touch-action: none;
-      color: var(--color-paper);
-      cursor: crosshair;
-      user-select: none;
+      touch-action: none; color: var(--color-paper); cursor: crosshair; user-select: none;
     }
     .noa-showcase[data-phase="ready"] { cursor: none; }
     .noa-showcase::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 4;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 0 0 0 -0.6'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
-      filter: invert(1);
-      opacity: 0.05;
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 0 0 0 -0.6'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+      filter: invert(1); opacity: 0.045;
     }
-    .noa-stage {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-    }
-    .noa-stage canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    .noa-stage { position: absolute; inset: 0; z-index: 1; }
+    .noa-stage canvas { width: 100%; height: 100%; display: block; }
     .noa-loader {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      display: grid;
-      place-items: center;
-      pointer-events: none;
-      opacity: 1;
-      transition: opacity 0.5s ease 0.15s;
+      position: absolute; inset: 0; z-index: 3; display: grid; place-items: center;
+      pointer-events: none; opacity: 1; transition: opacity 0.5s ease 0.15s;
     }
     .noa-showcase[data-phase="ready"] .noa-loader { opacity: 0; }
-    .noa-ring {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 220px;
-      height: 220px;
-      transform: translate(-50%, -50%);
-      overflow: visible;
-    }
-    .noa-ring circle {
-      fill: color-mix(in srgb, var(--color-paper) 18%, transparent);
-      transition: fill 0.25s ease, r 0.25s ease;
-    }
-    .noa-ring circle[data-on="1"] {
-      fill: var(--color-paper);
-      r: 2.2;
-    }
+    .noa-ring { position: absolute; top: 50%; left: 50%; width: 220px; height: 220px; transform: translate(-50%, -50%); overflow: visible; }
+    .noa-ring circle { fill: color-mix(in srgb, var(--color-paper) 18%, transparent); transition: fill 0.25s ease, r 0.25s ease; }
+    .noa-ring circle[data-on="1"] { fill: var(--color-paper); r: 2.2; }
     .noa-counter {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -60%);
-      font-family: "Geist Mono", "DM Mono", monospace;
-      font-size: 34px;
-      letter-spacing: 0.02em;
-      font-variant-numeric: tabular-nums;
-      color: var(--color-paper);
-      text-align: center;
-      white-space: nowrap;
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -60%);
+      font-family: "Geist Mono", "DM Mono", monospace; font-size: 34px; letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums; color: var(--color-paper); text-align: center; white-space: nowrap;
     }
-    .noa-counter.is-err {
-      font-size: 16px;
-      transform: translate(-50%, -80%);
-    }
+    .noa-counter.is-err { font-size: 16px; transform: translate(-50%, -80%); }
     .noa-label {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, 26px);
-      font-family: "Geist Mono", "DM Mono", monospace;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      opacity: 0.5;
-      color: var(--color-paper);
-      white-space: nowrap;
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, 26px);
+      font-family: "Geist Mono", "DM Mono", monospace; font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.12em; opacity: 0.5; color: var(--color-paper); white-space: nowrap;
     }
     .noa-hint {
-      position: absolute;
-      bottom: 18px;
-      left: 50%;
-      z-index: 5;
-      margin: 0;
-      font-family: "Geist Mono", "DM Mono", monospace;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      white-space: nowrap;
-      color: var(--color-paper);
-      opacity: 0;
+      position: absolute; bottom: 18px; left: 50%; z-index: 5; margin: 0;
+      font-family: "Geist Mono", "DM Mono", monospace; font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.12em; white-space: nowrap; color: var(--color-paper); opacity: 0;
       transform: translate(-50%, 10px);
       transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.5s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
       pointer-events: none;
     }
-    .noa-showcase[data-phase="ready"] .noa-hint {
-      opacity: 0.45;
-      transform: translate(-50%, 0);
-    }
+    .noa-showcase[data-phase="ready"] .noa-hint { opacity: 0.45; transform: translate(-50%, 0); }
     .noa-tag-left, .noa-tag-right {
-      position: absolute;
-      top: 18px;
-      z-index: 5;
-      font-family: "Geist Mono", "DM Mono", monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      opacity: 0;
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
+      position: absolute; top: 18px; z-index: 5; font-family: "Geist Mono", "DM Mono", monospace;
+      font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none;
     }
     .noa-tag-left { left: 20px; color: var(--color-paper); }
     .noa-tag-right { right: 20px; color: var(--color-muted); transition-delay: 0.12s; }
-    .noa-showcase[data-phase="ready"] .noa-tag-left { opacity: 0.85; }
+    .noa-showcase[data-phase="ready"] .noa-tag-left,
     .noa-showcase[data-phase="ready"] .noa-tag-right { opacity: 0.85; }
 
-    @media (prefers-reduced-motion: reduce) {
-      .noa-loader, .noa-hint, .noa-tag-left, .noa-tag-right { transition: none !important; }
-    }
-
     /* Marquee */
-    .marquee-bar { position: relative; z-index: 4; overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 14px 0; background: rgba(7,8,10,0.82); backdrop-filter: blur(8px); }
+    .marquee-bar { position: relative; z-index: 4; overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 14px 0; background: #08090c; }
     .marquee-track { display: flex; width: max-content; gap: 40px; animation: marquee 28s linear infinite; will-change: transform; }
     .marquee-bar:hover .marquee-track { animation-play-state: paused; }
     .marquee-track span { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; display: inline-flex; gap: 18px; align-items: center; }
     .marquee-track span::after { content: "◆"; color: var(--lime); font-size: 9px; }
     @keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
 
-    /* REAL MOTION CARDS */
+    /* 240HZ MOTION CARDS (NO BACKDROP-FILTER + ZERO CSS TRANSFORM FIGHT) */
     .motion-card {
-      position: relative;
-      overflow: hidden;
-      background: rgba(17, 19, 24, 0.86);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      transition: transform 0.35s var(--ease), border-color 0.28s ease, box-shadow 0.35s var(--ease);
+      position: relative; overflow: hidden; background: rgba(15, 17, 22, 0.94);
+      border: 1px solid var(--border); border-radius: 22px;
+      transition: border-color 0.22s ease, box-shadow 0.28s ease;
       will-change: transform;
     }
+    .motion-card.is-resetting { transition: transform 0.35s var(--ease), border-color 0.22s ease, box-shadow 0.28s ease; }
     .motion-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(320px circle at var(--mx, -500px) var(--my, -500px), rgba(201, 243, 0, 0.15), transparent 70%);
-      opacity: 0;
-      transition: opacity 0.3s ease;
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(300px circle at var(--mx, -500px) var(--my, -500px), rgba(201, 243, 0, 0.13), transparent 70%);
+      opacity: 0; transition: opacity 0.25s ease;
     }
     .motion-card:hover::before { opacity: 1; }
-    .motion-card:hover {
-      border-color: var(--lime-border);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 28px rgba(201, 243, 0, 0.1);
-    }
+    .motion-card:hover { border-color: var(--lime-border); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 24px rgba(201, 243, 0, 0.08); }
 
     .reel-showcase-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; margin-top: 24px; }
     .reel-category-card { padding: 26px; display: flex; flex-direction: column; gap: 16px; }
     .reel-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .reel-thumb { aspect-ratio: 9 / 14; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #090b0e; position: relative; }
-    .reel-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
-    .reel-category-card:hover .reel-thumb img { transform: scale(1.06); }
+    .reel-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s var(--ease); }
+    .reel-category-card:hover .reel-thumb img { transform: scale(1.05); }
     .reel-scanline {
       position: absolute; left: 0; right: 0; height: 2px;
       background: linear-gradient(90deg, transparent, var(--lime), transparent);
-      box-shadow: 0 0 12px var(--lime);
-      animation: scanSweep 3.2s linear infinite;
-      opacity: 0.7; pointer-events: none;
+      box-shadow: 0 0 12px var(--lime); animation: scanSweep 3.2s linear infinite; opacity: 0.7; pointer-events: none;
     }
-    @keyframes scanSweep { 0% { top: -5%; } 100% { top: 105%; } }
+    @keyframes scanSweep { 0% { transform: translateY(0); } 100% { transform: translateY(340px); } }
     .eq-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 14px; }
-    .eq-bars i { width: 3px; background: var(--lime); border-radius: 2px; animation: eqPulse 0.9s ease-in-out infinite alternate; }
+    .eq-bars i { width: 3px; height: 14px; background: var(--lime); border-radius: 2px; transform-origin: bottom; animation: eqPulse 0.85s ease-in-out infinite alternate; }
     .eq-bars i:nth-child(2) { animation-delay: 0.2s; }
     .eq-bars i:nth-child(3) { animation-delay: 0.4s; }
     .eq-bars i:nth-child(4) { animation-delay: 0.15s; }
-    @keyframes eqPulse { from { height: 3px; } to { height: 14px; } }
+    @keyframes eqPulse { from { transform: scaleY(0.22); } to { transform: scaleY(1); } }
     .reel-tag { position: absolute; left: 8px; bottom: 8px; padding: 3px 9px; border-radius: 999px; background: rgba(7,8,10,0.88); border: 1px solid var(--lime-border); font-family: 'DM Mono', monospace; font-size: 9.5px; color: var(--lime); }
 
     .char-manifesto { font-size: clamp(22px, 3vw, 44px); line-height: 1.28; font-weight: 500; letter-spacing: -0.02em; max-width: 28ch; margin: 0 auto; text-align: center; }
     .char-manifesto span { opacity: 0.2; transition: opacity 0.12s linear; }
-    .char-manifesto span.lit { opacity: 1; text-shadow: 0 0 14px rgba(201, 243, 0, 0.45); }
+    .char-manifesto span.lit { opacity: 1; }
 
     .stack-wrap { display: flex; flex-direction: column; gap: 32px; position: relative; padding-bottom: 20px; }
     .stack-card {
-      position: sticky;
-      top: calc(92px + var(--idx, 0) * 24px);
-      background: rgba(17, 19, 24, 0.94);
-      backdrop-filter: blur(14px);
-      border: 1.5px solid var(--border);
-      border-radius: 26px;
-      padding: clamp(22px, 3vw, 36px);
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 28px;
-      align-items: center;
-      box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.72);
-      transform-origin: center top;
-      will-change: transform, opacity;
-      transition: border-color 0.25s ease;
+      position: sticky; top: calc(92px + var(--idx, 0) * 24px);
+      background: #101318; border: 1.5px solid var(--border); border-radius: 26px;
+      padding: clamp(22px, 3vw, 36px); display: grid; grid-template-columns: 1fr 1.15fr;
+      gap: 28px; align-items: center; box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.72);
+      transform-origin: center top; will-change: transform; transition: border-color 0.25s ease;
     }
     .stack-card:hover { border-color: var(--lime-border); }
     .stack-img { border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid var(--border); background: #090b0f; }
     .stack-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
-    .stack-card:hover .stack-img img { transform: scale(1.05); }
+    .stack-card:hover .stack-img img { transform: scale(1.04); }
 
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
@@ -354,11 +193,10 @@
     .tile-top { display: flex; justify-content: space-between; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--lime); text-transform: uppercase; }
 
     .level-up-box {
-      background: linear-gradient(135deg, rgba(201, 243, 0, 0.12) 0%, rgba(13, 16, 22, 0.92) 65%);
-      backdrop-filter: blur(14px);
+      background: linear-gradient(135deg, #161d0c 0%, #0d1016 65%);
       border: 1.5px solid var(--lime-border); border-radius: 28px; padding: clamp(34px, 5vw, 64px);
       text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.8), 0 0 35px rgba(201, 243, 0, 0.15);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.8), 0 0 35px rgba(201, 243, 0, 0.14);
     }
 
     @media (max-width: 960px) {
@@ -369,9 +207,7 @@
       .reel-showcase-grid, .stack-card { grid-template-columns: 1fr; position: static; }
       .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 720px) {
-      .grid-3, .grid-4 { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 720px) { .grid-3, .grid-4 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -379,7 +215,6 @@
   <div class="op-cursor-dot" id="op-cursor-dot" aria-hidden="true"></div>
   <div class="op-cursor-ring" id="op-cursor-ring" aria-hidden="true"></div>
 
-  <!-- FULL-SCREEN FIXED NIGHT VALLEY + OCTOPUS TENTACLE WEB STAGE -->
   <div class="bg-master-stage" aria-hidden="true">
     <div class="hero-3d-stage" id="hero-3d-stage"></div>
     <canvas id="fx-canvas"></canvas>
@@ -417,7 +252,6 @@
   </div>
 
   <main>
-    <!-- 1. HERO SECTION -->
     <section class="hero-wrap">
       <div class="hero-inner">
         <div class="hero-copy">
@@ -436,7 +270,6 @@
           </div>
         </div>
 
-        <!-- 66,000-DOT WEBGL POINT CLOUD SCULPTURE -->
         <div class="noa-showcase" id="noa-showcase" data-phase="loading">
           <div class="noa-stage" id="noa-stage" aria-hidden="true"></div>
           <div class="noa-loader" role="progressbar" aria-label="Loading the dots" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="noa-loader">
@@ -451,7 +284,6 @@
       </div>
     </section>
 
-    <!-- MARQUEE -->
     <div class="marquee-bar" aria-label="Studio Disciplines">
       <div class="marquee-track">
         <span>AI &amp; Workflow Automation</span><span>Customer Support &amp; Message Management</span><span>Website &amp; Landing Page Development</span><span>Video Editing &amp; Content Repurposing</span><span>Social Media Design &amp; Content Support</span><span>Brand Collaboration Support</span><span>Custom AI-Powered Digital Solutions</span>
@@ -459,14 +291,11 @@
       </div>
     </div>
 
-    <!-- 2. VIDEO REEL SHOWCASE -->
     <section class="container section-pad">
       <div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:28px;">
         <div>
           <span class="op-badge"><span class="op-dot"></span>Video Reel Showcase</span>
-          <h2 class="disp" style="font-size:clamp(32px,3.8vw,56px);margin:14px 0 0;">
-            SPECIALIZED <span class="serif-italic" style="color:var(--lime);text-transform:none;">EDITING FORMATS</span>
-          </h2>
+          <h2 class="disp" style="font-size:clamp(32px,3.8vw,56px);margin:14px 0 0;">SPECIALIZED <span class="serif-italic" style="color:var(--lime);text-transform:none;">EDITING FORMATS</span></h2>
         </div>
         <a class="outline-pill" href="work.html#videos">View All Video Samples →</a>
       </div>
@@ -480,8 +309,8 @@
           <h3 class="disp" style="font-size:26px;margin:0;">Talking Head Mastercuts</h3>
           <p style="color:var(--muted);font-size:14.5px;margin:0;">Crisp jump-cut pacing, dynamic zooms, motion subtitles, and clean sound leveling built for watch-time.</p>
           <div class="reel-strip">
-            <div class="reel-thumb"><img crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115844_e3917370-94ca-4fde-b231-938c6630c739.png&w=600&q=80" alt="Talking Head" /><span class="reel-scanline"></span><span class="reel-tag">9:16 Pod / Talk</span></div>
-            <div class="reel-thumb"><img crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_9e7421de-5902-47f8-81a3-d02392c68fb0.png&w=600&q=80" alt="Creator Pacing" /><span class="reel-scanline"></span><span class="reel-tag">Creator Pacing</span></div>
+            <div class="reel-thumb"><img loading="lazy" crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115844_e3917370-94ca-4fde-b231-938c6630c739.png&w=600&q=80" alt="Talking Head" /><span class="reel-scanline"></span><span class="reel-tag">9:16 Pod / Talk</span></div>
+            <div class="reel-thumb"><img loading="lazy" crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_9e7421de-5902-47f8-81a3-d02392c68fb0.png&w=600&q=80" alt="Creator Pacing" /><span class="reel-scanline"></span><span class="reel-tag">Creator Pacing</span></div>
           </div>
         </div>
 
@@ -493,28 +322,24 @@
           <h3 class="disp" style="font-size:26px;margin:0;">Motion Graphics &amp; VFX</h3>
           <p style="color:var(--muted);font-size:14.5px;margin:0;">Kinetic typography, UI callouts, animated charts, and layered sound design for product explainers.</p>
           <div class="reel-strip">
-            <div class="reel-thumb"><img crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_bc9dcc9e-09cd-4e45-9072-8d19420c45ac.png&w=600&q=80" alt="Kinetic Type" /><span class="reel-scanline"></span><span class="reel-tag">Kinetic Typography</span></div>
-            <div class="reel-thumb"><img crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115844_68bb6bd9-4c0b-4fa9-b6ae-e521d48fabeb.png&w=600&q=80" alt="Explainer" /><span class="reel-scanline"></span><span class="reel-tag">Animated Explainer</span></div>
+            <div class="reel-thumb"><img loading="lazy" crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_bc9dcc9e-09cd-4e45-9072-8d19420c45ac.png&w=600&q=80" alt="Kinetic Type" /><span class="reel-scanline"></span><span class="reel-tag">Kinetic Typography</span></div>
+            <div class="reel-thumb"><img loading="lazy" crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115844_68bb6bd9-4c0b-4fa9-b6ae-e521d48fabeb.png&w=600&q=80" alt="Explainer" /><span class="reel-scanline"></span><span class="reel-tag">Animated Explainer</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. SCROLL REVEAL MANIFESTO -->
     <section class="container section-pad">
       <p class="char-manifesto" id="char-manifesto">
         We build sharp digital websites, intentional motion stories, and official-API AI workflows—direct with the makers, with complete code ownership and zero inflated promises.
       </p>
     </section>
 
-    <!-- 4. ALL 7 SERVICES OVERVIEW -->
     <section class="container section-pad" style="padding-top:10px;">
       <div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:32px;">
         <div>
           <span class="op-badge"><span class="op-dot"></span>07 Core Disciplines</span>
-          <h2 class="disp" style="font-size:clamp(32px,3.8vw,56px);margin:14px 0 0;">
-            WHAT WE <span class="serif-italic" style="color:var(--lime);text-transform:none;">BUILD &amp; AUTOMATE</span>
-          </h2>
+          <h2 class="disp" style="font-size:clamp(32px,3.8vw,56px);margin:14px 0 0;">WHAT WE <span class="serif-italic" style="color:var(--lime);text-transform:none;">BUILD &amp; AUTOMATE</span></h2>
         </div>
         <a class="outline-pill" href="services.html">Full Service Directory →</a>
       </div>
@@ -522,7 +347,7 @@
       <div class="grid-3">
         <a class="srv-tile motion-card reveal" href="services.html#suite-01"><div><div class="tile-top"><span>01 // Automation</span><span>n8n · Make</span></div><h3>AI &amp; Workflow Automation</h3><p>Webhook pipelines linking forms, CRMs, Notion, and scoped AI with error handling.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
         <a class="srv-tile motion-card reveal" href="services.html#suite-02"><div><div class="tile-top"><span>02 // Messaging</span><span>Official APIs</span></div><h3>Customer Support &amp; Messaging</h3><p>Grounded FAQ assistants built on official Web, WhatsApp, Instagram, and Discord APIs.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
-        <a class="srv-tile motion-card reveal" href="services.html#suite-03"><div><div class="tile-top"><span>03 // Web</span><span>HTML5 · Three.js</span></div><h3>Website &amp; Landing Pages</h3><p>Bespoke responsive websites engineered for clarity, 120fps motion, and SEO.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
+        <a class="srv-tile motion-card reveal" href="services.html#suite-03"><div><div class="tile-top"><span>03 // Web</span><span>HTML5 · Three.js</span></div><h3>Website &amp; Landing Pages</h3><p>Bespoke responsive websites engineered for clarity, 240fps motion, and SEO.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
         <a class="srv-tile motion-card reveal" href="services.html#suite-04"><div><div class="tile-top"><span>04 // Video</span><span>16:9 &amp; 9:16</span></div><h3>Video &amp; Content Repurposing</h3><p>YouTube mastercuts and repurposed Reels/Shorts with synced captions and clean mix.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
         <a class="srv-tile motion-card reveal" href="services.html#suite-05"><div><div class="tile-top"><span>05 // Design</span><span>Figma Kits</span></div><h3>Social Media Design</h3><p>Editorial carousels, thumbnails, and reusable Figma brand kits for cohesive feeds.</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
         <a class="srv-tile motion-card reveal" href="services.html#suite-06"><div><div class="tile-top"><span>06 // Partnerships</span><span>Media Kits</span></div><h3>Brand Collaboration Support</h3><p>Media kits, sponsor decks, and rate cards (design &amp; tooling only—no guaranteed deals).</p></div><span class="mono" style="font-size:12px;color:var(--lime)">Inspect →</span></a>
@@ -530,14 +355,11 @@
       </div>
     </section>
 
-    <!-- 5. STACKING CONCEPT CARDS -->
     <section class="container section-pad">
       <div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:34px;">
         <div>
           <span class="op-badge"><span class="op-dot"></span>Concept Demos &amp; Practice Projects</span>
-          <h2 class="disp" style="font-size:clamp(32px,3.8vw,56px);margin:14px 0 0;">
-            FEATURED <span class="serif-italic" style="color:var(--lime);text-transform:none;">CONCEPTS</span>
-          </h2>
+          <h2 class="disp" style="font-size:clamp(32px,3.8vw,56px);margin:14px 0 0;">FEATURED <span class="serif-italic" style="color:var(--lime);text-transform:none;">CONCEPTS</span></h2>
         </div>
         <a class="outline-pill" href="work.html">Open 3D Shelf &amp; Videos →</a>
       </div>
@@ -550,7 +372,7 @@
             <p style="color:var(--muted);margin:0 0 18px;">Grounded support assistant built around approved help docs with clean escalation to your human inbox.</p>
             <a class="outline-pill" href="work.html">Inspect Demo →</a>
           </div>
-          <div class="stack-img"><img crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_9e7421de-5902-47f8-81a3-d02392c68fb0.png&w=1100&q=85" alt="Boutique FAQ" /></div>
+          <div class="stack-img"><img loading="lazy" crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_9e7421de-5902-47f8-81a3-d02392c68fb0.png&w=1100&q=85" alt="Boutique FAQ" /></div>
         </article>
         <article class="stack-card" style="--idx:1;">
           <div>
@@ -559,12 +381,11 @@
             <p style="color:var(--muted);margin:0 0 18px;">Bold acid-lime and obsidian storefront concept pairing condensed typography with clean responsive UX.</p>
             <a class="outline-pill" href="work.html">Inspect Demo →</a>
           </div>
-          <div class="stack-img"><img crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_bc9dcc9e-09cd-4e45-9072-8d19420c45ac.png&w=1100&q=85" alt="Hex Studio" /></div>
+          <div class="stack-img"><img loading="lazy" crossorigin="anonymous" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_bc9dcc9e-09cd-4e45-9072-8d19420c45ac.png&w=1100&q=85" alt="Hex Studio" /></div>
         </article>
       </div>
     </section>
 
-    <!-- 6. WHY OPAREEX & 4-STEP PROCESS -->
     <section class="container section-pad" style="padding-top:10px;">
       <div class="glass-panel reveal">
         <span class="op-badge"><span class="op-dot"></span>Why Opareex &amp; Process</span>
@@ -584,16 +405,11 @@
       </div>
     </section>
 
-    <!-- 7. LEVEL UP YOUR CONTENT / DM NOW -->
     <section class="container section-pad" style="padding-top:0;">
       <div class="level-up-box reveal">
         <span class="op-badge"><span class="op-dot"></span>Ready for Collaboration</span>
-        <h2 class="disp" style="font-size:clamp(36px,5.2vw,74px);margin:0;">
-          LEVEL UP YOUR <span class="serif-italic" style="color:var(--lime);text-transform:none;">CONTENT</span>
-        </h2>
-        <p style="max-width:54ch;color:var(--muted);margin:0;font-size:16px;">
-          Send your project brief, raw footage, or web goals. We reply within 24 hours directly from our builders.
-        </p>
+        <h2 class="disp" style="font-size:clamp(36px,5.2vw,74px);margin:0;">LEVEL UP YOUR <span class="serif-italic" style="color:var(--lime);text-transform:none;">CONTENT</span></h2>
+        <p style="max-width:54ch;color:var(--muted);margin:0;font-size:16px;">Send your project brief, raw footage, or web goals. We reply within 24 hours directly from our builders.</p>
         <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:10px;">
           <a class="cta-pill" style="font-size:15.5px;padding:14px 32px;" href="contact.html">DM NOW / START PROJECT →</a>
           <a class="outline-pill" href="mailto:opareexinfo@gmail.com">opareexinfo@gmail.com</a>
@@ -617,32 +433,30 @@
 
   <script>
     (function () {
-      // 1. OCTOPUS TENTACLE + CONSTELLATION WEB BACKGROUND
+      // 1. ULTRA-FAST 240HZ OCTOPUS WEB (dpr=1 + pre-rendered glow stamp + 26 nodes)
       const cvs = document.getElementById('fx-canvas');
       if (cvs) {
-        const ctx = cvs.getContext('2d');
-        let w = window.innerWidth, h = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
-        function resize() {
-          w = window.innerWidth; h = window.innerHeight;
-          dpr = Math.min(window.devicePixelRatio || 1, 2);
-          cvs.width = Math.floor(w * dpr); cvs.height = Math.floor(h * dpr);
-        }
+        const ctx = cvs.getContext('2d', { alpha: true });
+        let w = window.innerWidth, h = window.innerHeight;
+        function resize() { w = window.innerWidth; h = window.innerHeight; cvs.width = w; cvs.height = h; }
         resize(); window.addEventListener('resize', resize, { passive: true });
 
-        const ptr = { x: w * 0.5, y: h * 0.5, sx: w * 0.5, sy: h * 0.5, active: false };
-        window.addEventListener('pointermove', (e) => {
-          ptr.x = e.clientX; ptr.y = e.clientY; ptr.active = true;
-        }, { passive: true });
+        const stamp = document.createElement('canvas');
+        stamp.width = 280; stamp.height = 280;
+        const sCtx = stamp.getContext('2d');
+        const g = sCtx.createRadialGradient(140, 140, 0, 140, 140, 140);
+        g.addColorStop(0, 'rgba(201, 243, 0, 0.14)');
+        g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        sCtx.fillStyle = g; sCtx.fillRect(0, 0, 280, 280);
 
-        const NODES = 68;
+        const ptr = { x: w * 0.5, y: h * 0.5, sx: w * 0.5, sy: h * 0.5, active: false };
+        window.addEventListener('pointermove', (e) => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.active = true; }, { passive: true });
+
+        const NODES = 26;
         const nodes = Array.from({ length: NODES }, () => ({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 26,
-          vy: (Math.random() - 0.5) * 26,
-          r: 1.4 + Math.random() * 2.2,
-          phase: Math.random() * Math.PI * 2,
-          lime: Math.random() > 0.3
+          x: Math.random() * w, y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 24, vy: (Math.random() - 0.5) * 24,
+          r: 1.5 + Math.random() * 1.8, phase: Math.random() * Math.PI * 2, lime: Math.random() > 0.35
         }));
 
         let last = performance.now();
@@ -654,130 +468,69 @@
 
           const tx = ptr.active ? ptr.x : w * 0.55 + Math.sin(tSec * 0.6) * w * 0.18;
           const ty = ptr.active ? ptr.y : h * 0.45 + Math.cos(tSec * 0.45) * h * 0.14;
-          ptr.sx += (tx - ptr.sx) * (1 - Math.exp(-14 * dt));
-          ptr.sy += (ty - ptr.sy) * (1 - Math.exp(-14 * dt));
+          const k = 1 - Math.exp(-16 * dt);
+          ptr.sx += (tx - ptr.sx) * k; ptr.sy += (ty - ptr.sy) * k;
 
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           ctx.clearRect(0, 0, w, h);
-
-          const accentHex = getComputedStyle(document.documentElement).getPropertyValue('--lime').trim() || '#c9f300';
-          const aura = ctx.createRadialGradient(ptr.sx, ptr.sy, 0, ptr.sx, ptr.sy, 260);
-          aura.addColorStop(0, accentHex + '22');
-          aura.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.fillStyle = aura;
-          ctx.fillRect(ptr.sx - 260, ptr.sy - 260, 520, 520);
+          ctx.drawImage(stamp, ptr.sx - 140, ptr.sy - 140);
 
           for (let i = 0; i < NODES; i++) {
             const n = nodes[i];
-            n.x += n.vx * dt;
-            n.y += n.vy * dt;
+            n.x += n.vx * dt; n.y += n.vy * dt;
             if (n.x < 0 || n.x > w) n.vx *= -1;
             if (n.y < 0 || n.y > h) n.vy *= -1;
-            n.x = Math.max(0, Math.min(w, n.x));
-            n.y = Math.max(0, Math.min(h, n.y));
-          }
+            const dx = n.x - ptr.sx, dy = n.y - ptr.sy, dist = Math.hypot(dx, dy);
 
-          const maxTentacleDist = 250;
-          const maxNodeLink = 125;
-
-          for (let i = 0; i < NODES; i++) {
-            const n = nodes[i];
-            const dx = n.x - ptr.sx;
-            const dy = n.y - ptr.sy;
-            const dist = Math.hypot(dx, dy);
-
-            if (dist < maxTentacleDist) {
-              const strength = 1 - dist / maxTentacleDist;
-              const midX = (ptr.sx + n.x) * 0.5;
-              const midY = (ptr.sy + n.y) * 0.5;
-              const wave = Math.sin(tSec * 3.2 + n.phase) * 34 * strength;
-              const nx = -dy / (dist || 1);
-              const ny = dx / (dist || 1);
-
-              ctx.strokeStyle = `rgba(201, 243, 0, ${(strength * 0.62).toFixed(3)})`;
-              ctx.lineWidth = 0.8 + strength * 1.8;
-              ctx.beginPath();
-              ctx.moveTo(ptr.sx, ptr.sy);
-              ctx.quadraticCurveTo(midX + nx * wave, midY + ny * wave, n.x, n.y);
-              ctx.stroke();
-
-              ctx.beginPath();
-              ctx.arc(n.x, n.y, n.r + strength * 2.2, 0, Math.PI * 2);
-              ctx.fillStyle = accentHex;
-              ctx.fill();
+            if (dist < 230) {
+              const s = 1 - dist / 230;
+              const midX = (ptr.sx + n.x) * 0.5, midY = (ptr.sy + n.y) * 0.5;
+              const wave = Math.sin(tSec * 3.2 + n.phase) * 28 * s;
+              const nx = -dy / (dist || 1), ny = dx / (dist || 1);
+              ctx.strokeStyle = `rgba(201, 243, 0, ${(s * 0.55).toFixed(2)})`;
+              ctx.lineWidth = 0.8 + s * 1.5;
+              ctx.beginPath(); ctx.moveTo(ptr.sx, ptr.sy); ctx.quadraticCurveTo(midX + nx * wave, midY + ny * wave, n.x, n.y); ctx.stroke();
+              ctx.fillStyle = '#c9f300';
+              ctx.beginPath(); ctx.arc(n.x, n.y, n.r + s * 1.8, 0, Math.PI * 2); ctx.fill();
             } else {
-              ctx.beginPath();
-              ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-              ctx.fillStyle = n.lime ? accentHex + 'aa' : 'rgba(244,243,238,0.35)';
-              ctx.fill();
-            }
-
-            for (let j = i + 1; j < NODES; j++) {
-              const m = nodes[j];
-              const ndx = n.x - m.x;
-              const ndy = n.y - m.y;
-              const ndist = Math.hypot(ndx, ndy);
-              if (ndist < maxNodeLink) {
-                const alpha = (1 - ndist / maxNodeLink) * 0.14;
-                ctx.strokeStyle = `rgba(244, 243, 238, ${alpha.toFixed(3)})`;
-                ctx.lineWidth = 0.7;
-                ctx.beginPath();
-                ctx.moveTo(n.x, n.y);
-                ctx.lineTo(m.x, m.y);
-                ctx.stroke();
-              }
+              ctx.fillStyle = n.lime ? 'rgba(201,243,0,0.6)' : 'rgba(244,243,238,0.28)';
+              ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
             }
           }
         }
         requestAnimationFrame(drawOctopusWeb);
       }
 
-      // 2. REAL MOTION CARDS: 3D Tilt + Cursor Spotlight Sheen + Sticky Stack Scroll Depth
+      // 2. 240Hz Zero-Fight Motion Cards
       if (window.matchMedia('(pointer: fine)').matches) {
         document.querySelectorAll('.motion-card').forEach((card) => {
+          let rect = null, rafId = 0, px = 0, py = 0;
+          card.addEventListener('pointerenter', () => { rect = card.getBoundingClientRect(); card.classList.remove('is-resetting'); });
           card.addEventListener('pointermove', (e) => {
-            const r = card.getBoundingClientRect();
-            const px = e.clientX - r.left;
-            const py = e.clientY - r.top;
-            card.style.setProperty('--mx', `${px}px`);
-            card.style.setProperty('--my', `${py}px`);
-            const rx = -((py / r.height) - 0.5) * 6.5;
-            const ry = ((px / r.width) - 0.5) * 6.5;
-            card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translate3d(0, -6px, 0)`;
-          });
+            if (!rect) rect = card.getBoundingClientRect();
+            px = e.clientX - rect.left; py = e.clientY - rect.top;
+            if (!rafId) {
+              rafId = requestAnimationFrame(() => {
+                rafId = 0;
+                card.style.setProperty('--mx', `${px}px`);
+                card.style.setProperty('--my', `${py}px`);
+                const rx = -((py / rect.height) - 0.5) * 6;
+                const ry = ((px / rect.width) - 0.5) * 6;
+                card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translate3d(0, -5px, 0)`;
+              });
+            }
+          }, { passive: true });
           card.addEventListener('pointerleave', () => {
+            rect = null;
+            if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+            card.classList.add('is-resetting');
             card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0)';
           });
         });
       }
 
-      const stackCards = Array.from(document.querySelectorAll('.stack-card'));
-      function updateStackDepth() {
-        if (window.innerWidth <= 960) {
-          stackCards.forEach((c) => { c.style.transform = ''; c.style.opacity = ''; });
-          return;
-        }
-        stackCards.forEach((card, i) => {
-          const next = stackCards[i + 1];
-          if (!next) {
-            card.style.transform = 'scale(1)';
-            return;
-          }
-          const r = card.getBoundingClientRect();
-          const nr = next.getBoundingClientRect();
-          const overlap = Math.max(0, Math.min(1, (r.bottom - nr.top) / 260));
-          const scale = 1 - overlap * 0.06;
-          card.style.transform = `scale(${scale.toFixed(3)})`;
-        });
-      }
-      window.addEventListener('scroll', updateStackDepth, { passive: true });
-      updateStackDepth();
-
-      // 3. Stealth Admin Entry (Ctrl+Shift+O OR Triple-Click Logo)
+      // 3. Stealth Admin Entry
       window.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'o') {
-          e.preventDefault(); window.location.href = 'admin.html';
-        }
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'o') { e.preventDefault(); window.location.href = 'admin.html'; }
       });
       let clicks = 0;
       const logo = document.getElementById('brand-logo');
@@ -793,7 +546,6 @@
 
   <script src="assets/js/opareex-core.js"></script>
 
-  <!-- NIGHT VALLEY BACKGROUND + NOA ELLSWORTH 66,000-DOT WEBGL BUST + MORPHING & MANIFESTO -->
   <script type="module">
     import * as THREE from 'three';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -803,11 +555,7 @@
     // A. Night Valley Fullscreen Background Only
     const valleyStage = document.getElementById('hero-3d-stage');
     let valleyEngine = null;
-    try {
-      valleyEngine = mountHeroEngine(valleyStage, 'valley', 1);
-    } catch (e) {
-      console.warn('Night Valley fallback:', e);
-    }
+    try { valleyEngine = mountHeroEngine(valleyStage, 'valley', 1); } catch (e) {}
     window.addEventListener('opareex:config', (e) => {
       const cfg = e.detail;
       if (valleyEngine) {
@@ -817,7 +565,7 @@
       if (Array.isArray(cfg?.hero?.morphWords) && cfg.hero.morphWords.length) words = cfg.hero.morphWords;
     });
 
-    // B. Morphing Word & Character Manifesto
+    // B. Morphing Word + Batched rAF Scroll Handler (Manifesto & Stack Depth)
     let words = ['Websites', 'AI Workflows', 'Motion Reels', 'Brand Systems'];
     const morphEl = document.getElementById('morph-word');
     let wIdx = 0;
@@ -833,21 +581,42 @@
     }
 
     const mani = document.getElementById('char-manifesto');
-    if (mani) {
-      const txt = mani.textContent.trim();
-      mani.innerHTML = txt.split('').map((c) => `<span>${c}</span>`).join('');
-      const spans = Array.from(mani.querySelectorAll('span'));
-      function updateChars() {
-        const r = mani.getBoundingClientRect();
-        const prog = Math.min(1, Math.max(0, (window.innerHeight * 0.85 - r.top) / (window.innerHeight * 0.55 + r.height)));
+    const spans = mani ? (mani.innerHTML = mani.textContent.trim().split('').map((c) => `<span>${c}</span>`).join(''), Array.from(mani.querySelectorAll('span'))) : [];
+    const stackCards = Array.from(document.querySelectorAll('.stack-card'));
+    let scrollBusy = false;
+
+    function runBatchedScroll() {
+      scrollBusy = false;
+      const vh = window.innerHeight;
+      const isDesktop = window.innerWidth > 960;
+
+      // Batch DOM Reads
+      const maniRect = mani ? mani.getBoundingClientRect() : null;
+      const stackRects = isDesktop ? stackCards.map((c) => c.getBoundingClientRect()) : null;
+
+      // Batch DOM Writes
+      if (maniRect && spans.length) {
+        const prog = Math.min(1, Math.max(0, (vh * 0.85 - maniRect.top) / (vh * 0.55 + maniRect.height)));
         const count = Math.floor(prog * spans.length);
         for (let i = 0; i < spans.length; i++) spans[i].classList.toggle('lit', i <= count);
       }
-      window.addEventListener('scroll', updateChars, { passive: true });
-      updateChars();
+      if (stackRects) {
+        for (let i = 0; i < stackCards.length; i++) {
+          const nextRect = stackRects[i + 1];
+          if (!nextRect) { stackCards[i].style.transform = 'scale(1)'; continue; }
+          const overlap = Math.max(0, Math.min(1, (stackRects[i].bottom - nextRect.top) / 260));
+          stackCards[i].style.transform = `scale(${(1 - overlap * 0.06).toFixed(3)})`;
+        }
+      } else {
+        stackCards.forEach((c) => { c.style.transform = ''; });
+      }
     }
+    window.addEventListener('scroll', () => {
+      if (!scrollBusy) { scrollBusy = true; requestAnimationFrame(runBatchedScroll); }
+    }, { passive: true });
+    runBatchedScroll();
 
-    // C. NOA ELLSWORTH: 66,000-DOT WEBGL SCULPTURE
+    // C. NOA ELLSWORTH: 66,000-DOT WEBGL SCULPTURE (240HZ + ZERO-STRING HASHING + VIEWPORT PAUSE)
     (async function initNoaPointCloud() {
       const MODEL_URL = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261115_071021_742152ba-5554-4270-9dc5-286bcff36a1a.glb';
       const TOTAL_DOTS = 66000;
@@ -862,20 +631,21 @@
       const ringSvg = document.getElementById('noa-ring');
       const counterEl = document.getElementById('noa-counter');
       const labelEl = document.getElementById('noa-label');
-
       if (!showcase || !stage || !ringSvg) return;
 
-      // Build 96-dot SVG ring clockwise from 12 o'clock
+      let noaInView = true;
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => { noaInView = entries[0].isIntersecting; }, { threshold: 0.02 }).observe(showcase);
+      }
+
       const RING_DOTS = 96;
       const ringCircles = [];
       const svgNS = 'http://www.w3.org/2000/svg';
       for (let i = 0; i < RING_DOTS; i++) {
         const angle = (i / RING_DOTS) * Math.PI * 2 - Math.PI / 2;
-        const cx = (92 * Math.cos(angle)).toFixed(2);
-        const cy = (92 * Math.sin(angle)).toFixed(2);
         const c = document.createElementNS(svgNS, 'circle');
-        c.setAttribute('cx', cx);
-        c.setAttribute('cy', cy);
+        c.setAttribute('cx', (92 * Math.cos(angle)).toFixed(2));
+        c.setAttribute('cy', (92 * Math.sin(angle)).toFixed(2));
         c.setAttribute('r', '1.6');
         c.setAttribute('data-on', '0');
         ringSvg.appendChild(c);
@@ -887,18 +657,14 @@
         const pct = Math.round(clamped * 100);
         counterEl.textContent = String(pct).padStart(3, '0');
         loaderEl.setAttribute('aria-valuenow', String(pct));
-        for (let i = 0; i < RING_DOTS; i++) {
-          ringCircles[i].setAttribute('data-on', (i / RING_DOTS) < clamped ? '1' : '0');
-        }
+        for (let i = 0; i < RING_DOTS; i++) ringCircles[i].setAttribute('data-on', (i / RING_DOTS) < clamped ? '1' : '0');
       }
 
       let buffer;
       try {
         const res = await fetch(MODEL_URL, { mode: 'cors' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        const lenHeader = res.headers.get('Content-Length');
-        const totalBytes = lenHeader ? parseInt(lenHeader, 10) : 0;
-
+        const totalBytes = parseInt(res.headers.get('Content-Length') || '0', 10);
         if (res.body && res.body.getReader) {
           const reader = res.body.getReader();
           const chunks = [];
@@ -906,10 +672,8 @@
           while (true) {
             const { done, value } = await reader.read();
             if (done) break;
-            chunks.push(value);
-            received += value.byteLength;
-            const prog = totalBytes > 0 ? received / totalBytes : Math.min(0.95, received / 1572864);
-            setProgress(prog);
+            chunks.push(value); received += value.byteLength;
+            setProgress(totalBytes > 0 ? received / totalBytes : Math.min(0.95, received / 1572864));
           }
           const merged = new Uint8Array(received);
           let off = 0;
@@ -919,37 +683,20 @@
           buffer = await res.arrayBuffer();
           setProgress(0.95);
         }
-      } catch (err) {
-        counterEl.textContent = 'Could not load';
-        counterEl.classList.add('is-err');
-        labelEl.textContent = 'Refresh to try again';
+      } catch {
+        counterEl.textContent = 'Could not load'; counterEl.classList.add('is-err'); labelEl.textContent = 'Refresh to try again';
         return;
       }
 
       const gltfLoader = new GLTFLoader();
       let gltf;
-      try {
-        gltf = await new Promise((resolve, reject) => {
-          gltfLoader.parse(buffer, '', resolve, reject);
-        });
-      } catch (err) {
-        counterEl.textContent = 'Could not load';
-        counterEl.classList.add('is-err');
-        labelEl.textContent = 'Refresh to try again';
-        return;
-      }
+      try { gltf = await new Promise((resolve, reject) => gltfLoader.parse(buffer, '', resolve, reject)); }
+      catch { counterEl.textContent = 'Could not load'; counterEl.classList.add('is-err'); labelEl.textContent = 'Refresh to try again'; return; }
 
       let sourceMesh = null;
       gltf.scene.updateMatrixWorld(true);
-      gltf.scene.traverse((obj) => {
-        if (!sourceMesh && obj.isMesh && obj.geometry) sourceMesh = obj;
-      });
-      if (!sourceMesh) {
-        counterEl.textContent = 'Could not load';
-        counterEl.classList.add('is-err');
-        labelEl.textContent = 'Refresh to try again';
-        return;
-      }
+      gltf.scene.traverse((obj) => { if (!sourceMesh && obj.isMesh && obj.geometry) sourceMesh = obj; });
+      if (!sourceMesh) { counterEl.textContent = 'Could not load'; counterEl.classList.add('is-err'); labelEl.textContent = 'Refresh to try again'; return; }
 
       const geom = sourceMesh.geometry.clone();
       geom.applyMatrix4(sourceMesh.matrixWorld);
@@ -958,59 +705,43 @@
       const sampler = new MeshSurfaceSampler(new THREE.Mesh(geom)).build();
       const candPos = new Float32Array(CANDIDATES * 3);
       const candNorm = new Float32Array(CANDIDATES * 3);
-      const tmpP = new THREE.Vector3();
-      const tmpN = new THREE.Vector3();
+      const tmpP = new THREE.Vector3(), tmpN = new THREE.Vector3();
 
       for (let i = 0; i < CANDIDATES; i++) {
         sampler.sample(tmpP, tmpN);
         const i3 = i * 3;
-        candPos[i3] = tmpP.x;
-        candPos[i3 + 1] = tmpP.y;
-        candPos[i3 + 2] = tmpP.z;
-        candNorm[i3] = tmpN.x;
-        candNorm[i3 + 1] = tmpN.y;
-        candNorm[i3 + 2] = tmpN.z;
+        candPos[i3] = tmpP.x; candPos[i3 + 1] = tmpP.y; candPos[i3 + 2] = tmpP.z;
+        candNorm[i3] = tmpN.x; candNorm[i3 + 1] = tmpN.y; candNorm[i3 + 2] = tmpN.z;
       }
 
-      // Partition leaves (part 2) vs bust & build face height map for visor (parts 3 & 4)
-      const leafIndices = [];
-      const nonLeafIndices = [];
-      const faceCells = new Map();
-
+      const leafIndices = [], nonLeafIndices = [], faceCells = new Map();
       for (let i = 0; i < CANDIDATES; i++) {
         const i3 = i * 3;
         const x = candPos[i3], y = candPos[i3 + 1], z = candPos[i3 + 2];
         const nz = candNorm[i3 + 2];
-
-        const isLeaf = x > 0.13 && y > 0.6 && ((x - 0.02) * (x - 0.02) + (z + 0.06) * (z + 0.06)) > 0.035;
-        if (isLeaf) leafIndices.push(i);
+        if (x > 0.13 && y > 0.6 && ((x - 0.02) * (x - 0.02) + (z + 0.06) * (z + 0.06)) > 0.035) leafIndices.push(i);
         else nonLeafIndices.push(i);
 
         if (nz >= 0.2 && x >= -0.32 && x <= 0.32 && y >= 0.2 && y <= 0.45) {
-          const gx = Math.floor(x / 0.01);
-          const gy = Math.floor(y / 0.01);
-          const key = gx + ',' + gy;
-          const prevZ = faceCells.get(key);
-          if (prevZ === undefined || z > prevZ) faceCells.set(key, z);
+          const fKey = (Math.floor(x / 0.01) + 512) + ((Math.floor(y / 0.01) + 512) << 10);
+          const prevZ = faceCells.get(fKey);
+          if (prevZ === undefined || z > prevZ) faceCells.set(fKey, z);
         }
       }
 
       function faceHeight(x, y) {
-        const gx = Math.floor(x / 0.01);
-        const gy = Math.floor(y / 0.01);
+        const gx = Math.floor(x / 0.01) + 512, gy = Math.floor(y / 0.01) + 512;
         let maxZ = -Infinity;
         for (let dx = -1; dx <= 1; dx++) {
           for (let dy = -1; dy <= 1; dy++) {
-            const v = faceCells.get((gx + dx) + ',' + (gy + dy));
+            const v = faceCells.get((gx + dx) + ((gy + dy) << 10));
             if (v !== undefined && v > maxZ) maxZ = v;
           }
         }
         return maxZ;
       }
 
-      // Fit visor curve cleanly to the face
-      const W = 0.215;
-      const CLEARANCE = 0.028;
+      const W = 0.215, CLEARANCE = 0.028;
       const topEdge = (x) => 0.378 - 0.022 * Math.pow(x / W, 2);
       const lowEdge = (x) => 0.282 + 0.032 * Math.exp(-Math.pow(x / 0.034, 2)) + 0.026 * Math.pow(x / W, 4);
 
@@ -1041,64 +772,33 @@
       if (!Number.isFinite(wrap) || wrap <= 0) wrap = 2.4;
 
       const visorZ = (x) => front - wrap * x * x;
-      const visorNormal = (x) => {
-        const nx = 2 * wrap * x, nz = 1;
-        const len = Math.hypot(nx, nz);
-        return [nx / len, 0, nz / len];
-      };
-
-      // Generate visor dots (parts 3 = frame, 4 = lens)
+      const visorNormal = (x) => { const nx = 2 * wrap * x, len = Math.hypot(nx, 1); return [nx / len, 0, 1 / len]; };
       const visorPts = [];
-      const pushVisor = (x, y, z, nx, ny, nz, part) => {
-        visorPts.push(x, y, z, nx, ny, nz, part);
-      };
+      const pushVisor = (x, y, z, nx, ny, nz, part) => visorPts.push(x, y, z, nx, ny, nz, part);
 
-      // Top bar: 950
       for (let i = 0; i < 950; i++) {
-        const x = (Math.random() * 2 - 1) * W;
-        const y = topEdge(x) - Math.pow(Math.random(), 2) * 0.016;
-        const z = visorZ(x) + 0.004 + (Math.random() - 0.5) * 0.002;
+        const x = (Math.random() * 2 - 1) * W, y = topEdge(x) - Math.pow(Math.random(), 2) * 0.016;
         const [nx, ny, nz] = visorNormal(x);
-        pushVisor(x, y, z, nx, ny, nz, 3);
+        pushVisor(x, y, visorZ(x) + 0.004 + (Math.random() - 0.5) * 0.002, nx, ny, nz, 3);
       }
-      // Lower edge: 380
       for (let i = 0; i < 380; i++) {
-        const x = (Math.random() * 2 - 1) * W;
-        const y = lowEdge(x) + (Math.random() - 0.5) * 0.004;
-        const z = visorZ(x) + 0.002 + (Math.random() - 0.5) * 0.002;
+        const x = (Math.random() * 2 - 1) * W, y = lowEdge(x) + (Math.random() - 0.5) * 0.004;
         const [nx, ny, nz] = visorNormal(x);
-        pushVisor(x, y, z, nx, ny, nz, 3);
+        pushVisor(x, y, visorZ(x) + 0.002 + (Math.random() - 0.5) * 0.002, nx, ny, nz, 3);
       }
-      // Ends: 70 each at x = -W and +W
       for (const sign of [-1, 1]) {
-        const x = sign * W;
-        const y0 = lowEdge(x), y1 = topEdge(x);
-        const [nx, ny, nz] = visorNormal(x);
-        for (let i = 0; i < 70; i++) {
-          const y = y0 + Math.random() * (y1 - y0);
-          const z = visorZ(x) + (Math.random() - 0.5) * 0.002;
-          pushVisor(x + (Math.random() - 0.5) * 0.002, y, z, nx, ny, nz, 3);
-        }
+        const x = sign * W, y0 = lowEdge(x), y1 = topEdge(x), [nx, ny, nz] = visorNormal(x);
+        for (let i = 0; i < 70; i++) pushVisor(x + (Math.random() - 0.5) * 0.002, y0 + Math.random() * (y1 - y0), visorZ(x) + (Math.random() - 0.5) * 0.002, nx, ny, nz, 3);
       }
-      // Lens: 1500 (part 4)
       for (let i = 0; i < 1500; i++) {
-        const x = (Math.random() * 2 - 1) * W;
-        const y0 = lowEdge(x), y1 = topEdge(x);
-        const y = y0 + Math.random() * (y1 - y0);
-        const z = visorZ(x) + (Math.random() - 0.5) * 0.0015;
-        const [nx, ny, nz] = visorNormal(x);
-        pushVisor(x, y, z, nx, ny, nz, 4);
+        const x = (Math.random() * 2 - 1) * W, y0 = lowEdge(x), y1 = topEdge(x), [nx, ny, nz] = visorNormal(x);
+        pushVisor(x, y0 + Math.random() * (y1 - y0), visorZ(x) + (Math.random() - 0.5) * 0.0015, nx, ny, nz, 4);
       }
-      // Arms: 70 per side (part 3)
       for (const sign of [-1, 1]) {
-        const baseZ = visorZ(sign * W);
-        const baseY = topEdge(sign * W) - 0.008;
+        const baseZ = visorZ(sign * W), baseY = topEdge(sign * W) - 0.008;
         for (let i = 0; i < 70; i++) {
           const s = Math.random();
-          const x = sign * (W + 0.03 * s) + (Math.random() - 0.5) * 0.002;
-          const y = baseY + (Math.random() - 0.5) * 0.005;
-          const z = baseZ - 0.15 * s + (Math.random() - 0.5) * 0.002;
-          pushVisor(x, y, z, sign, 0, 0, 3);
+          pushVisor(sign * (W + 0.03 * s) + (Math.random() - 0.5) * 0.002, baseY + (Math.random() - 0.5) * 0.005, baseZ - 0.15 * s + (Math.random() - 0.5) * 0.002, sign, 0, 0, 3);
         }
       }
 
@@ -1106,41 +806,32 @@
       const keptLeafCount = Math.floor(leafIndices.length * 0.6);
       const bustNeeded = Math.max(0, TOTAL_DOTS - visorCount - keptLeafCount);
 
-      // Even density voxel grid for bust candidates
+      // Integer bit-packed voxel grid (Zero GC string allocation!)
       const voxelBuckets = new Map();
       for (let k = 0; k < nonLeafIndices.length; k++) {
-        const idx = nonLeafIndices[k];
-        const i3 = idx * 3;
-        const vx = Math.floor(candPos[i3] / VOXEL_SIZE);
-        const vy = Math.floor(candPos[i3 + 1] / VOXEL_SIZE);
-        const vz = Math.floor(candPos[i3 + 2] / VOXEL_SIZE);
-        const key = vx + ',' + vy + ',' + vz;
-        let b = voxelBuckets.get(key);
-        if (!b) { b = []; voxelBuckets.set(key, b); }
+        const idx = nonLeafIndices[k], i3 = idx * 3;
+        const vKey = (Math.floor(candPos[i3] / VOXEL_SIZE) + 512) + ((Math.floor(candPos[i3 + 1] / VOXEL_SIZE) + 512) << 10) + ((Math.floor(candPos[i3 + 2] / VOXEL_SIZE) + 512) << 20);
+        let b = voxelBuckets.get(vKey);
+        if (!b) { b = []; voxelBuckets.set(vKey, b); }
         b.push(idx);
       }
 
       const bucketArrays = Array.from(voxelBuckets.values());
       let maxB = 1;
-      for (const b of bucketArrays) if (b.length > maxB) maxB = b.length;
+      for (let i = 0; i < bucketArrays.length; i++) if (bucketArrays[i].length > maxB) maxB = bucketArrays[i].length;
 
       const targetPool = Math.ceil(1.8 * bustNeeded);
       let lo = 1, hi = maxB, cap = maxB;
       while (lo <= hi) {
         const mid = (lo + hi) >> 1;
         let sum = 0;
-        for (let i = 0; i < bucketArrays.length; i++) {
-          const len = bucketArrays[i].length;
-          sum += len < mid ? len : mid;
-        }
-        if (sum >= targetPool) { cap = mid; hi = mid - 1; }
-        else { lo = mid + 1; }
+        for (let i = 0; i < bucketArrays.length; i++) { const len = bucketArrays[i].length; sum += len < mid ? len : mid; }
+        if (sum >= targetPool) { cap = mid; hi = mid - 1; } else { lo = mid + 1; }
       }
 
       const bustPool = [];
       for (let i = 0; i < bucketArrays.length; i++) {
-        const b = bucketArrays[i];
-        const take = Math.min(b.length, cap);
+        const b = bucketArrays[i], take = Math.min(b.length, cap);
         for (let j = 0; j < take; j++) bustPool.push(b[j]);
       }
       for (let i = bustPool.length - 1; i > 0; i--) {
@@ -1148,134 +839,89 @@
         const tmp = bustPool[i]; bustPool[i] = bustPool[j]; bustPool[j] = tmp;
       }
 
-      // Build final 66,000 dot arrays (in model units first for aShade calculation)
       const modelPos = new Float32Array(TOTAL_DOTS * 3);
       const modelNorm = new Float32Array(TOTAL_DOTS * 3);
       const aPart = new Float32Array(TOTAL_DOTS);
       const aRand = new Float32Array(TOTAL_DOTS);
       let cursor = 0;
 
-      // 1) Bust
       const bustTake = Math.min(bustNeeded, bustPool.length);
       for (let i = 0; i < bustTake; i++) {
-        const idx = bustPool[i];
-        const s3 = idx * 3, d3 = cursor * 3;
+        const s3 = bustPool[i] * 3, d3 = cursor * 3;
         modelPos[d3] = candPos[s3]; modelPos[d3 + 1] = candPos[s3 + 1]; modelPos[d3 + 2] = candPos[s3 + 2];
         modelNorm[d3] = candNorm[s3]; modelNorm[d3 + 1] = candNorm[s3 + 1]; modelNorm[d3 + 2] = candNorm[s3 + 2];
-        aPart[cursor] = 1;
-        aRand[cursor] = Math.random();
-        cursor++;
+        aPart[cursor] = 1; aRand[cursor] = Math.random(); cursor++;
       }
-      // 2) Leaves
       for (let i = 0; i < keptLeafCount && cursor < TOTAL_DOTS; i++) {
-        const idx = leafIndices[i];
-        const s3 = idx * 3, d3 = cursor * 3;
+        const s3 = leafIndices[i] * 3, d3 = cursor * 3;
         modelPos[d3] = candPos[s3]; modelPos[d3 + 1] = candPos[s3 + 1]; modelPos[d3 + 2] = candPos[s3 + 2];
         modelNorm[d3] = candNorm[s3]; modelNorm[d3 + 1] = candNorm[s3 + 1]; modelNorm[d3 + 2] = candNorm[s3 + 2];
-        aPart[cursor] = 2;
-        aRand[cursor] = Math.random();
-        cursor++;
+        aPart[cursor] = 2; aRand[cursor] = Math.random(); cursor++;
       }
-      // 3) Visor
       for (let i = 0; i < visorCount && cursor < TOTAL_DOTS; i++) {
         const s7 = i * 7, d3 = cursor * 3;
         modelPos[d3] = visorPts[s7]; modelPos[d3 + 1] = visorPts[s7 + 1]; modelPos[d3 + 2] = visorPts[s7 + 2];
         modelNorm[d3] = visorPts[s7 + 3]; modelNorm[d3 + 1] = visorPts[s7 + 4]; modelNorm[d3 + 2] = visorPts[s7 + 5];
-        aPart[cursor] = visorPts[s7 + 6];
-        aRand[cursor] = Math.random();
-        cursor++;
+        aPart[cursor] = visorPts[s7 + 6]; aRand[cursor] = Math.random(); cursor++;
       }
 
-      // Spatial hash grid on first half of candidates for aShade (ridge & thin)
-      const SHADE_R = 0.03;
-      const SHADE_R2 = SHADE_R * SHADE_R;
-      const HALF_CAND = Math.floor(CANDIDATES / 2);
+      const SHADE_R = 0.03, SHADE_R2 = SHADE_R * SHADE_R, HALF_CAND = Math.floor(CANDIDATES / 2);
       const shadeGrid = new Map();
       for (let i = 0; i < HALF_CAND; i++) {
         const i3 = i * 3;
-        const gx = Math.floor(candPos[i3] / SHADE_R);
-        const gy = Math.floor(candPos[i3 + 1] / SHADE_R);
-        const gz = Math.floor(candPos[i3 + 2] / SHADE_R);
-        const key = (gx + 512) + ((gy + 512) << 10) + ((gz + 512) << 20);
+        const key = (Math.floor(candPos[i3] / SHADE_R) + 512) + ((Math.floor(candPos[i3 + 1] / SHADE_R) + 512) << 10) + ((Math.floor(candPos[i3 + 2] / SHADE_R) + 512) << 20);
         let bucket = shadeGrid.get(key);
         if (!bucket) { bucket = []; shadeGrid.set(key, bucket); }
         bucket.push(i);
       }
 
-      const rawRidge = new Float32Array(cursor);
-      const rawCount = new Float32Array(cursor);
+      const rawRidge = new Float32Array(cursor), rawCount = new Float32Array(cursor);
       for (let i = 0; i < cursor; i++) {
         const i3 = i * 3;
         const px = modelPos[i3], py = modelPos[i3 + 1], pz = modelPos[i3 + 2];
         const nx = modelNorm[i3], ny = modelNorm[i3 + 1], nz = modelNorm[i3 + 2];
-        const gx = Math.floor(px / SHADE_R);
-        const gy = Math.floor(py / SHADE_R);
-        const gz = Math.floor(pz / SHADE_R);
-
+        const gx = Math.floor(px / SHADE_R) + 512, gy = Math.floor(py / SHADE_R) + 512, gz = Math.floor(pz / SHADE_R) + 512;
         let sumDx = 0, sumDy = 0, sumDz = 0, cnt = 0;
         for (let dx = -1; dx <= 1; dx++) {
           for (let dy = -1; dy <= 1; dy++) {
             for (let dz = -1; dz <= 1; dz++) {
-              const key = (gx + dx + 512) + ((gy + dy + 512) << 10) + ((gz + dz + 512) << 20);
-              const b = shadeGrid.get(key);
+              const b = shadeGrid.get((gx + dx) + ((gy + dy) << 10) + ((gz + dz) << 20));
               if (!b) continue;
               for (let k = 0; k < b.length; k++) {
-                const c3 = b[k] * 3;
-                const ox = candPos[c3] - px;
-                const oy = candPos[c3 + 1] - py;
-                const oz = candPos[c3 + 2] - pz;
-                if (ox * ox + oy * oy + oz * oz <= SHADE_R2) {
-                  sumDx += ox; sumDy += oy; sumDz += oz; cnt++;
-                }
+                const c3 = b[k] * 3, ox = candPos[c3] - px, oy = candPos[c3 + 1] - py, oz = candPos[c3 + 2] - pz;
+                if (ox * ox + oy * oy + oz * oz <= SHADE_R2) { sumDx += ox; sumDy += oy; sumDz += oz; cnt++; }
               }
             }
           }
         }
         rawCount[i] = cnt;
-        if (cnt > 0) {
-          const avgDotN = (sumDx * nx + sumDy * ny + sumDz * nz) / cnt;
-          rawRidge[i] = -avgDotN / SHADE_R;
-        }
+        if (cnt > 0) rawRidge[i] = -((sumDx * nx + sumDy * ny + sumDz * nz) / cnt) / SHADE_R;
       }
 
-      const absRidges = Array.from(rawRidge, (v) => Math.abs(v)).sort((a, b) => a - b);
+      const absRidges = Float32Array.from(rawRidge, Math.abs).sort();
       const ridgeP90 = absRidges[Math.floor(absRidges.length * 0.9)] || 1;
-      const sortedCounts = Array.from(rawCount).sort((a, b) => a - b);
+      const sortedCounts = Float32Array.from(rawCount).sort();
       const medianCount = sortedCounts[Math.floor(sortedCounts.length * 0.5)] || 1;
 
       const aShade = new Float32Array(cursor * 2);
       for (let i = 0; i < cursor; i++) {
-        const rNorm = Math.max(-1, Math.min(1, rawRidge[i] / ridgeP90));
-        const tNorm = Math.max(0, Math.min(1, 1 - rawCount[i] / (0.55 * medianCount)));
-        aShade[i * 2] = rNorm;
-        aShade[i * 2 + 1] = tNorm;
+        aShade[i * 2] = Math.max(-1, Math.min(1, rawRidge[i] / ridgeP90));
+        aShade[i * 2 + 1] = Math.max(0, Math.min(1, 1 - rawCount[i] / (0.55 * medianCount)));
       }
 
-      // World placement: x * 2.8, y * 2.8 - 0.68, z * 2.8
       const worldPos = new Float32Array(cursor * 3);
-      let minNonBustX = Infinity;
-      let maxNonBustX = -Infinity;
+      let minNonBustX = Infinity, maxNonBustX = -Infinity;
       for (let i = 0; i < cursor; i++) {
-        const i3 = i * 3;
-        const wx = modelPos[i3] * 2.8;
-        const wy = modelPos[i3 + 1] * 2.8 - 0.68;
-        const wz = modelPos[i3 + 2] * 2.8;
-        worldPos[i3] = wx;
-        worldPos[i3 + 1] = wy;
-        worldPos[i3 + 2] = wz;
-        if (aPart[i] >= 2) {
-          if (wx < minNonBustX) minNonBustX = wx;
-          if (wx > maxNonBustX) maxNonBustX = wx;
-        }
+        const i3 = i * 3, wx = modelPos[i3] * 2.8;
+        worldPos[i3] = wx; worldPos[i3 + 1] = modelPos[i3 + 1] * 2.8 - 0.68; worldPos[i3 + 2] = modelPos[i3 + 2] * 2.8;
+        if (aPart[i] >= 2) { if (wx < minNonBustX) minNonBustX = wx; if (wx > maxNonBustX) maxNonBustX = wx; }
       }
       if (!Number.isFinite(minNonBustX)) { minNonBustX = -0.8; maxNonBustX = 0.8; }
 
-      // Set progress 100% and hold 380ms unless reduced motion
       setProgress(1);
       if (!reducedMotion) await new Promise((r) => setTimeout(r, 380));
 
-      // WebGL Scene, Camera & Renderer
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: 'high-performance' });
       renderer.setPixelRatio(dpr);
       renderer.setClearColor(0x0f110d, 0);
@@ -1285,10 +931,8 @@
       const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
       const TARGET = new THREE.Vector3(0, -0.15, 0);
       const ringCenter = new THREE.Vector3(0, -0.15, 0);
-      let ringRadius = 0.85;
-      let camDist = 8.77;
+      let ringRadius = 0.85, camDist = 8.77;
 
-      // 1) Bust Points
       const bustGeo = new THREE.BufferGeometry();
       bustGeo.setAttribute('position', new THREE.BufferAttribute(worldPos, 3));
       bustGeo.setAttribute('normal', new THREE.BufferAttribute(modelNorm.subarray(0, cursor * 3), 3));
@@ -1297,277 +941,126 @@
       bustGeo.setAttribute('aShade', new THREE.BufferAttribute(aShade, 2));
 
       const bustUniforms = {
-        uTime: { value: 0 },
-        uAssemble: { value: reducedMotion ? 1 : 0 },
-        uSize: { value: 26 * dpr },
-        uGlint: { value: -9 },
-        uShine: { value: 99 },
-        uHead: { value: new THREE.Vector2(0, 0) },
+        uTime: { value: 0 }, uAssemble: { value: reducedMotion ? 1 : 0 }, uSize: { value: 26 * dpr },
+        uGlint: { value: -9 }, uShine: { value: 99 }, uHead: { value: new THREE.Vector2(0, 0) },
         uLight: { value: new THREE.Vector3(-1.4, 1.2, 1.6) },
-        uRingCenter: { value: ringCenter },
-        uRingRadius: { value: ringRadius },
-        uInk: { value: new THREE.Color('#c9d4b8') },
-        uBlue: { value: new THREE.Color('#7fa8a3') },
-        uCream: { value: new THREE.Color('#f0e5c8') }
+        uRingCenter: { value: ringCenter }, uRingRadius: { value: ringRadius },
+        uInk: { value: new THREE.Color('#c9d4b8') }, uBlue: { value: new THREE.Color('#7fa8a3') }, uCream: { value: new THREE.Color('#f0e5c8') }
       };
 
       const bustMat = new THREE.ShaderMaterial({
-        uniforms: bustUniforms,
-        transparent: true,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
+        uniforms: bustUniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
         vertexShader: `
-          attribute float aPart;
-          attribute float aRand;
-          attribute vec2 aShade;
-
-          uniform float uTime;
-          uniform float uAssemble;
-          uniform float uSize;
-          uniform float uGlint;
-          uniform float uShine;
-          uniform vec2 uHead;
-          uniform vec3 uLight;
-          uniform vec3 uRingCenter;
-          uniform float uRingRadius;
-
-          varying float vBrightness;
-          varying float vAlpha;
-          varying float vPart;
-          varying float vGlint;
-          varying float vShine;
-
-          mat3 rotY(float a) {
-            float c = cos(a), s = sin(a);
-            return mat3(c, 0.0, s, 0.0, 1.0, 0.0, -s, 0.0, c);
-          }
-          mat3 rotX(float a) {
-            float c = cos(a), s = sin(a);
-            return mat3(1.0, 0.0, 0.0, 0.0, c, -s, 0.0, s, c);
-          }
-
+          attribute float aPart; attribute float aRand; attribute vec2 aShade;
+          uniform float uTime, uAssemble, uSize, uGlint, uShine, uRingRadius;
+          uniform vec2 uHead; uniform vec3 uLight, uRingCenter;
+          varying float vBrightness, vAlpha, vPart, vGlint, vShine;
+          mat3 rotY(float a) { float c = cos(a), s = sin(a); return mat3(c,0,s, 0,1,0, -s,0,c); }
+          mat3 rotX(float a) { float c = cos(a), s = sin(a); return mat3(1,0,0, 0,c,-s, 0,s,c); }
           void main() {
-            vec3 home = position;
-            vec3 n = normalize(normal);
-
+            vec3 home = position; vec3 n = normalize(normal);
             float headMask = smoothstep(-1.3, -0.6, home.y);
             mat3 headRot = rotY(uHead.x * (0.25 + 0.75 * headMask)) * rotX(uHead.y * headMask);
             vec3 pivot = vec3(0.0, -1.0, 0.0);
             vec3 turnedHome = pivot + headRot * (home - pivot);
             n = normalize(headRot * n);
-
             turnedHome += n * (sin(uTime * 1.4 + aRand * 60.0) * 0.006);
-
             float r2 = fract(sin(aRand * 91.7) * 43758.5453);
             float t = clamp((uAssemble - aRand * 0.45) / 0.55, 0.0, 1.0);
             float e = t < 0.5 ? 4.0 * t * t * t : 1.0 - pow(-2.0 * t + 2.0, 3.0) * 0.5;
-
             float ang = aRand * 6.28318530718;
             float rRing = uRingRadius * (1.0 + (r2 - 0.5) * 0.06);
             vec3 startPos = uRingCenter + vec3(sin(ang) * rRing, cos(ang) * rRing, 0.0);
             vec3 arc = vec3(sin(aRand * 40.0 + uTime * 0.3), cos(aRand * 31.0), 0.9 + r2 * 1.4) * sin(e * 3.14159265) * 0.45;
             vec3 worldPos = mix(startPos, turnedHome, e) + arc;
-
             vec4 mvPos = modelViewMatrix * vec4(worldPos, 1.0);
             float depth = max(0.1, -mvPos.z);
-
             vec3 toLight = uLight - worldPos;
-            float d2 = dot(toLight, toLight);
-            float lit = max(dot(n, normalize(toLight)), 0.0) / (1.0 + d2 * 0.32);
+            float lit = max(dot(n, normalize(toLight)), 0.0) / (1.0 + dot(toLight, toLight) * 0.32);
             float key = max(dot(n, normalize(vec3(-0.5, 0.6, 0.7))), 0.0);
-            vec3 viewN = normalize(normalMatrix * n);
-            float facing = viewN.z;
+            float facing = normalize(normalMatrix * n).z;
             float rim = pow(1.0 - abs(facing), 3.0);
-
-            float b = 0.3 + key * 0.22 + lit * 1.5 + rim * 0.14;
-            b *= mix(0.55, 1.0, smoothstep(-0.3, 0.25, facing));
-
-            float ridge = aShade.x;
-            float thin = aShade.y;
-            b *= (ridge > 0.0 ? 1.0 + ridge * 0.7 : 1.0 + ridge * 0.5);
-            b += thin * (0.26 + key * 0.3);
-
+            float b = (0.3 + key * 0.22 + lit * 1.5 + rim * 0.14) * mix(0.55, 1.0, smoothstep(-0.3, 0.25, facing));
+            b *= (aShade.x > 0.0 ? 1.0 + aShade.x * 0.7 : 1.0 + aShade.x * 0.5);
+            b += aShade.y * (0.26 + key * 0.3);
             if (aPart > 1.5 && aPart < 2.5) b *= 0.9;
             if (aPart > 2.5) b *= 0.78;
             if (aPart > 3.5) b *= 0.7;
             b *= (0.7 + r2 * 0.5);
-
             float glint = 0.0;
-            if (aPart > 1.5) {
-              glint = smoothstep(0.09, 0.0, abs(home.x - uGlint));
-              b += glint * 1.2;
-            }
-
+            if (aPart > 1.5) { glint = smoothstep(0.09, 0.0, abs(home.x - uGlint)); b += glint * 1.2; }
             float band = turnedHome.y - turnedHome.x * 0.5 - uShine;
             float shine = exp(-band * band * 4.0);
             b += shine * 1.3;
-
-            vBrightness = b;
-            vAlpha = mix(0.75, 1.0, e);
-            vPart = aPart;
-            vGlint = glint;
-            vShine = shine;
-
+            vBrightness = b; vAlpha = mix(0.75, 1.0, e); vPart = aPart; vGlint = glint; vShine = shine;
             gl_PointSize = uSize * (0.45 + r2 * r2 * 1.3) * (1.0 + shine * 0.6) / depth;
             gl_Position = projectionMatrix * mvPos;
           }
         `,
         fragmentShader: `
-          uniform vec3 uInk;
-          uniform vec3 uBlue;
-          uniform vec3 uCream;
-
-          varying float vBrightness;
-          varying float vAlpha;
-          varying float vPart;
-          varying float vGlint;
-          varying float vShine;
-
+          uniform vec3 uInk, uBlue, uCream;
+          varying float vBrightness, vAlpha, vPart, vGlint, vShine;
           void main() {
             vec2 uv = gl_PointCoord - 0.5;
             float r2 = dot(uv, uv);
             if (r2 > 0.25) discard;
-
             float alpha = exp(-16.0 * r2) * vAlpha;
-            vec3 ink = uInk;
-            ink = mix(ink, uCream, clamp(vShine * 0.6, 0.0, 1.0));
+            vec3 ink = mix(uInk, uCream, clamp(vShine * 0.6, 0.0, 1.0));
             if (vPart > 3.5) ink = mix(ink, uBlue, 0.6);
             ink = mix(ink, uBlue, clamp(vGlint * 0.7, 0.0, 1.0));
-
             gl_FragColor = vec4(ink * vBrightness * alpha, alpha);
           }
         `
       });
-
       const bustPoints = new THREE.Points(bustGeo, bustMat);
       bustPoints.frustumCulled = false;
       scene.add(bustPoints);
 
-      // 2) Cursor Light Sprite
       const lightGeo = new THREE.BufferGeometry();
       lightGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0, 0, 0]), 3));
-      const lightUniforms = {
-        uPos: { value: bustUniforms.uLight.value },
-        uSize: { value: 240 * dpr },
-        uOn: { value: reducedMotion ? 1 : 0 }
-      };
+      const lightUniforms = { uPos: { value: bustUniforms.uLight.value }, uSize: { value: 240 * dpr }, uOn: { value: reducedMotion ? 1 : 0 } };
       const lightMat = new THREE.ShaderMaterial({
-        uniforms: lightUniforms,
-        transparent: true,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-        vertexShader: `
-          uniform vec3 uPos;
-          uniform float uSize;
-          uniform float uOn;
-          void main() {
-            vec4 mv = modelViewMatrix * vec4(uPos, 1.0);
-            float depth = max(0.1, -mv.z);
-            gl_PointSize = uSize * uOn / depth;
-            gl_Position = projectionMatrix * mv;
-          }
-        `,
-        fragmentShader: `
-          uniform float uOn;
-          void main() {
-            vec2 d = gl_PointCoord - 0.5;
-            float r = length(d) * 2.0;
-            if (r > 1.0) discard;
-            float core = smoothstep(0.14, 0.08, r);
-            float glow = exp(-4.0 * r) * 0.45 + exp(-12.0 * r) * 0.7;
-            vec3 col = mix(vec3(0.94, 0.90, 0.78), vec3(1.0), core);
-            float a = clamp(core + glow, 0.0, 1.0) * uOn;
-            gl_FragColor = vec4(col * a, a);
-          }
-        `
+        uniforms: lightUniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+        vertexShader: `uniform vec3 uPos; uniform float uSize, uOn; void main() { vec4 mv = modelViewMatrix * vec4(uPos, 1.0); gl_PointSize = uSize * uOn / max(0.1, -mv.z); gl_Position = projectionMatrix * mv; }`,
+        fragmentShader: `uniform float uOn; void main() { float r = length(gl_PointCoord - 0.5) * 2.0; if (r > 1.0) discard; float core = smoothstep(0.14, 0.08, r); float glow = exp(-4.0 * r) * 0.45 + exp(-12.0 * r) * 0.7; float a = clamp(core + glow, 0.0, 1.0) * uOn; gl_FragColor = vec4(mix(vec3(0.94,0.90,0.78), vec3(1.0), core) * a, a); }`
       });
       const lightPoint = new THREE.Points(lightGeo, lightMat);
       lightPoint.frustumCulled = false;
       scene.add(lightPoint);
 
-      // 3) Dust (900 points)
-      const dustPos = new Float32Array(DUST_COUNT * 3);
-      const dustRand = new Float32Array(DUST_COUNT);
+      const dustPos = new Float32Array(DUST_COUNT * 3), dustRand = new Float32Array(DUST_COUNT);
       for (let i = 0; i < DUST_COUNT; i++) {
-        dustPos[i * 3] = (Math.random() * 2 - 1) * 9;
-        dustPos[i * 3 + 1] = (Math.random() * 2 - 1) * 6;
-        dustPos[i * 3 + 2] = -6 + Math.random() * 8;
-        dustRand[i] = Math.random();
+        dustPos[i * 3] = (Math.random() * 2 - 1) * 9; dustPos[i * 3 + 1] = (Math.random() * 2 - 1) * 6;
+        dustPos[i * 3 + 2] = -6 + Math.random() * 8; dustRand[i] = Math.random();
       }
       const dustGeo = new THREE.BufferGeometry();
       dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
       dustGeo.setAttribute('aRand', new THREE.BufferAttribute(dustRand, 1));
-      const dustUniforms = {
-        uTime: { value: 0 },
-        uSize: { value: 22 * dpr },
-        uOn: { value: reducedMotion ? 1 : 0 },
-        uInk: { value: new THREE.Color('#c9d4b8') }
-      };
+      const dustUniforms = { uTime: { value: 0 }, uSize: { value: 22 * dpr }, uOn: { value: reducedMotion ? 1 : 0 }, uInk: { value: new THREE.Color('#c9d4b8') } };
       const dustMat = new THREE.ShaderMaterial({
-        uniforms: dustUniforms,
-        transparent: true,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-        vertexShader: `
-          attribute float aRand;
-          uniform float uTime;
-          uniform float uSize;
-          varying float vBright;
-          void main() {
-            vec3 p = position;
-            p.y = mod(p.y + uTime * (0.03 + aRand * 0.05) + 6.0, 12.0) - 6.0;
-            p.x += sin(uTime * 0.2 + aRand * 40.0) * 0.15;
-            vec4 mv = modelViewMatrix * vec4(p, 1.0);
-            float depth = max(0.1, -mv.z);
-            gl_PointSize = uSize * (0.5 + aRand) / depth;
-            vBright = 0.1 + aRand * 0.18;
-            gl_Position = projectionMatrix * mv;
-          }
-        `,
-        fragmentShader: `
-          uniform float uOn;
-          uniform vec3 uInk;
-          varying float vBright;
-          void main() {
-            vec2 uv = gl_PointCoord - 0.5;
-            float r2 = dot(uv, uv);
-            if (r2 > 0.25) discard;
-            float a = exp(-16.0 * r2) * vBright * uOn;
-            gl_FragColor = vec4(uInk * a, a);
-          }
-        `
+        uniforms: dustUniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+        vertexShader: `attribute float aRand; uniform float uTime, uSize; varying float vBright; void main() { vec3 p = position; p.y = mod(p.y + uTime * (0.03 + aRand * 0.05) + 6.0, 12.0) - 6.0; p.x += sin(uTime * 0.2 + aRand * 40.0) * 0.15; vec4 mv = modelViewMatrix * vec4(p, 1.0); gl_PointSize = uSize * (0.5 + aRand) / max(0.1, -mv.z); vBright = 0.1 + aRand * 0.18; gl_Position = projectionMatrix * mv; }`,
+        fragmentShader: `uniform float uOn; uniform vec3 uInk; varying float vBright; void main() { vec2 uv = gl_PointCoord - 0.5; float r2 = dot(uv, uv); if (r2 > 0.25) discard; float a = exp(-16.0 * r2) * vBright * uOn; gl_FragColor = vec4(uInk * a, a); }`
       });
       const dustPoints = new THREE.Points(dustGeo, dustMat);
       dustPoints.frustumCulled = false;
       scene.add(dustPoints);
 
       function handleResize() {
-        const w = stage.clientWidth || 400;
-        const h = stage.clientHeight || 480;
-        const aspect = w / h;
-        const tan15 = Math.tan((15 * Math.PI) / 180);
+        const w = stage.clientWidth || 400, h = stage.clientHeight || 480, aspect = w / h, tan15 = Math.tan((15 * Math.PI) / 180);
         camDist = Math.max(2.35 / tan15, 1.7 / (tan15 * aspect));
-        camera.aspect = aspect;
-        camera.position.set(0, -0.15, camDist);
-        camera.lookAt(TARGET);
-        camera.updateProjectionMatrix();
+        camera.aspect = aspect; camera.position.set(0, -0.15, camDist); camera.lookAt(TARGET); camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);
-
-        const worldPerCssPx = (2 * camDist * tan15) / h;
-        ringRadius = 92 * worldPerCssPx;
+        ringRadius = 92 * ((2 * camDist * tan15) / h);
         bustUniforms.uRingRadius.value = ringRadius;
       }
-
       handleResize();
       window.addEventListener('resize', handleResize, { passive: true });
 
-      const ndc = new THREE.Vector2(0, 0);
-      const rayOrigin = new THREE.Vector3();
-      const rayDir = new THREE.Vector3();
-      const pointerLightTarget = new THREE.Vector3(-1.4, 1.2, 1.6);
-      const headState = new THREE.Vector2(0, 0);
-      let hasPointer = false;
-      let lastTouchMs = 0;
+      const ndc = new THREE.Vector2(0, 0), rayOrigin = new THREE.Vector3(), rayDir = new THREE.Vector3();
+      const pointerLightTarget = new THREE.Vector3(-1.4, 1.2, 1.6), headState = new THREE.Vector2(0, 0);
+      const orbitVec = new THREE.Vector3();
+      let hasPointer = false, lastTouchMs = 0;
 
       function updatePointerFromEvent(e) {
         const rect = stage.getBoundingClientRect();
@@ -1576,93 +1069,65 @@
         ndc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
         rayOrigin.set(ndc.x, ndc.y, 0.5).unproject(camera);
         rayDir.copy(rayOrigin).sub(camera.position).normalize();
-        const tHit = (2.6 - camera.position.z) / (rayDir.z || -1);
-        pointerLightTarget.copy(camera.position).addScaledVector(rayDir, tHit);
+        pointerLightTarget.copy(camera.position).addScaledVector(rayDir, (2.6 - camera.position.z) / (rayDir.z || -1));
         hasPointer = true;
         if (e.pointerType === 'touch') lastTouchMs = performance.now();
       }
-
       showcase.addEventListener('pointermove', updatePointerFromEvent, { passive: true });
       showcase.addEventListener('pointerdown', updatePointerFromEvent, { passive: true });
       showcase.addEventListener('pointerleave', () => { hasPointer = false; });
 
-      let startTime = performance.now();
-      let prevTime = startTime;
-      let readyFired = false;
-      const glintStartX = minNonBustX - 0.15;
-      const glintEndX = maxNonBustX + 0.15;
+      let startTime = performance.now(), prevTime = startTime, readyFired = false;
+      const glintStartX = minNonBustX - 0.15, glintEndX = maxNonBustX + 0.15;
 
       if (reducedMotion) {
-        showcase.dataset.phase = 'ready';
-        bustUniforms.uAssemble.value = 1;
-        lightUniforms.uOn.value = 1;
-        dustUniforms.uOn.value = 1;
-        readyFired = true;
+        showcase.dataset.phase = 'ready'; bustUniforms.uAssemble.value = 1;
+        lightUniforms.uOn.value = 1; dustUniforms.uOn.value = 1; readyFired = true;
       }
 
       function animate(now) {
         requestAnimationFrame(animate);
-        if (document.hidden) { prevTime = now; return; }
+        if (document.hidden || !noaInView) { prevTime = now; return; }
 
         const dt = Math.min((now - prevTime) / 1000, 0.05);
         prevTime = now;
         const t = (now - startTime) / 1000;
 
         if (!reducedMotion) {
-          bustUniforms.uTime.value = t;
-          dustUniforms.uTime.value = t;
-
+          bustUniforms.uTime.value = t; dustUniforms.uTime.value = t;
           const assemble = Math.min(1, t / 2.6);
           bustUniforms.uAssemble.value = assemble;
+          if (!readyFired && assemble > 0.55) { readyFired = true; showcase.dataset.phase = 'ready'; }
 
-          if (!readyFired && assemble > 0.55) {
-            readyFired = true;
-            showcase.dataset.phase = 'ready';
-          }
-
-          const lightTargetOn = Math.min(1, 1.6 * assemble);
-          lightUniforms.uOn.value += (lightTargetOn - lightUniforms.uOn.value) * (1 - Math.exp(-dt * 4));
+          lightUniforms.uOn.value += (Math.min(1, 1.6 * assemble) - lightUniforms.uOn.value) * (1 - Math.exp(-dt * 4));
           dustUniforms.uOn.value += (1 - dustUniforms.uOn.value) * (1 - Math.exp(-dt * 0.8));
 
           if (t >= 2.34 && t <= 4.54) {
             const s = (t - 2.34) / 2.2;
             bustUniforms.uShine.value = 2.8 - (1 - Math.pow(1 - s, 2)) * 7.4;
-          } else {
-            bustUniforms.uShine.value = 99;
-          }
+          } else bustUniforms.uShine.value = 99;
 
           if (t >= 4.6) {
             const cyc = (t - 4.6) % 4.2;
-            if (cyc <= 0.9) {
-              bustUniforms.uGlint.value = glintStartX + (cyc / 0.9) * (glintEndX - glintStartX);
-            } else {
-              bustUniforms.uGlint.value = -9;
-            }
-          } else {
-            bustUniforms.uGlint.value = -9;
-          }
+            bustUniforms.uGlint.value = cyc <= 0.9 ? glintStartX + (cyc / 0.9) * (glintEndX - glintStartX) : -9;
+          } else bustUniforms.uGlint.value = -9;
 
           const touchExpired = lastTouchMs > 0 && (now - lastTouchMs) > 1500;
           if (hasPointer && !touchExpired) {
-            const lk = 1 - Math.exp(-dt * 5);
-            bustUniforms.uLight.value.lerp(pointerLightTarget, lk);
+            bustUniforms.uLight.value.lerp(pointerLightTarget, 1 - Math.exp(-dt * 5));
             const hk = 1 - Math.exp(-dt * 3);
-            headState.x += (0.5 * ndc.x - headState.x) * hk;
-            headState.y += (0.18 * ndc.y - headState.y) * hk;
+            headState.x += (0.5 * ndc.x - headState.x) * hk; headState.y += (0.18 * ndc.y - headState.y) * hk;
           } else {
-            const orbitTarget = new THREE.Vector3(1.9 * Math.sin(0.45 * t), 0.5 + 0.8 * Math.cos(0.33 * t), 2.6);
-            const lk = 1 - Math.exp(-dt * 5);
-            bustUniforms.uLight.value.lerp(orbitTarget, lk);
+            orbitVec.set(1.9 * Math.sin(0.45 * t), 0.5 + 0.8 * Math.cos(0.33 * t), 2.6);
+            bustUniforms.uLight.value.lerp(orbitVec, 1 - Math.exp(-dt * 5));
             const hk = 1 - Math.exp(-dt * 1.5);
-            headState.x += (0.35 * Math.sin(0.45 * t) - headState.x) * hk;
-            headState.y += (0.12 * Math.cos(0.33 * t) - headState.y) * hk;
+            headState.x += (0.35 * Math.sin(0.45 * t) - headState.x) * hk; headState.y += (0.12 * Math.cos(0.33 * t) - headState.y) * hk;
           }
           bustUniforms.uHead.value.set(headState.x, -headState.y);
         } else {
           if (hasPointer) bustUniforms.uLight.value.copy(pointerLightTarget);
           bustUniforms.uHead.value.set(0, 0);
         }
-
         renderer.render(scene, camera);
       }
       requestAnimationFrame(animate);
