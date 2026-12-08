@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OPAREEX CORE OS — CENTRAL SCRIPT (240HZ ENGINE & BRANDED DRAGGABLE AI)
+   OPAREEX CORE OS — CENTRAL SCRIPT (240HZ ENGINE, SLIDING NAV & BRANDED AI)
    ========================================================================== */
 (function () {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -44,6 +44,48 @@
       const res = await fetch('assets/data/site-config.json?v=' + Math.floor(Date.now() / 15000));
       if (res.ok) applySiteConfig(await res.json());
     } catch {}
+  })();
+
+  // SLIDING MAGNETIC NAV PILL (FOLLOWS HOVER & RETURNS HOME ON LEAVE)
+  (function initSlidingNavPill() {
+    const bar = document.querySelector('.nav-pill-bar');
+    if (!bar) return;
+    const links = Array.from(bar.querySelectorAll('a'));
+    if (!links.length) return;
+    const activeLink = bar.querySelector('a[aria-current="page"]') || links[0];
+
+    const slider = document.createElement('span');
+    slider.className = 'nav-pill-slider';
+    slider.setAttribute('aria-hidden', 'true');
+    bar.prepend(slider);
+
+    function movePill(target, instant) {
+      if (!target) return;
+      if (instant) slider.style.transition = 'none';
+      slider.style.width = `${target.offsetWidth}px`;
+      slider.style.transform = `translate3d(${target.offsetLeft}px, 0, 0)`;
+      slider.style.opacity = '1';
+      links.forEach((a) => a.classList.toggle('pill-lit', a === target));
+      if (instant) {
+        void slider.offsetWidth;
+        slider.style.transition = '';
+      }
+    }
+
+    movePill(activeLink, true);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => movePill(activeLink, true));
+    }
+    window.addEventListener('resize', () => movePill(activeLink, true), { passive: true });
+
+    links.forEach((a) => {
+      a.addEventListener('pointerenter', () => movePill(a, false));
+      a.addEventListener('focus', () => movePill(a, false));
+    });
+    bar.addEventListener('pointerleave', () => movePill(activeLink, false));
+    bar.addEventListener('focusout', (e) => {
+      if (!bar.contains(e.relatedTarget)) movePill(activeLink, false);
+    });
   })();
 
   const progressBar = document.getElementById('scroll-progress');
@@ -215,9 +257,7 @@
   }
   requestAnimationFrame(loop);
 
-  // ========================================================================
   // BRANDED DRAGGABLE OPAREEX LOGO AI BUTTON + CLIENT ADVISOR
-  // ========================================================================
   (function initClientAdvisor() {
     const isPreview = window.location.search.includes('preview=1');
     const isAdmin = /admin\.html/i.test(window.location.pathname);
@@ -415,20 +455,15 @@
       if (!moved && Math.hypot(dx, dy) > 6) moved = true;
       if (!moved) return;
       pos = clampPos(baseX + dx, baseY + dy);
-      if (!dragRaf) {
-        dragRaf = requestAnimationFrame(() => { dragRaf = 0; applyFabPos(); });
-      }
+      if (!dragRaf) { dragRaf = requestAnimationFrame(() => { dragRaf = 0; applyFabPos(); }); }
     });
 
     function endFabDrag() {
       if (!dragging) return;
       dragging = false;
       fab.classList.remove('dragging');
-      if (moved) {
-        try { localStorage.setItem(POS_KEY, JSON.stringify(pos)); } catch {}
-      } else {
-        setOpen(!panel.classList.contains('open'));
-      }
+      if (moved) { try { localStorage.setItem(POS_KEY, JSON.stringify(pos)); } catch {} }
+      else setOpen(!panel.classList.contains('open'));
     }
     fab.addEventListener('pointerup', endFabDrag);
     fab.addEventListener('pointercancel', endFabDrag);
@@ -445,9 +480,7 @@
       if (Array.isArray(saved) && saved.length) history = saved;
     } catch {}
 
-    function saveHistory() {
-      try { sessionStorage.setItem(CHAT_KEY, JSON.stringify(history.slice(-14))); } catch {}
-    }
+    function saveHistory() { try { sessionStorage.setItem(CHAT_KEY, JSON.stringify(history.slice(-14))); } catch {} }
 
     function appendMessage(role, text, suggestedService) {
       const wrap = document.createElement('div');
@@ -459,8 +492,7 @@
         link.className = 'op-adv-brief-cta';
         link.href = 'contact.html?service=' + encodeURIComponent(suggestedService);
         link.textContent = `Open Scope Builder: ${suggestedService} →`;
-        wrap.appendChild(br);
-        wrap.appendChild(link);
+        wrap.appendChild(br); wrap.appendChild(link);
       }
       msgsEl.appendChild(wrap);
       msgsEl.scrollTop = msgsEl.scrollHeight;
@@ -487,9 +519,7 @@
     }
 
     panel.querySelector('#op-adv-close').addEventListener('click', () => setOpen(false));
-    panel.querySelector('#op-adv-clear').addEventListener('click', () => {
-      history = []; saveHistory(); renderInitial();
-    });
+    panel.querySelector('#op-adv-clear').addEventListener('click', () => { history = []; saveHistory(); renderInitial(); });
 
     async function sendQuery(text) {
       const clean = text.trim();
@@ -525,12 +555,7 @@
       }
     }
 
-    formEl.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const val = inputEl.value; inputEl.value = ''; sendQuery(val);
-    });
-    quickEl.querySelectorAll('.op-adv-chip').forEach((chip) => {
-      chip.addEventListener('click', () => sendQuery(chip.getAttribute('data-q')));
-    });
+    formEl.addEventListener('submit', (e) => { e.preventDefault(); const val = inputEl.value; inputEl.value = ''; sendQuery(val); });
+    quickEl.querySelectorAll('.op-adv-chip').forEach((chip) => chip.addEventListener('click', () => sendQuery(chip.getAttribute('data-q'))));
   })();
 })();
