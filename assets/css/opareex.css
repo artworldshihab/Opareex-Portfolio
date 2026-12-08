@@ -43,7 +43,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 img { display: block; max-width: 100%; }
 ::selection { background: var(--lime); color: var(--lime-ink); }
 
-a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
   outline: 2px solid var(--lime);
   outline-offset: 4px;
 }
@@ -67,7 +71,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 .scroll-progress {
   position: fixed;
-  top: 0; left: 0; right: 0;
+  top: 0;
+  left: 0;
+  right: 0;
   height: 2px;
   z-index: 95;
   background: linear-gradient(90deg, var(--lime), #eefc9a);
@@ -88,15 +94,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 @media (pointer: fine) {
-  .op-cursor-dot, .op-cursor-ring {
+  .op-cursor-dot,
+  .op-cursor-ring {
     position: fixed;
-    top: 0; left: 0;
+    top: 0;
+    left: 0;
     pointer-events: none;
     z-index: 9999;
     will-change: transform;
   }
   .op-cursor-dot {
-    width: 7px; height: 7px;
+    width: 7px;
+    height: 7px;
     margin: -3.5px 0 0 -3.5px;
     border-radius: 50%;
     background: var(--lime);
@@ -104,7 +113,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     transition: opacity 0.16s ease;
   }
   .op-cursor-ring {
-    width: 40px; height: 40px;
+    width: 40px;
+    height: 40px;
     margin: -20px 0 0 -20px;
     border-radius: 50%;
     border: 1.5px solid rgba(201, 243, 0, 0.52);
@@ -118,13 +128,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     transition: width 0.2s var(--ease), height 0.2s var(--ease), margin 0.2s var(--ease), background 0.2s ease, border-color 0.2s ease, opacity 0.16s ease;
   }
   body.cursor-active .op-cursor-ring {
-    width: 56px; height: 56px;
+    width: 56px;
+    height: 56px;
     margin: -28px 0 0 -28px;
     border-color: var(--lime);
     background: rgba(201, 243, 0, 0.12);
   }
   body.cursor-labeled .op-cursor-ring {
-    width: 68px; height: 68px;
+    width: 68px;
+    height: 68px;
     margin: -34px 0 0 -34px;
     background: var(--lime);
     border-color: var(--lime);
@@ -134,7 +146,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   body.cursor-hidden-stage .op-cursor-ring { opacity: 0 !important; }
 }
 @media (pointer: coarse) {
-  .op-cursor-dot, .op-cursor-ring { display: none !important; }
+  .op-cursor-dot,
+  .op-cursor-ring { display: none !important; }
 }
 
 #op-ambient-canvas {
@@ -149,7 +162,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 .site-header {
   position: fixed;
-  top: 0; left: 0; right: 0;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 60;
   height: 76px;
   padding: 0 var(--pad);
@@ -166,7 +181,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   gap: 11px;
 }
 .brand-mark {
-  width: 34px; height: 34px;
+  width: 34px;
+  height: 34px;
   border-radius: 8px;
   transition: transform 0.45s var(--ease);
 }
@@ -185,7 +201,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   color: var(--muted);
   margin-left: 8px;
 }
+
+/* ==========================================================================
+   LIQUID SLIDING NAV PILL BAR (AUTO-TRACKS HOVER & RETURNS TO ACTIVE PAGE)
+   ========================================================================== */
 .nav-pill-bar {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -194,21 +215,46 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border);
 }
+.nav-pill-slider {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  height: calc(100% - 10px);
+  border-radius: 999px;
+  background: var(--lime);
+  box-shadow: 0 0 22px rgba(201, 243, 0, 0.35);
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, width;
+  transition: transform 0.42s var(--ease), width 0.42s var(--ease), opacity 0.2s ease;
+}
 .nav-pill-bar a {
+  position: relative;
+  z-index: 2;
   padding: 8px 16px;
   border-radius: 999px;
   font-size: 13.5px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--muted);
-  transition: color 0.2s ease, background 0.25s ease;
+  transition: color 0.22s ease;
 }
-.nav-pill-bar a:hover { color: var(--ink); background: rgba(255, 255, 255, 0.07); }
-.nav-pill-bar a[aria-current="page"] {
+.nav-pill-bar a:hover { color: var(--ink); }
+.nav-pill-bar a.pill-lit,
+.nav-pill-bar a.pill-lit:hover {
+  color: var(--lime-ink);
+}
+.nav-pill-bar:not(.has-slider) a[aria-current="page"] {
   background: var(--lime);
   color: var(--lime-ink);
   font-weight: 700;
 }
-.header-actions { display: flex; align-items: center; gap: 12px; }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 .cta-pill {
   display: inline-flex;
   align-items: center;
@@ -240,15 +286,26 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   font-size: 13.5px;
   transition: border-color 0.22s ease, color 0.22s ease, transform 0.22s var(--ease);
 }
-.outline-pill:hover { border-color: var(--lime); color: var(--lime); transform: translate3d(0, -2px, 0); }
+.outline-pill:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+  transform: translate3d(0, -2px, 0);
+}
 .burger-btn {
   display: none;
-  width: 42px; height: 42px;
+  width: 42px;
+  height: 42px;
   border-radius: 999px;
   border: 1px solid var(--border);
   place-items: center;
 }
-.burger-btn svg { width: 18px; height: 18px; stroke: var(--ink); stroke-width: 1.8; fill: none; }
+.burger-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  fill: none;
+}
 .mobile-drawer {
   position: fixed;
   inset: 0;
@@ -263,7 +320,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   pointer-events: none;
   transition: clip-path 0.5s var(--ease);
 }
-.mobile-drawer.open { clip-path: inset(0 0 0 0); pointer-events: auto; }
+.mobile-drawer.open {
+  clip-path: inset(0 0 0 0);
+  pointer-events: auto;
+}
 .mobile-drawer a {
   font-family: 'Archivo Black', sans-serif;
   font-size: clamp(30px, 8vw, 48px);
@@ -271,10 +331,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   line-height: 1.1;
   color: var(--muted);
 }
-.mobile-drawer a[aria-current="page"], .mobile-drawer a:hover { color: var(--lime); }
+.mobile-drawer a[aria-current="page"],
+.mobile-drawer a:hover { color: var(--lime); }
 .drawer-close {
-  position: absolute; top: 18px; right: 20px;
-  width: 44px; height: 44px;
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1px solid var(--border);
   font-size: 18px;
@@ -295,7 +359,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   text-transform: uppercase;
 }
 .op-dot {
-  width: 6px; height: 6px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--lime);
   box-shadow: 0 0 10px var(--lime);
@@ -370,7 +435,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   margin-bottom: 14px;
   display: block;
 }
-.footer-links { display: flex; flex-direction: column; gap: 9px; font-size: 14px; color: var(--muted); }
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 14px;
+  color: var(--muted);
+}
 .footer-links a:hover { color: var(--lime); }
 .footer-bottom {
   max-width: 1340px;
