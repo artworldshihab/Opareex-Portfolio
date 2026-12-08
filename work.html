@@ -4,20 +4,75 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Work &amp; Video Samples — Opareex Studio</title>
-  <meta name="description" content="Explore Opareex video editing samples, Concept Demos, and Practice Projects." />
+  <meta name="description" content="Explore Opareex 3D volumetric video card carousel, video editing samples, Concept Demos, and Practice Projects." />
   <link rel="canonical" href="https://opareex.vercel.app/work.html" />
   <link rel="icon" type="image/svg+xml" href="assets/images/opareex-mark.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/opareex.css" />
   <style>
     .work-top { position: relative; z-index: 2; max-width: 1340px; margin: 0 auto; padding: 110px var(--pad) 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; }
-    .mode-switch { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface-solid); border: 1px solid var(--border); }
-    .mode-switch button { padding: 8px 16px; border-radius: 999px; font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); }
+    .mode-switch { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface-solid); border: 1px solid var(--border); }
+    .mode-switch button { padding: 8px 16px; border-radius: 999px; font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); transition: all 0.2s ease; }
     .mode-switch button[aria-pressed="true"] { background: var(--lime); color: var(--lime-ink); font-weight: 700; }
     .disclosure { position: relative; z-index: 2; max-width: 1340px; margin: 0 auto 22px; padding: 0 var(--pad); }
     .disclosure-inner { padding: 14px 18px; border-radius: 14px; background: var(--lime-soft); border: 1px solid var(--lime-border); font-size: 13.5px; color: var(--muted); }
+
+    /* 3D VOLUMETRIC VIDEO CARD CYLINDER CAROUSEL (PURE BLACK STAGE) */
+    .deck-view { position: relative; z-index: 2; max-width: 1340px; margin: 0 auto 36px; padding: 0 var(--pad); }
+    .deck-view.hidden { display: none; }
+    .cylinder-stage {
+      position: relative;
+      width: 100%;
+      height: clamp(460px, 72vh, 680px);
+      background: #000000;
+      border: 1px solid var(--lime-border);
+      border-radius: 26px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+    }
+    .cylinder-perspective {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1350px;
+      pointer-events: none;
+    }
+    .cylinder-world { position: relative; transform-style: preserve-3d; }
+    .vol-card { position: absolute; inset: 0; transform-style: preserve-3d; backface-visibility: visible; will-change: transform; }
+    .vol-slice { position: absolute; inset: 0; border-radius: 16px; pointer-events: none; overflow: hidden; }
+    .vol-slice.mid { border: 1px solid #808080; background-color: #808080; }
+    .vol-slice.front, .vol-slice.back {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background-color: #0f0f0f;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    }
+    .vol-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
+    .vol-front-ui { position: absolute; inset: 0; padding: 20px 24px; color: #ffffff; z-index: 10; background: rgba(0, 0, 0, 0.16); }
+    .vol-chip { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); width: 29px; height: 29px; }
+    .vol-brand-logo { position: absolute; right: 22px; top: 20px; opacity: 0.95; }
+    .vol-circles { position: absolute; right: 22px; bottom: 20px; display: flex; align-items: center; opacity: 0.9; }
+    .vol-circles span { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(1px); }
+    .vol-circles span:first-child { background: rgba(255, 255, 255, 0.2); margin-right: -10px; }
+    .vol-circles span:last-child { background: rgba(255, 255, 255, 0.35); }
+    .vol-back-blur { position: absolute; inset: 0; filter: blur(16px); transform: scale(1.15); pointer-events: none; }
+    .vol-mag-stripe { position: absolute; left: 0; right: 0; top: 18px; height: 34px; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); z-index: 10; }
+    .vol-back-info { position: absolute; left: 22px; bottom: 18px; z-index: 20; display: flex; flex-direction: column; gap: 4px; text-align: left; font-family: 'JetBrains Mono', 'DM Mono', monospace; }
+    .vol-back-num { font-size: 12px; font-weight: 500; letter-spacing: 0.14em; color: #ffffff; }
+    .vol-back-meta { font-size: 9px; font-weight: 500; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.72); display: flex; align-items: center; gap: 8px; text-transform: uppercase; }
+    .deck-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; }
+
+    /* 3D CURVED SHELF */
     .arc-view { position: relative; z-index: 2; padding-bottom: 36px; }
     .arc-view.hidden { display: none; }
     .shelf-viewport { position: relative; width: 100%; height: clamp(340px, 48vh, 480px); perspective: 1400px; overflow: hidden; touch-action: pan-y; cursor: grab; }
@@ -34,6 +89,8 @@
     .arc-arrow { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-solid); display: grid; place-items: center; flex-shrink: 0; }
     .arc-title { font-family: 'Archivo Black', sans-serif; font-size: clamp(24px, 3.4vw, 44px); line-height: 1; margin: 0; }
     .arc-sub { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--lime); letter-spacing: 0.12em; margin-top: 8px; }
+
+    /* FLAT GRID & VIDEOS */
     .grid-view { position: relative; z-index: 2; max-width: 1340px; margin: 0 auto; padding: 0 var(--pad) 50px; display: none; }
     .grid-view.active { display: block; }
     .pill-btn { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-solid); color: var(--muted); font-family: 'DM Mono', monospace; font-size: 12px; text-transform: uppercase; }
@@ -65,7 +122,7 @@
   <canvas id="op-ambient-canvas" aria-hidden="true"></canvas>
 
   <header class="site-header">
-    <a class="brand-link" href="index.html"><img class="brand-mark" src="assets/images/opareex-mark.svg" alt="Opareex Logo" /><span class="brand-name">OPAREEX</span></a>
+    <a class="brand-link" href="index.html"><img class="brand-mark" src="assets/images/opareex-mark.svg" alt="Opareex Logo" /><span class="brand-name" data-cfg="brand.name">OPAREEX</span></a>
     <nav class="nav-pill-bar" aria-label="Main navigation">
       <a href="index.html" data-scramble>Home</a><a href="services.html" data-scramble>Services</a><a href="work.html" aria-current="page" data-scramble>Work</a><a href="about.html" data-scramble>About</a><a href="contact.html" data-scramble>Contact</a>
     </nav>
@@ -79,12 +136,34 @@
   <main>
     <section class="work-top">
       <div><span class="op-badge"><span class="op-dot"></span>Work &amp; Video Samples</span><h1 class="disp" style="font-size:clamp(40px,5.2vw,76px);margin:14px 0 0;">VIDEO REELS &amp; <span class="serif-italic" style="color:var(--lime);text-transform:none;">CONCEPT ARCHIVE</span></h1></div>
-      <div class="mode-switch"><button id="btn-arc-view" aria-pressed="true" type="button">3D Curved Shelf</button><button id="btn-grid-view" aria-pressed="false" type="button">Flat Grid</button></div>
+      <div class="mode-switch" role="group" aria-label="Switch Work View">
+        <button id="btn-deck-view" aria-pressed="true" type="button">3D Reel Deck</button>
+        <button id="btn-arc-view" aria-pressed="false" type="button">3D Curved Shelf</button>
+        <button id="btn-grid-view" aria-pressed="false" type="button">Flat Grid</button>
+      </div>
     </section>
 
-    <div class="disclosure"><div class="disclosure-inner"><strong style="color:var(--lime);">DISCLOSURE:</strong> All items are Concept Demos or Practice Projects. Add videos anytime from <strong>admin.html</strong>.</div></div>
+    <div class="disclosure"><div class="disclosure-inner"><strong style="color:var(--lime);">DISCLOSURE:</strong> All items are Concept Demos, Practice Projects, or Video Showcases. Manage reels &amp; cards anytime from <strong>admin.html</strong>.</div></div>
 
-    <section class="arc-view" id="arc-view">
+    <!-- 1. 3D VOLUMETRIC VIDEO CARD CYLINDER CAROUSEL -->
+    <section class="deck-view" id="deck-view" aria-label="Interactive 3D Volumetric Video Card Cylinder">
+      <div class="cylinder-stage" id="cylinder-stage">
+        <div class="cylinder-perspective">
+          <div class="cylinder-world" id="cylinder-world"></div>
+        </div>
+      </div>
+      <div class="deck-controls">
+        <span class="mono" style="font-size:11.5px;color:var(--muted);">MOVE MOUSE FOR 3D PARALLAX TILT // CONTINUOUS VOLUMETRIC CYLINDER</span>
+        <div style="display:flex;gap:8px;">
+          <button class="pill-btn" id="deck-prev" type="button">← Prev Card</button>
+          <button class="pill-btn" id="deck-pause" aria-pressed="false" type="button">Pause Spin</button>
+          <button class="pill-btn" id="deck-next" type="button">Next Card →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 3D CURVED SHELF -->
+    <section class="arc-view hidden" id="arc-view">
       <div class="shelf-viewport" id="shelf-viewport"><div class="shelf-stage" id="shelf-stage"></div></div>
       <div class="arc-caption">
         <button class="arc-arrow" id="arc-prev" type="button">←</button>
@@ -93,6 +172,7 @@
       </div>
     </section>
 
+    <!-- 3. FLAT GRID -->
     <section class="grid-view" id="grid-view">
       <div style="display:flex;flex-wrap:wrap;gap:10px;" id="grid-filters">
         <button class="pill-btn" data-cat="all" aria-pressed="true" type="button">All</button>
@@ -103,6 +183,7 @@
       <div class="cards-grid" id="cards-grid"></div>
     </section>
 
+    <!-- 4. VIDEO & MOTION SAMPLES GRID -->
     <section class="video-section reveal" id="videos">
       <span class="op-badge"><span class="op-dot"></span>Video &amp; Motion Samples</span>
       <h2 class="disp" style="font-size:clamp(30px,3.6vw,52px);margin:14px 0 8px;">SHOWCASE <span class="serif-italic" style="color:var(--lime);text-transform:none;">VIDEO REELS</span></h2>
@@ -113,72 +194,61 @@
   <div class="detail-sheet" id="detail-sheet" role="dialog" aria-modal="true"><button class="detail-close" id="detail-close" type="button">CLOSE [ESC] ✕</button><div class="detail-grid" id="detail-grid"></div></div>
 
   <footer class="site-footer">
-    <div class="footer-bottom" style="border-top:0;padding-top:0;width:100%;"><span>© 2026 OPAREEX STUDIO. ALL RIGHTS RESERVED.</span><a href="mailto:opareexinfo@gmail.com" style="color:var(--lime);">opareexinfo@gmail.com</a></div>
+    <div class="footer-bottom" style="border-top:0;padding-top:0;width:100%;">
+      <span>© 2026 OPAREEX STUDIO. ALL RIGHTS RESERVED.</span>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="https://instagram.com/opareex" target="_blank" rel="noopener noreferrer">Instagram: @opareex</a>
+        <a href="mailto:opareexinfo@gmail.com" style="color:var(--lime);">opareexinfo@gmail.com</a>
+      </div>
+    </div>
   </footer>
 
   <script src="assets/js/opareex-core.js"></script>
   <script>
-    // Built-in Instant Fallback Data (so the page never renders blank!)
+    const CARD_VIDEOS_FALLBACK = [
+      'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260506_030111_a9e15665-d379-4a7f-8116-695bbe452ad1.mp4',
+      'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260429_171347_f640c30d-ec21-426a-98bc-77e07c2c60cb.mp4',
+      'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260503_104800_bc43ae09-f494-43e3-97d7-2f8c1692cfd7.mp4',
+      'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260423_161253_c72b1869-400f-45ed-ac0c-52f68c2ed5bd.mp4',
+      'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260418_115655_b4d9cd77-feed-43cd-a198-af78ebdf1f7a.mp4'
+    ];
+
+    const CARD_DETAILS = [
+      { number: '4232 8908 1121 4892', name: 'OPAREEX // MOTION 01', cvv: '382' },
+      { number: '4154 7831 9904 5124', name: 'OPAREEX // WEB LAB 02', cvv: '109' },
+      { number: '5457 4120 7733 9035', name: 'OPAREEX // AI FLOW 03', cvv: '764' },
+      { number: '4441 5567 1223 2468', name: 'OPAREEX // BRAND 04', cvv: '491' },
+      { number: '5375 8891 2234 7713', name: 'OPAREEX // REELS 05', cvv: '255' }
+    ];
+
     const DEFAULT_DATA = {
       videos: [
-        {
-          title: "Commercial Motion Reel — Sample 01",
-          category: "Video Editing",
-          aspect: "16:9",
-          type: "youtube",
-          src: "https://youtu.be/koWgYSGVtCc?si=6wcMmTMYjuuNbXxN",
-          note: "Video editing sample."
-        },
-        {
-          title: "Motion Showcase — Sample 02",
-          category: "Motion Graphics",
-          aspect: "16:9",
-          type: "mp4",
-          src: "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261116_131908_b6239896-c077-450c-ad91-575153973fcf.mp4",
-          note: "Commercial cinematic edit."
-        }
+        { title: "Commercial Motion Reel — Sample 01", category: "Video Editing", aspect: "16:9", type: "youtube", src: "https://youtu.be/koWgYSGVtCc?si=6wcMmTMYjuuNbXxN", note: "Video editing sample." },
+        { title: "Kinetic Obsidian Reel — 01", category: "Motion Graphics", aspect: "16:9", type: "mp4", src: CARD_VIDEOS_FALLBACK[0], note: "3D volumetric card showcase reel." },
+        { title: "Studio Horizon Edit — 02", category: "Visual VFX", aspect: "16:9", type: "mp4", src: CARD_VIDEOS_FALLBACK[1], note: "3D volumetric card showcase reel." },
+        { title: "Pulse Commerce Cut — 03", category: "Brand Film", aspect: "16:9", type: "mp4", src: CARD_VIDEOS_FALLBACK[2], note: "3D volumetric card showcase reel." }
       ],
       projects: [
         {
-          id: "01",
-          cat: "ai",
-          badge: "Concept Demo",
-          title: "Boutique FAQ Concierge",
-          short: "FAQ CONCIERGE",
-          sub: "AI SUPPORT // GUARDRAILS & HANDOFF",
+          id: "01", cat: "ai", badge: "Concept Demo", title: "Boutique FAQ Concierge", short: "FAQ CONCIERGE", sub: "AI SUPPORT // GUARDRAILS & HANDOFF",
           img: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_9e7421de-5902-47f8-81a3-d02392c68fb0.png&w=1100&q=85",
           desc: "Grounded support widget concept answering catalog and policy inquiries strictly from curated documentation with human escalation.",
           points: ["Scoped knowledge retrieval with source citations", "Automatic escalation to human support inbox", "Compatible with web chat or official WhatsApp/Instagram APIs"]
         },
         {
-          id: "02",
-          cat: "web",
-          badge: "Practice Project",
-          title: "Hex & Editorial Studio",
-          short: "HEX STUDIO",
-          sub: "WEBSITE // BRUTALIST COMMERCE",
+          id: "02", cat: "web", badge: "Practice Project", title: "Hex & Editorial Studio", short: "HEX STUDIO", sub: "WEBSITE // BRUTALIST COMMERCE",
           img: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_bc9dcc9e-09cd-4e45-9072-8d19420c45ac.png&w=1100&q=85",
           desc: "Acid-lime and obsidian storefront concept pairing condensed typography with clean responsive cards.",
           points: ["Semantic HTML5 & responsive grid layout", "Accessible keyboard navigation", "Zero bloated page-builder overhead"]
         },
         {
-          id: "03",
-          cat: "media",
-          badge: "Concept Demo",
-          title: "Creator Shorts & Silk Kit",
-          short: "CREATOR SHORTS",
-          sub: "VIDEO & MOTION // 9:16 REPURPOSING",
+          id: "03", cat: "media", badge: "Concept Demo", title: "Creator Shorts & Silk Kit", short: "CREATOR SHORTS", sub: "VIDEO & MOTION // 9:16 REPURPOSING",
           img: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115844_e3917370-94ca-4fde-b231-938c6630c739.png&w=1100&q=85",
           desc: "Multi-aspect video repurposing workflow paired with editable Figma social templates.",
           points: ["16:9 master cuts converted into tight 9:16 reels", "Synced captions and crisp audio leveling", "Reusable Figma carousel & thumbnail layouts"]
         },
         {
-          id: "04",
-          cat: "ai",
-          badge: "Concept Demo",
-          title: "Lead Intake & CRM Sync",
-          short: "CRM ROUTER",
-          sub: "WORKFLOW AUTOMATION // N8N & MAKE",
+          id: "04", cat: "ai", badge: "Concept Demo", title: "Lead Intake & CRM Sync", short: "CRM ROUTER", sub: "WORKFLOW AUTOMATION // N8N & MAKE",
           img: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115844_68bb6bd9-4c0b-4fa9-b6ae-e521d48fabeb.png&w=1100&q=85",
           desc: "Automated intake architecture validating form payloads, logging CRM entries in Notion/Airtable, and alerting your team.",
           points: ["Schema validation & error notification branches", "Notion / Airtable structured record sync", "Human review step before client follow-up"]
@@ -186,10 +256,202 @@
       ]
     };
 
+    const deckView = document.getElementById('deck-view');
+    const arcView = document.getElementById('arc-view');
+    const gridView = document.getElementById('grid-view');
+    const btnDeck = document.getElementById('btn-deck-view');
+    const btnArc = document.getElementById('btn-arc-view');
+    const btnGrid = document.getElementById('btn-grid-view');
+
+    function setWorkMode(mode) {
+      btnDeck.setAttribute('aria-pressed', String(mode === 'deck'));
+      btnArc.setAttribute('aria-pressed', String(mode === 'arc'));
+      btnGrid.setAttribute('aria-pressed', String(mode === 'grid'));
+      deckView.classList.toggle('hidden', mode !== 'deck');
+      arcView.classList.toggle('hidden', mode !== 'arc');
+      gridView.classList.toggle('active', mode === 'grid');
+    }
+    btnDeck.addEventListener('click', () => setWorkMode('deck'));
+    btnArc.addEventListener('click', () => setWorkMode('arc'));
+    btnGrid.addEventListener('click', () => setWorkMode('grid'));
+
+    // 1. 3D VOLUMETRIC VIDEO CARD CYLINDER CAROUSEL
+    const cylinderStage = document.getElementById('cylinder-stage');
+    const cylinderWorld = document.getElementById('cylinder-world');
+    const thicknessLayers = [-1.47, -0.73, 0, 0.73, 1.47];
+    const cardCount = 5;
+    let volCards = [];
+    let deckProgress = 0;
+    let deckPaused = false;
+    let deckMetrics = { cardW: 336, cardH: 211 };
+    const deckMouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
+    let deckRafStarted = false;
+
+    function updateDeckMetrics() {
+      const w = window.innerWidth;
+      const h = cylinderStage ? cylinderStage.clientHeight : window.innerHeight;
+      let cardW = Math.round(w * 0.16 + 130);
+      const heightFactor = Math.min(1.0, Math.max(0.65, h / 650));
+      cardW = Math.round(cardW * heightFactor);
+      cardW = Math.min(336, Math.max(180, cardW));
+      const cardH = Math.round(cardW / 1.5925);
+      deckMetrics = { cardW, cardH };
+      if (cylinderWorld) {
+        cylinderWorld.style.width = cardW + 'px';
+        cylinderWorld.style.height = cardH + 'px';
+      }
+      volCards.forEach((c) => { c.style.width = cardW + 'px'; c.style.height = cardH + 'px'; });
+    }
+    window.addEventListener('resize', updateDeckMetrics, { passive: true });
+
+    window.addEventListener('mousemove', (e) => {
+      const rx = (e.clientX - window.innerWidth / 2) / (window.innerWidth / 2);
+      const ry = (e.clientY - window.innerHeight / 2) / (window.innerHeight / 2);
+      deckMouse.targetX = Math.max(-1, Math.min(1, rx));
+      deckMouse.targetY = Math.max(-1, Math.min(1, ry));
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => { deckMouse.targetX = 0; deckMouse.targetY = 0; });
+
+    document.getElementById('deck-prev').addEventListener('click', () => { deckProgress -= 1; });
+    document.getElementById('deck-next').addEventListener('click', () => { deckProgress += 1; });
+    const pauseBtn = document.getElementById('deck-pause');
+    pauseBtn.addEventListener('click', () => {
+      deckPaused = !deckPaused;
+      pauseBtn.setAttribute('aria-pressed', String(deckPaused));
+      pauseBtn.textContent = deckPaused ? 'Resume Spin' : 'Pause Spin';
+    });
+
+    function buildVolumetricCards(videosList) {
+      if (!cylinderWorld) return;
+      cylinderWorld.innerHTML = '';
+      volCards = [];
+
+      const mp4s = (videosList || []).filter((v) => v && v.src && !/youtu\.be|youtube\.com/i.test(v.src));
+      const videoPool = mp4s.length ? mp4s : CARD_VIDEOS_FALLBACK.map((src, idx) => ({
+        src, title: CARD_DETAILS[idx % CARD_DETAILS.length].name, category: 'Motion Sample'
+      }));
+
+      for (let i = 0; i < cardCount; i++) {
+        const item = videoPool[i % videoPool.length];
+        const details = CARD_DETAILS[i % CARD_DETAILS.length];
+        const cardTitle = (item.title || details.name).toUpperCase().slice(0, 22);
+        const card = document.createElement('div');
+        card.className = 'vol-card';
+
+        thicknessLayers.forEach((zOffset, layerIdx) => {
+          const isFront = layerIdx === thicknessLayers.length - 1;
+          const isBack = layerIdx === 0;
+          const slice = document.createElement('div');
+
+          if (!isFront && !isBack) {
+            slice.className = 'vol-slice mid';
+            slice.style.transform = `translateZ(${zOffset}px)`;
+          } else if (isFront) {
+            slice.className = 'vol-slice front';
+            slice.style.transform = `translateZ(${zOffset}px)`;
+            slice.innerHTML = `
+              <video class="vol-video" src="${item.src}" autoplay loop muted playsinline></video>
+              <div class="vol-front-ui">
+                <svg class="vol-chip" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M20 8H40V14C40.0016 14.5299 40.2128 15.0377 40.5875 15.4125C40.9623 15.7872 41.4701 15.9984 42 16H59V24H42C41.4701 24.0016 40.9623 24.2128 40.5875 24.5875C40.2128 24.9623 40.0016 25.4701 40 26V52H20V8ZM18 8H8.00039C4.47435 8 1.56576 10.6083 1.08 14H18V8ZM1 16V24V26V34V36V44H18V36H1V34H18V26H1V24H18V16H1ZM1.08 46C1.56576 49.3917 4.47435 52 8.00039 52H18V46H1.08ZM42 14V8H52.0004C55.5264 8 58.4342 10.6084 58.92 14H42ZM59 26H42V34H59V26ZM59 36H42V44H59V36ZM52.0004 52H42V46H58.92C58.4342 49.3916 55.5264 52 52.0004 52Z" fill="url(#chip_grad_${i})"/>
+                  <defs><linearGradient id="chip_grad_${i}" x1="30" y1="8" x2="30" y2="52" gradientUnits="userSpaceOnUse"><stop stop-color="white"/><stop offset="1" stop-color="#999999"/></linearGradient></defs>
+                </svg>
+                <div class="vol-brand-logo"><span style="font-family:'Archivo Black',sans-serif;font-size:15px;letter-spacing:0.06em;color:#fff;">OPAREEX</span></div>
+                <div class="vol-circles"><span></span><span></span></div>
+              </div>
+            `;
+          } else {
+            slice.className = 'vol-slice back';
+            slice.style.transform = `translateZ(${zOffset}px) rotateX(180deg)`;
+            slice.innerHTML = `
+              <div class="vol-back-blur"><video class="vol-video" src="${item.src}" autoplay loop muted playsinline></video></div>
+              <div class="vol-mag-stripe"></div>
+              <div class="vol-back-info">
+                <div class="vol-back-num">${details.number}</div>
+                <div class="vol-back-meta"><span>${cardTitle}</span><span style="opacity:0.4;">•</span><span>REEL 0${i + 1}</span></div>
+              </div>
+            `;
+          }
+          card.appendChild(slice);
+        });
+
+        cylinderWorld.appendChild(card);
+        volCards.push(card);
+      }
+
+      updateDeckMetrics();
+      if (!deckRafStarted) { deckRafStarted = true; requestAnimationFrame(renderDeckLoop); }
+    }
+
+    function renderDeckLoop() {
+      requestAnimationFrame(renderDeckLoop);
+      if (document.hidden || deckView.classList.contains('hidden')) return;
+
+      if (!deckPaused) deckProgress += 0.0016;
+      deckMouse.x += (deckMouse.targetX - deckMouse.x) * 0.08;
+      deckMouse.y += (deckMouse.targetY - deckMouse.y) * 0.08;
+
+      const h = cylinderStage ? cylinderStage.clientHeight : window.innerHeight;
+      const { cardH } = deckMetrics;
+      const rounded = Math.round(deckProgress);
+      const diff = deckProgress - rounded;
+      const easedDiff = Math.sign(diff) * Math.pow(Math.abs(diff) * 2, 4.2) / 2;
+      const virtualIdx = rounded + easedDiff;
+
+      const gap = 36, peekAmount = -55, D = 1350;
+
+      for (let i = 0; i < volCards.length; i++) {
+        const card = volCards[i];
+        let offset = i - virtualIdx;
+        const half = cardCount / 2;
+        while (offset > half) offset -= cardCount;
+        while (offset < -half) offset += cardCount;
+
+        const absOffset = Math.abs(offset);
+        const sign = Math.sign(offset);
+
+        if (absOffset > 3.0) { card.style.visibility = 'hidden'; continue; }
+        card.style.visibility = 'visible';
+
+        let y = 0, z = 0, rot = 0;
+        if (absOffset <= 1) {
+          const easedT = absOffset * absOffset * (3 - 2 * absOffset);
+          y = -sign * (easedT * (cardH + gap));
+          z = 400 + easedT * (220 - 400);
+          rot = easedT * 132;
+        } else if (absOffset <= 2) {
+          const t = absOffset - 1;
+          const easedT = t * t * (3 - 2 * t);
+          const yStart = cardH + gap;
+          const sEnd = D / (D + 60);
+          const yEnd = (h / 2 - peekAmount) / sEnd - (cardH / 2);
+          y = -sign * (yStart + easedT * (yEnd - yStart));
+          z = 220 + easedT * (-60 - 220);
+          rot = 132 + easedT * (175 - 132);
+        } else {
+          const t = Math.min(absOffset - 2, 1);
+          const easedT = t * t * (3 - 2 * t);
+          const sEnd2 = D / (D + 60);
+          const yEnd2 = (h / 2 - peekAmount) / sEnd2 - (cardH / 2);
+          const sEnd3 = D / (D + 250);
+          const yEnd3 = (h / 2 + 100) / sEnd3 + (cardH / 2);
+          y = -sign * (yEnd2 + easedT * (yEnd3 - yEnd2));
+          z = -60 + easedT * (-250 - (-60));
+          rot = 175 + easedT * (195 - 175);
+        }
+
+        const localRotX = -sign * rot;
+        const centerFactor = Math.max(0, 1 - absOffset);
+        const activeTiltX = -deckMouse.y * 12 * centerFactor;
+        const activeTiltY = deckMouse.x * 15 * centerFactor;
+
+        card.style.zIndex = String(Math.round(z));
+        card.style.transform = `translateY(${y.toFixed(2)}px) translateZ(${z.toFixed(2)}px) rotateX(${(localRotX + activeTiltX).toFixed(2)}deg) rotateY(${activeTiltY.toFixed(2)}deg) rotateZ(-3deg)`;
+      }
+    }
+
+    // 2. 3D CURVED SHELF, FLAT GRID & VIDEO REELS
     let PROJECTS = [], VIDEOS = [], tapes = [], N = 1, TOTAL = 3, s = 1, T = 1, lastActive = -1, dragging = false, didDrag = false, dragX0 = 0, dragT0 = 0, rafStarted = false;
-    const arcView = document.getElementById('arc-view'), gridView = document.getElementById('grid-view'), btnArc = document.getElementById('btn-arc-view'), btnGrid = document.getElementById('btn-grid-view');
-    btnArc.addEventListener('click', () => { btnArc.setAttribute('aria-pressed','true'); btnGrid.setAttribute('aria-pressed','false'); arcView.classList.remove('hidden'); gridView.classList.remove('active'); });
-    btnGrid.addEventListener('click', () => { btnArc.setAttribute('aria-pressed','false'); btnGrid.setAttribute('aria-pressed','true'); arcView.classList.add('hidden'); gridView.classList.add('active'); });
 
     function toYouTubeEmbed(url) {
       try {
@@ -204,6 +466,8 @@
     function renderAll(cfg) {
       PROJECTS = (cfg && Array.isArray(cfg.projects) && cfg.projects.length) ? cfg.projects : DEFAULT_DATA.projects;
       VIDEOS = (cfg && Array.isArray(cfg.videos) && cfg.videos.length) ? cfg.videos : DEFAULT_DATA.videos;
+
+      buildVolumetricCards(VIDEOS);
 
       const vg = document.getElementById('video-grid'); vg.innerHTML = '';
       VIDEOS.forEach((v) => {
@@ -249,6 +513,7 @@
     let lastT = performance.now();
     function tick(now) {
       requestAnimationFrame(tick);
+      if (arcView.classList.contains('hidden')) { lastT = now; return; }
       const dt = Math.min((now - lastT) / 1000, 0.05); lastT = now;
       s += (T - s) * (1 - Math.exp((dragging ? -18 : -6.2) * dt));
       const activeIdx = ((Math.round(s) % N) + N) % N;
@@ -291,7 +556,6 @@
     document.getElementById('detail-close').addEventListener('click', () => detailSheet.classList.remove('open'));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') detailSheet.classList.remove('open'); });
 
-    // Initial render with fallback immediately, then hydrate if config arrives
     renderAll(window.OPAREEX_CONFIG || DEFAULT_DATA);
     window.addEventListener('opareex:config', (e) => renderAll(e.detail));
   </script>
