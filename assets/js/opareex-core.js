@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OPAREEX CORE OS — CENTRAL SCRIPT (120FPS ENGINE & UX)
+   OPAREEX CORE OS — CENTRAL SCRIPT (120FPS ENGINE, UX & CLIENT ADVISOR)
    ========================================================================== */
 (function () {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -158,16 +158,11 @@
   let ringX = targetX, ringY = targetY;
   window.OPAREEX_POINTER = { x: targetX, y: targetY, active: false };
 
-  if (finePointer) {
-    window.addEventListener('pointermove', (e) => {
-      targetX = e.clientX;
-      targetY = e.clientY;
-      window.OPAREEX_POINTER.x = targetX;
-      window.OPAREEX_POINTER.y = targetY;
-      window.OPAREEX_POINTER.active = true;
-    }, { passive: true });
-
-    document.querySelectorAll('a, button, [role="button"], [data-cursor-label]').forEach((el) => {
+  function bindCursorHover(root) {
+    if (!finePointer) return;
+    (root || document).querySelectorAll('a, button, [role="button"], [data-cursor-label]').forEach((el) => {
+      if (el.dataset.curBound) return;
+      el.dataset.curBound = '1';
       el.addEventListener('pointerenter', () => {
         document.body.classList.add('cursor-active');
         const lbl = el.getAttribute('data-cursor-label');
@@ -181,6 +176,17 @@
         if (ring) ring.textContent = '';
       });
     });
+  }
+
+  if (finePointer) {
+    window.addEventListener('pointermove', (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      window.OPAREEX_POINTER.x = targetX;
+      window.OPAREEX_POINTER.y = targetY;
+      window.OPAREEX_POINTER.active = true;
+    }, { passive: true });
+    bindCursorHover(document);
   }
 
   const COUNT = 48;
@@ -229,4 +235,262 @@
     }
   }
   requestAnimationFrame(loop);
+
+  // ========================================================================
+  // OPAREEX PUBLIC CLIENT ADVISOR WIDGET (READ-ONLY CONVERSION CONCIERGE)
+  // ========================================================================
+  (function initClientAdvisor() {
+    const isPreview = window.location.search.includes('preview=1');
+    const isAdmin = /admin\.html/i.test(window.location.pathname);
+    if (isPreview || isAdmin) return;
+
+    const CHAT_KEY = 'opareex_advisor_chat_v1';
+    const WELCOME_TEXT = 'Welcome to Opareex. Need a bespoke website, motion edit, or official-API AI workflow? Tell me what you are building and I will map the right scope.';
+
+    const style = document.createElement('style');
+    style.id = 'opareex-advisor-style';
+    style.textContent = `
+      .op-adv-fab {
+        position: fixed; right: 22px; bottom: 22px; z-index: 75;
+        display: inline-flex; align-items: center; gap: 10px;
+        height: 46px; padding: 0 18px; border-radius: 999px;
+        background: rgba(14, 17, 23, 0.92); color: var(--ink, #f4f3ee);
+        border: 1px solid var(--lime-border, rgba(201,243,0,0.45));
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        box-shadow: 0 14px 36px rgba(0,0,0,0.65), 0 0 22px rgba(201,243,0,0.18);
+        font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500;
+        cursor: pointer; transition: transform 0.25s cubic-bezier(0.16,1,0.3,1), border-color 0.2s ease, box-shadow 0.25s ease;
+      }
+      .op-adv-fab:hover { transform: translateY(-2px); border-color: var(--lime, #c9f300); box-shadow: 0 18px 42px rgba(0,0,0,0.8), 0 0 28px rgba(201,243,0,0.32); }
+      .op-adv-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--lime, #c9f300); box-shadow: 0 0 10px var(--lime, #c9f300); }
+      .op-adv-panel {
+        position: fixed; right: 22px; bottom: 78px; z-index: 78;
+        width: min(390px, calc(100vw - 28px)); max-height: min(560px, calc(100svh - 108px));
+        background: rgba(11, 13, 18, 0.96); color: var(--ink, #f4f3ee);
+        border: 1px solid var(--lime-border, rgba(201,243,0,0.4));
+        border-radius: 22px; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+        box-shadow: 0 28px 80px rgba(0,0,0,0.85), 0 0 32px rgba(201,243,0,0.12);
+        display: flex; flex-direction: column; overflow: hidden;
+        opacity: 0; transform: translate3d(0, 14px, 0) scale(0.97); pointer-events: none;
+        transition: opacity 0.28s cubic-bezier(0.16,1,0.3,1), transform 0.28s cubic-bezier(0.16,1,0.3,1);
+      }
+      .op-adv-panel.open { opacity: 1; transform: translate3d(0, 0, 0) scale(1); pointer-events: auto; }
+      .op-adv-head {
+        padding: 14px 16px; border-bottom: 1px solid var(--border, rgba(244,243,238,0.12));
+        display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      }
+      .op-adv-title { font-family: 'DM Mono', monospace; font-size: 11.5px; color: var(--lime, #c9f300); letter-spacing: 0.08em; text-transform: uppercase; }
+      .op-adv-sub { font-size: 11.5px; color: var(--muted, rgba(244,243,238,0.68)); margin-top: 2px; }
+      .op-adv-head-btns { display: flex; gap: 6px; }
+      .op-adv-icon-btn {
+        padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border, rgba(244,243,238,0.14));
+        font-family: 'DM Mono', monospace; font-size: 10.5px; color: var(--muted, rgba(244,243,238,0.7));
+        cursor: pointer; background: rgba(255,255,255,0.03);
+      }
+      .op-adv-icon-btn:hover { border-color: var(--lime, #c9f300); color: var(--lime, #c9f300); }
+      .op-adv-msgs {
+        flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+        font-size: 13.5px; line-height: 1.55;
+      }
+      .op-adv-msg { max-width: 88%; padding: 10px 13px; border-radius: 14px; white-space: pre-wrap; word-break: break-word; }
+      .op-adv-msg.bot {
+        align-self: flex-start; background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(244,243,238,0.1); border-bottom-left-radius: 4px;
+      }
+      .op-adv-msg.user {
+        align-self: flex-end; background: var(--lime, #c9f300); color: var(--lime-ink, #111500);
+        font-weight: 500; border-bottom-right-radius: 4px;
+      }
+      .op-adv-brief-cta {
+        display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
+        padding: 7px 13px; border-radius: 999px;
+        background: var(--lime, #c9f300); color: var(--lime-ink, #111500);
+        font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 700; text-decoration: none;
+      }
+      .op-adv-quick {
+        padding: 0 14px 10px; display: flex; flex-wrap: wrap; gap: 6px;
+      }
+      .op-adv-chip {
+        padding: 5px 11px; border-radius: 999px; font-size: 11.5px;
+        background: rgba(201,243,0,0.08); border: 1px solid var(--lime-border, rgba(201,243,0,0.35));
+        color: var(--lime, #c9f300); cursor: pointer;
+      }
+      .op-adv-chip:hover { background: var(--lime, #c9f300); color: var(--lime-ink, #111500); }
+      .op-adv-form {
+        padding: 12px; border-top: 1px solid var(--border, rgba(244,243,238,0.12));
+        display: flex; gap: 8px; align-items: center; background: rgba(7,8,10,0.7);
+      }
+      .op-adv-input {
+        flex: 1; padding: 10px 13px; border-radius: 999px;
+        border: 1px solid var(--border, rgba(244,243,238,0.16));
+        background: #07080a; color: var(--ink, #f4f3ee); font-size: 13.5px; outline: none;
+      }
+      .op-adv-input:focus { border-color: var(--lime, #c9f300); }
+      .op-adv-send {
+        height: 38px; padding: 0 15px; border-radius: 999px;
+        background: var(--lime, #c9f300); color: var(--lime-ink, #111500);
+        font-weight: 700; font-size: 12.5px; cursor: pointer; flex-shrink: 0;
+      }
+      .op-adv-send:disabled { opacity: 0.5; cursor: not-allowed; }
+      @media (max-width: 640px) {
+        .op-adv-fab { right: 14px; bottom: 14px; height: 42px; padding: 0 14px; font-size: 11px; }
+        .op-adv-panel { right: 14px; bottom: 66px; width: calc(100vw - 28px); }
+      }
+    `;
+    document.head.appendChild(style);
+
+    const fab = document.createElement('button');
+    fab.type = 'button';
+    fab.className = 'op-adv-fab';
+    fab.setAttribute('aria-label', 'Open Opareex AI Advisor');
+    fab.setAttribute('aria-expanded', 'false');
+    fab.innerHTML = `<span class="op-adv-pulse"></span><span>Ask Opareex AI</span>`;
+
+    const panel = document.createElement('section');
+    panel.className = 'op-adv-panel';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-label', 'Opareex Studio Client Advisor');
+    panel.innerHTML = `
+      <div class="op-adv-head">
+        <div>
+          <div class="op-adv-title">OPAREEX // CLIENT ADVISOR</div>
+          <div class="op-adv-sub">Instant scope &amp; service guidance</div>
+        </div>
+        <div class="op-adv-head-btns">
+          <button type="button" class="op-adv-icon-btn" id="op-adv-clear">Clear</button>
+          <button type="button" class="op-adv-icon-btn" id="op-adv-close" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="op-adv-msgs" id="op-adv-msgs"></div>
+      <div class="op-adv-quick" id="op-adv-quick">
+        <button type="button" class="op-adv-chip" data-q="I need a custom website for my brand">Website Build</button>
+        <button type="button" class="op-adv-chip" data-q="Can you automate Instagram & WhatsApp support?">AI / WhatsApp Bot</button>
+        <button type="button" class="op-adv-chip" data-q="How does video editing & reel repurposing work?">Video Editing</button>
+      </div>
+      <form class="op-adv-form" id="op-adv-form">
+        <input class="op-adv-input" id="op-adv-input" type="text" placeholder="Ask about websites, AI, or pricing..." maxlength="600" autocomplete="off" />
+        <button class="op-adv-send" id="op-adv-send" type="submit">Send</button>
+      </form>
+    `;
+
+    document.body.appendChild(fab);
+    document.body.appendChild(panel);
+    bindCursorHover(fab);
+    bindCursorHover(panel);
+
+    const msgsEl = panel.querySelector('#op-adv-msgs');
+    const quickEl = panel.querySelector('#op-adv-quick');
+    const formEl = panel.querySelector('#op-adv-form');
+    const inputEl = panel.querySelector('#op-adv-input');
+    const sendBtn = panel.querySelector('#op-adv-send');
+
+    let history = [];
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(CHAT_KEY) || '[]');
+      if (Array.isArray(saved) && saved.length) history = saved;
+    } catch {}
+
+    function saveHistory() {
+      try { sessionStorage.setItem(CHAT_KEY, JSON.stringify(history.slice(-14))); } catch {}
+    }
+
+    function appendMessage(role, text, suggestedService) {
+      const wrap = document.createElement('div');
+      wrap.className = 'op-adv-msg ' + (role === 'user' ? 'user' : 'bot');
+      wrap.textContent = text;
+
+      if (role !== 'user' && suggestedService) {
+        const br = document.createElement('br');
+        const link = document.createElement('a');
+        link.className = 'op-adv-brief-cta';
+        link.href = 'contact.html?service=' + encodeURIComponent(suggestedService);
+        link.textContent = `Open Scope Builder: ${suggestedService} →`;
+        wrap.appendChild(br);
+        wrap.appendChild(link);
+      }
+
+      msgsEl.appendChild(wrap);
+      msgsEl.scrollTop = msgsEl.scrollHeight;
+      return wrap;
+    }
+
+    function renderInitial() {
+      msgsEl.innerHTML = '';
+      if (!history.length) {
+        appendMessage('model', WELCOME_TEXT, null);
+        quickEl.style.display = 'flex';
+      } else {
+        quickEl.style.display = 'none';
+        history.forEach((m) => appendMessage(m.role, m.text, m.suggestedService || null));
+      }
+    }
+    renderInitial();
+
+    function setOpen(open) {
+      panel.classList.toggle('open', open);
+      fab.setAttribute('aria-expanded', String(open));
+      if (open) setTimeout(() => inputEl.focus(), 120);
+    }
+
+    fab.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
+    panel.querySelector('#op-adv-close').addEventListener('click', () => setOpen(false));
+    panel.querySelector('#op-adv-clear').addEventListener('click', () => {
+      history = [];
+      saveHistory();
+      renderInitial();
+    });
+
+    async function sendQuery(text) {
+      const clean = text.trim();
+      if (!clean) return;
+      quickEl.style.display = 'none';
+      appendMessage('user', clean, null);
+
+      const priorHistory = history.slice();
+      history.push({ role: 'user', text: clean });
+      saveHistory();
+
+      sendBtn.disabled = true;
+      inputEl.disabled = true;
+      const typingNode = appendMessage('model', 'Thinking...', null);
+
+      try {
+        const res = await fetch('/api/concierge', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: clean,
+            history: priorHistory,
+            page: window.location.pathname
+          })
+        });
+        const data = await res.json();
+        typingNode.remove();
+        const replyText = data.reply || 'Feel free to send your project scope on contact.html or email opareexinfo@gmail.com.';
+        const svc = data.suggestedService || null;
+        appendMessage('model', replyText, svc);
+        history.push({ role: 'model', text: replyText, suggestedService: svc });
+        saveHistory();
+      } catch {
+        typingNode.remove();
+        const fallback = 'I could not reach the live studio line right now. Please share your project brief on contact.html or email opareexinfo@gmail.com.';
+        appendMessage('model', fallback, null);
+      } finally {
+        sendBtn.disabled = false;
+        inputEl.disabled = false;
+        inputEl.focus();
+      }
+    }
+
+    formEl.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = inputEl.value;
+      inputEl.value = '';
+      sendQuery(val);
+    });
+
+    quickEl.querySelectorAll('.op-adv-chip').forEach((chip) => {
+      chip.addEventListener('click', () => sendQuery(chip.getAttribute('data-q')));
+    });
+  })();
 })();
