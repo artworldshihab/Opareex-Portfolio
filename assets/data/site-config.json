@@ -7,7 +7,8 @@
     "facebookUrl": "https://facebook.com/opareex",
     "instagram": "@opareex",
     "instagramUrl": "https://instagram.com/opareex",
-    "siteUrl": "https://opareex.vercel.app"
+    "siteUrl": "https://opareex.vercel.app",
+    "avatar": ""
   },
   "theme": {
     "bg": "#07080a",
