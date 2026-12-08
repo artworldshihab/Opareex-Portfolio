@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OPAREEX CORE OS — CENTRAL SCRIPT (240HZ ENGINE & DRAGGABLE AI ADVISOR)
+   OPAREEX CORE OS — CENTRAL SCRIPT (240HZ ENGINE & BRANDED DRAGGABLE AI)
    ========================================================================== */
 (function () {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -46,7 +46,6 @@
     } catch {}
   })();
 
-  // rAF-throttled Scroll Progress Hairline
   const progressBar = document.getElementById('scroll-progress');
   let progressTicking = false;
   function updateProgress() {
@@ -61,7 +60,6 @@
   }, { passive: true });
   updateProgress();
 
-  // Mobile Drawer Control
   const burger = document.getElementById('burger-btn');
   const drawer = document.getElementById('mobile-drawer');
   const drawerClose = document.getElementById('drawer-close');
@@ -76,7 +74,6 @@
   if (drawer) drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => toggleDrawer(false)));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleDrawer(false); });
 
-  // Scroll Reveal Observer
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
@@ -84,7 +81,6 @@
   }, { threshold: 0.06 });
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-  // Scramble Hover FX
   const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   document.querySelectorAll('[data-scramble]').forEach((el) => {
     const orig = el.textContent;
@@ -100,7 +96,6 @@
     });
   });
 
-  // 240Hz Zero-Fight Card Tilt
   if (finePointer && !reducedMotion) {
     document.querySelectorAll('.tilt-card').forEach((card) => {
       let rect = null, rafId = 0, tx = 0, ty = 0;
@@ -125,7 +120,6 @@
     });
   }
 
-  // 240Hz Custom Cursor + Lightweight Ambient Particles (dpr=1)
   const dot = document.getElementById('op-cursor-dot');
   const ring = document.getElementById('op-cursor-ring');
   const canvas = document.getElementById('op-ambient-canvas');
@@ -222,7 +216,7 @@
   requestAnimationFrame(loop);
 
   // ========================================================================
-  // UNIQUE DRAGGABLE ORBITAL AI BUTTON & CLIENT ADVISOR (240HZ SMOOTH)
+  // BRANDED DRAGGABLE OPAREEX LOGO AI BUTTON + CLIENT ADVISOR
   // ========================================================================
   (function initClientAdvisor() {
     const isPreview = window.location.search.includes('preview=1');
@@ -239,31 +233,38 @@
       .op-adv-fab {
         position: fixed; left: 0; top: 0; z-index: 76;
         display: inline-flex; align-items: center; gap: 10px;
-        height: 48px; padding: 0 18px 0 12px; border-radius: 999px;
-        background: linear-gradient(135deg, #151922 0%, #0b0d12 100%);
+        height: 50px; padding: 0 16px 0 9px; border-radius: 999px;
+        background: linear-gradient(145deg, #161b24 0%, #090b10 100%);
         color: var(--ink, #f4f3ee);
-        border: 1px solid var(--lime-border, rgba(201,243,0,0.48));
-        box-shadow: 0 14px 36px rgba(0,0,0,0.72), 0 0 24px rgba(201,243,0,0.18), inset 0 1px 0 rgba(255,255,255,0.08);
+        border: 1px solid var(--lime-border, rgba(201,243,0,0.5));
+        box-shadow: 0 14px 38px rgba(0,0,0,0.78), 0 0 24px rgba(201,243,0,0.18), inset 0 1px 0 rgba(255,255,255,0.1);
         font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 500;
         cursor: grab; touch-action: none; user-select: none; will-change: transform;
         transition: border-color 0.2s ease, box-shadow 0.2s ease;
       }
-      .op-adv-fab:hover { border-color: var(--lime, #c9f300); box-shadow: 0 18px 42px rgba(0,0,0,0.85), 0 0 30px rgba(201,243,0,0.34); }
-      .op-adv-fab.dragging { cursor: grabbing; border-color: var(--lime, #c9f300); box-shadow: 0 24px 54px rgba(0,0,0,0.9), 0 0 36px rgba(201,243,0,0.45); }
+      .op-adv-fab:hover { border-color: var(--lime, #c9f300); box-shadow: 0 18px 46px rgba(0,0,0,0.88), 0 0 32px rgba(201,243,0,0.36); }
+      .op-adv-fab.dragging { cursor: grabbing; border-color: var(--lime, #c9f300); box-shadow: 0 24px 54px rgba(0,0,0,0.92), 0 0 40px rgba(201,243,0,0.48); }
       .op-adv-orb {
-        position: relative; width: 26px; height: 26px; border-radius: 50%;
+        position: relative; width: 32px; height: 32px; border-radius: 50%;
         display: grid; place-items: center; flex-shrink: 0;
-        background: radial-gradient(circle, rgba(201,243,0,0.22), rgba(201,243,0,0.04));
-        border: 1px solid rgba(201,243,0,0.45);
+        background: radial-gradient(circle, rgba(201,243,0,0.22), #0b0e14 76%);
+        border: 1px solid rgba(201,243,0,0.42);
       }
       .op-adv-orb-ring {
         position: absolute; inset: -3px; border-radius: 50%;
-        border: 1.5px dashed rgba(201,243,0,0.65);
-        animation: opOrbSpin 9s linear infinite;
+        border: 1.5px dashed rgba(201,243,0,0.72);
+        animation: opOrbSpin 8s linear infinite;
       }
-      .op-adv-orb-core { width: 8px; height: 8px; border-radius: 50%; background: var(--lime, #c9f300); box-shadow: 0 0 10px var(--lime, #c9f300); }
+      .op-adv-logo {
+        width: 20px; height: 20px; object-fit: contain; border-radius: 5px;
+        pointer-events: none; position: relative; z-index: 2;
+        filter: drop-shadow(0 0 8px rgba(201,243,0,0.55));
+      }
       @keyframes opOrbSpin { to { transform: rotate(360deg); } }
-      .op-adv-grip { opacity: 0.35; font-size: 12px; letter-spacing: -1px; margin-left: 2px; }
+      .op-adv-tag { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1; }
+      .op-adv-tag strong { font-size: 11.5px; letter-spacing: 0.06em; color: var(--ink, #f4f3ee); }
+      .op-adv-tag span { font-size: 9px; letter-spacing: 0.1em; color: var(--lime, #c9f300); text-transform: uppercase; }
+      .op-adv-grip { opacity: 0.38; font-size: 12px; letter-spacing: -1px; margin-left: 2px; }
       .op-adv-panel {
         position: fixed; left: 0; top: 0; z-index: 78;
         width: min(390px, calc(100vw - 24px)); height: min(520px, calc(100svh - 108px));
@@ -280,8 +281,10 @@
         padding: 14px 16px; border-bottom: 1px solid var(--border, rgba(244,243,238,0.12));
         display: flex; justify-content: space-between; align-items: center; gap: 10px;
       }
+      .op-adv-head-brand { display: flex; align-items: center; gap: 10px; }
+      .op-adv-head-brand img { width: 24px; height: 24px; border-radius: 6px; }
       .op-adv-title { font-family: 'DM Mono', monospace; font-size: 11.5px; color: var(--lime, #c9f300); letter-spacing: 0.08em; text-transform: uppercase; }
-      .op-adv-sub { font-size: 11.5px; color: var(--muted, rgba(244,243,238,0.68)); margin-top: 2px; }
+      .op-adv-sub { font-size: 11px; color: var(--muted, rgba(244,243,238,0.68)); margin-top: 2px; }
       .op-adv-head-btns { display: flex; gap: 6px; }
       .op-adv-icon-btn {
         padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border, rgba(244,243,238,0.14));
@@ -316,7 +319,14 @@
     fab.setAttribute('aria-label', 'Drag or click to open Opareex AI Advisor');
     fab.setAttribute('aria-expanded', 'false');
     fab.setAttribute('data-cursor-label', 'AI');
-    fab.innerHTML = `<span class="op-adv-orb"><span class="op-adv-orb-ring"></span><span class="op-adv-orb-core"></span></span><span>OPAREEX AI</span><span class="op-adv-grip" aria-hidden="true">⋮⋮</span>`;
+    fab.innerHTML = `
+      <span class="op-adv-orb">
+        <span class="op-adv-orb-ring"></span>
+        <img class="op-adv-logo" src="assets/images/opareex-mark.svg" alt="" />
+      </span>
+      <span class="op-adv-tag"><strong>OPAREEX AI</strong><span>Client Advisor</span></span>
+      <span class="op-adv-grip" aria-hidden="true">⋮⋮</span>
+    `;
 
     const panel = document.createElement('section');
     panel.className = 'op-adv-panel';
@@ -324,9 +334,12 @@
     panel.setAttribute('aria-label', 'Opareex Studio Client Advisor');
     panel.innerHTML = `
       <div class="op-adv-head">
-        <div>
-          <div class="op-adv-title">OPAREEX // CLIENT ADVISOR</div>
-          <div class="op-adv-sub">Drag AI button anywhere · Instant scope help</div>
+        <div class="op-adv-head-brand">
+          <img src="assets/images/opareex-mark.svg" alt="" />
+          <div>
+            <div class="op-adv-title">OPAREEX // ADVISOR</div>
+            <div class="op-adv-sub">Drag logo anywhere · Instant scope help</div>
+          </div>
         </div>
         <div class="op-adv-head-btns">
           <button type="button" class="op-adv-icon-btn" id="op-adv-clear">Clear</button>
@@ -350,16 +363,15 @@
     bindCursorHover(fab);
     bindCursorHover(panel);
 
-    // Draggable 240Hz positioning + smart panel quadrant placement
-    let pos = { x: window.innerWidth - 196, y: window.innerHeight - 70 };
+    let pos = { x: window.innerWidth - 208, y: window.innerHeight - 72 };
     try {
       const savedPos = JSON.parse(localStorage.getItem(POS_KEY) || 'null');
       if (savedPos && Number.isFinite(savedPos.x) && Number.isFinite(savedPos.y)) pos = savedPos;
     } catch {}
 
     function clampPos(x, y) {
-      const fw = fab.offsetWidth || 170;
-      const fh = fab.offsetHeight || 48;
+      const fw = fab.offsetWidth || 184;
+      const fh = fab.offsetHeight || 50;
       return {
         x: Math.max(12, Math.min(window.innerWidth - fw - 12, x)),
         y: Math.max(84, Math.min(window.innerHeight - fh - 12, y))
@@ -367,8 +379,8 @@
     }
 
     function placePanelNearFab() {
-      const fw = fab.offsetWidth || 170;
-      const fh = fab.offsetHeight || 48;
+      const fw = fab.offsetWidth || 184;
+      const fh = fab.offsetHeight || 50;
       const pw = Math.min(390, window.innerWidth - 24);
       const ph = Math.min(520, window.innerHeight - 108);
       let pxPos = (pos.x + pw <= window.innerWidth - 12) ? pos.x : (pos.x + fw - pw);
@@ -399,16 +411,12 @@
 
     fab.addEventListener('pointermove', (e) => {
       if (!dragging) return;
-      const dx = e.clientX - startPtrX;
-      const dy = e.clientY - startPtrY;
+      const dx = e.clientX - startPtrX, dy = e.clientY - startPtrY;
       if (!moved && Math.hypot(dx, dy) > 6) moved = true;
       if (!moved) return;
       pos = clampPos(baseX + dx, baseY + dy);
       if (!dragRaf) {
-        dragRaf = requestAnimationFrame(() => {
-          dragRaf = 0;
-          applyFabPos();
-        });
+        dragRaf = requestAnimationFrame(() => { dragRaf = 0; applyFabPos(); });
       }
     });
 
@@ -480,9 +488,7 @@
 
     panel.querySelector('#op-adv-close').addEventListener('click', () => setOpen(false));
     panel.querySelector('#op-adv-clear').addEventListener('click', () => {
-      history = [];
-      saveHistory();
-      renderInitial();
+      history = []; saveHistory(); renderInitial();
     });
 
     async function sendQuery(text) {
@@ -495,8 +501,7 @@
       history.push({ role: 'user', text: clean });
       saveHistory();
 
-      sendBtn.disabled = true;
-      inputEl.disabled = true;
+      sendBtn.disabled = true; inputEl.disabled = true;
       const typingNode = appendMessage('model', 'Thinking...', null);
 
       try {
@@ -516,19 +521,14 @@
         typingNode.remove();
         appendMessage('model', 'I could not reach the live studio line right now. Please share your project brief on contact.html or email opareexinfo@gmail.com.', null);
       } finally {
-        sendBtn.disabled = false;
-        inputEl.disabled = false;
-        inputEl.focus();
+        sendBtn.disabled = false; inputEl.disabled = false; inputEl.focus();
       }
     }
 
     formEl.addEventListener('submit', (e) => {
       e.preventDefault();
-      const val = inputEl.value;
-      inputEl.value = '';
-      sendQuery(val);
+      const val = inputEl.value; inputEl.value = ''; sendQuery(val);
     });
-
     quickEl.querySelectorAll('.op-adv-chip').forEach((chip) => {
       chip.addEventListener('click', () => sendQuery(chip.getAttribute('data-q')));
     });
