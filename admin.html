@@ -22,126 +22,58 @@
       --adm-border-accent: rgba(201, 243, 0, 0.42);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--adm-bg);
-      color: var(--adm-ink);
-      font-family: 'DM Sans', system-ui, sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
+    body { background: var(--adm-bg); color: var(--adm-ink); font-family: 'DM Sans', system-ui, sans-serif; min-height: 100vh; overflow-x: hidden; }
     .mono { font-family: 'DM Mono', monospace; }
     button, input, select, textarea { font: inherit; color: inherit; }
     button { cursor: pointer; background: none; border: 0; }
     a { color: inherit; text-decoration: none; }
 
-    .gate {
-      position: fixed; inset: 0; z-index: 1000;
-      background: radial-gradient(circle at 50% 35%, #151f0d, #050608 75%);
-      display: grid; place-items: center; padding: 20px;
-    }
+    .gate { position: fixed; inset: 0; z-index: 1000; background: radial-gradient(circle at 50% 35%, #151f0d, #050608 75%); display: grid; place-items: center; padding: 20px; }
     .gate.hidden { display: none; }
-    .gate-card {
-      width: 100%; max-width: 440px;
-      background: var(--adm-panel); border: 1px solid var(--adm-border-accent);
-      border-radius: 24px; padding: 34px;
-      box-shadow: 0 30px 100px rgba(0,0,0,0.9), 0 0 40px rgba(201,243,0,0.15);
-    }
-    .inp {
-      width: 100%; padding: 12px 14px; border-radius: 10px;
-      background: #06070a; border: 1px solid var(--adm-border); color: var(--adm-ink);
-    }
+    .gate-card { width: 100%; max-width: 440px; background: var(--adm-panel); border: 1px solid var(--adm-border-accent); border-radius: 24px; padding: 34px; box-shadow: 0 30px 100px rgba(0,0,0,0.9), 0 0 40px rgba(201,243,0,0.15); }
+    .inp { width: 100%; padding: 12px 14px; border-radius: 10px; background: #06070a; border: 1px solid var(--adm-border); color: var(--adm-ink); }
     .inp:focus { outline: none; border-color: var(--adm-accent); box-shadow: 0 0 14px rgba(201,243,0,0.25); }
-    .btn-lime {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 22px; border-radius: 999px;
-      background: var(--adm-accent); color: var(--adm-accent-ink);
-      font-weight: 700; font-size: 13.5px;
-      box-shadow: 0 0 20px rgba(201, 243, 0, 0.35);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
+    .btn-lime { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; border-radius: 999px; background: var(--adm-accent); color: var(--adm-accent-ink); font-weight: 700; font-size: 13.5px; box-shadow: 0 0 20px rgba(201, 243, 0, 0.35); transition: transform 0.2s ease, box-shadow 0.2s ease; }
     .btn-lime:hover { transform: translateY(-1px); box-shadow: 0 0 30px rgba(201, 243, 0, 0.55); }
     .btn-lime:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-out {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 9px 15px; border-radius: 999px;
-      border: 1px solid var(--adm-border); background: var(--adm-card); font-size: 12.5px;
-    }
+    .btn-out { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 15px; border-radius: 999px; border: 1px solid var(--adm-border); background: var(--adm-card); font-size: 12.5px; }
     .btn-out:hover, .btn-out.active { border-color: var(--adm-accent); color: var(--adm-accent); }
+    .btn-warn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(255, 189, 46, 0.5); background: rgba(255, 189, 46, 0.1); color: #ffd369; font-size: 12.5px; font-weight: 600; }
+    .btn-warn:hover { border-color: #ffbd2e; background: rgba(255, 189, 46, 0.2); }
 
-    .topbar {
-      position: sticky; top: 0; z-index: 50;
-      padding: 12px 24px; background: rgba(5, 6, 8, 0.94); backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--adm-border);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-    }
+    .topbar { position: sticky; top: 0; z-index: 50; padding: 12px 24px; background: rgba(5, 6, 8, 0.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--adm-border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .agent-brand { display: flex; align-items: center; gap: 12px; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px;
-      border-radius: 999px; border: 1px solid var(--adm-border); background: var(--adm-card);
-      font-family: 'DM Mono', monospace; font-size: 11px; color: var(--adm-muted);
-    }
+    .pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--adm-border); background: var(--adm-card); font-family: 'DM Mono', monospace; font-size: 11px; color: var(--adm-muted); }
     .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--adm-accent); box-shadow: 0 0 8px var(--adm-accent); }
     .dot-wait { width: 7px; height: 7px; border-radius: 50%; background: #ffbd2e; }
 
-    .workspace {
-      max-width: 1540px; margin: 0 auto; padding: 20px;
-      display: grid; grid-template-columns: 240px 1.15fr 0.95fr; gap: 18px; align-items: start;
-    }
-    .sidebar, .main-deck, .preview-deck {
-      background: var(--adm-panel); border: 1px solid var(--adm-border); border-radius: 20px; padding: 20px;
-    }
+    .workspace { max-width: 1540px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 245px 1.15fr 0.95fr; gap: 18px; align-items: start; }
+    .sidebar, .main-deck, .preview-deck { background: var(--adm-panel); border: 1px solid var(--adm-border); border-radius: 20px; padding: 20px; }
     .sidebar { display: flex; flex-direction: column; gap: 8px; position: sticky; top: 76px; }
-    .nav-btn {
-      text-align: left; padding: 11px 14px; border-radius: 12px; font-size: 13.5px;
-      color: var(--adm-muted); border: 1px solid transparent; display: flex; justify-content: space-between;
-    }
-    .nav-btn.active {
-      background: rgba(201, 243, 0, 0.1); border-color: var(--adm-border-accent); color: var(--adm-accent); font-weight: 600;
-    }
+    .nav-btn { text-align: left; padding: 11px 14px; border-radius: 12px; font-size: 13.5px; color: var(--adm-muted); border: 1px solid transparent; display: flex; justify-content: space-between; }
+    .nav-btn.active { background: rgba(201, 243, 0, 0.1); border-color: var(--adm-border-accent); color: var(--adm-accent); font-weight: 600; }
 
     .deck-view { display: none; flex-direction: column; gap: 16px; }
     .deck-view.active { display: flex; }
 
-    .agent-terminal {
-      height: 340px; overflow-y: auto; padding: 16px; border-radius: 14px;
-      background: #050608; border: 1px solid var(--adm-border); border-left: 2px solid var(--adm-accent);
-      font-family: 'DM Mono', monospace; font-size: 12.5px; line-height: 1.65;
-      display: flex; flex-direction: column; gap: 10px;
-    }
+    .agent-terminal { height: 340px; overflow-y: auto; padding: 16px; border-radius: 14px; background: #050608; border: 1px solid var(--adm-border); border-left: 2px solid var(--adm-accent); font-family: 'DM Mono', monospace; font-size: 12.5px; line-height: 1.65; display: flex; flex-direction: column; gap: 10px; }
     .agent-msg.cmd { color: var(--adm-accent); }
     .agent-msg.bot { color: var(--adm-ink); }
-    .agent-msg.diff {
-      color: #b7c2d0; font-size: 11px; background: #0c1017;
-      padding: 10px 12px; border-radius: 8px; border: 1px solid var(--adm-border);
-      white-space: pre-wrap; overflow-x: auto;
-    }
+    .agent-msg.diff { color: #b7c2d0; font-size: 11px; background: #0c1017; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--adm-border); white-space: pre-wrap; overflow-x: auto; }
     .agent-msg.err { color: #ff8e8e; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field label { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--adm-muted); text-transform: uppercase; }
+    .snap-card { padding: 14px; border-radius: 12px; background: var(--adm-card); border: 1px solid var(--adm-border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
 
     .preview-deck { position: sticky; top: 76px; display: flex; flex-direction: column; gap: 12px; }
-    .preview-frame {
-      width: 100%; height: 550px; border-radius: 14px;
-      border: 1px solid var(--adm-border-accent); background: #000;
-      box-shadow: 0 0 28px rgba(201, 243, 0, 0.08);
-    }
-    .toast {
-      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
-      padding: 12px 24px; border-radius: 999px; background: var(--adm-accent); color: var(--adm-accent-ink);
-      font-weight: 700; font-size: 13.5px; z-index: 2000; display: none;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-    }
+    .preview-frame { width: 100%; height: 550px; border-radius: 14px; border: 1px solid var(--adm-border-accent); background: #000; box-shadow: 0 0 28px rgba(201, 243, 0, 0.08); }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 12px 24px; border-radius: 999px; background: var(--adm-accent); color: var(--adm-accent-ink); font-weight: 700; font-size: 13.5px; z-index: 2000; display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
     .toast.show { display: block; }
 
-    @media (max-width: 1200px) {
-      .workspace { grid-template-columns: 1fr; }
-      .sidebar, .preview-deck { position: static; }
-    }
-    @media (max-width: 640px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 1200px) { .workspace { grid-template-columns: 1fr; } .sidebar, .preview-deck { position: static; } }
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -154,9 +86,7 @@
           <div style="font-weight:700;font-size:18px;">Authenticate Operator</div>
         </div>
       </div>
-      <p style="font-size:13.5px;color:var(--adm-muted);margin-bottom:16px;">
-        Enter your secret studio passcode to unlock autonomous codebase access, AI co-pilot, and live deploy.
-      </p>
+      <p style="font-size:13.5px;color:var(--adm-muted);margin-bottom:16px;">Enter your secret studio passcode to unlock autonomous codebase access, Time-Machine recovery, and live deploy.</p>
       <input class="inp" id="login-pass" type="password" placeholder="Enter studio passcode..." required autocomplete="current-password" />
       <div id="login-env-info" class="mono" style="font-size:11px;color:var(--adm-muted);margin:12px 0;">Checking system status...</div>
       <div id="login-err" class="mono" style="font-size:12px;color:#ff8e8e;margin-bottom:12px;"></div>
@@ -172,13 +102,15 @@
       <img src="assets/images/opareex-mark.svg" alt="" style="width:32px;height:32px;" />
       <div>
         <div class="mono" style="color:var(--adm-accent);font-size:13px;font-weight:600;">OPAREEX AGENT // AUTONOMOUS STUDIO KERNEL</div>
-        <div class="mono" style="font-size:10.5px;color:var(--adm-muted);">FULL CODEBASE CONTROL · VISION AI ACTIVE</div>
+        <div class="mono" style="font-size:10.5px;color:var(--adm-muted);">NIGHT VALLEY LOCKED · TIME-MACHINE SNAPSHOTS ACTIVE</div>
       </div>
     </div>
 
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
       <span class="pill" id="pill-gemini"><i class="dot-wait"></i><span>Gemini Vision</span></span>
       <span class="pill" id="pill-github"><i class="dot-wait"></i><span>GitHub Commits</span></span>
+      <button class="btn-warn" id="btn-undo-last" type="button" title="Restore previous snapshot">↶ Undo Last</button>
+      <button class="btn-warn" id="btn-factory-reset" type="button" title="Restore clean factory state">⟲ Factory Reset</button>
       <button class="btn-out" id="btn-export" type="button">Backup JSON</button>
       <button class="btn-lime" id="btn-deploy" type="button">Commit &amp; Deploy Live →</button>
       <button class="btn-out" id="btn-logout" type="button">Lock Agent</button>
@@ -189,19 +121,20 @@
     <aside class="sidebar">
       <button class="nav-btn active" data-tab="agent" type="button"><span>1. Agent Terminal &amp; Vision</span><span>⌘</span></button>
       <button class="nav-btn" data-tab="codebase" type="button"><span>2. File Explorer</span><span>📂</span></button>
-      <button class="nav-btn" data-tab="engine" type="button"><span>3. 3D &amp; Theme Engine</span><span>◈</span></button>
+      <button class="nav-btn" data-tab="engine" type="button"><span>3. Night Valley &amp; Theme</span><span>◈</span></button>
       <button class="nav-btn" data-tab="copy" type="button"><span>4. Copy &amp; Channels</span><span>✎</span></button>
       <button class="nav-btn" data-tab="videos" type="button"><span>5. Video Samples</span><span>▶</span></button>
       <button class="nav-btn" data-tab="security" type="button"><span>6. Security &amp; Passcode</span><span>🔒</span></button>
+      <button class="nav-btn" data-tab="recovery" type="button"><span>7. Recovery &amp; Snapshots</span><span>⟲</span></button>
       <a class="btn-out" href="index.html" target="_blank" style="margin-top:12px;justify-content:center;">Open Production Site ↗</a>
     </aside>
 
     <section class="main-deck">
       <div class="deck-view active" id="deck-agent">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
           <div>
-            <span class="mono" style="color:var(--adm-accent);font-size:11px;">// AUTONOMOUS AI ENGINEER (VISION + CODE)</span>
-            <h2 style="font-size:21px;margin-top:4px;">Command &amp; Drop Screenshots</h2>
+            <span class="mono" style="color:var(--adm-accent);font-size:11px;">// AUTONOMOUS AI ENGINEER (VISION + TIME-MACHINE)</span>
+            <h2 style="font-size:21px;margin-top:4px;">Prompt Changes or Instant Rollback</h2>
           </div>
           <label class="mono" style="font-size:11px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--adm-muted);">
             <input type="checkbox" id="chk-auto-deploy" checked />
@@ -210,27 +143,29 @@
         </div>
 
         <div class="agent-terminal" id="agent-log">
-          <div class="agent-msg bot"><strong>OPAREEX AGENT:</strong> Kernel initialized with Vision capabilities. Type instructions or paste/attach screenshots (Ctrl+V) of UI bugs, and I will update your site directly.</div>
+          <div class="agent-msg bot"><strong>OPAREEX AGENT:</strong> Ready. Every edit automatically saves a Time-Machine snapshot. Type any design/content/video prompt, attach a screenshot (Ctrl+V), or type <code>undo</code> / <code>rollback</code> / <code>reset</code> to restore your clean state in 1 command.</div>
         </div>
 
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <button class="btn-out q-cmd" data-cmd="Switch 3D hero scene to halo and set electric lime accent #c9f300" type="button">Use Halo Prism</button>
-          <button class="btn-out q-cmd" data-cmd="Switch 3D hero scene to facet and set animationSpeed to 1.3" type="button">Use Facet Shards</button>
-          <button class="btn-out q-cmd" data-cmd="Add a new YouTube showreel video titled 'Cyberpunk Motion Lab' to videos list" type="button">+ Add Video Sample</button>
+          <button class="btn-out q-cmd" data-cmd="Keep Night Valley animationSpeed at 1.2 and set electric lime accent #c9f300" type="button">Clean Night Valley</button>
+          <button class="btn-out q-cmd" data-cmd="Add a new MP4 reel titled 'Brand Motion Reel' to videos list" type="button">+ Add Reel Sample</button>
+          <button class="btn-out q-cmd" data-cmd="Make sure instagram is @opareex and email is opareexinfo@gmail.com" type="button">Fix @opareex Handle</button>
+          <button class="btn-warn q-cmd" data-cmd="rollback" type="button">↶ Undo Last Change</button>
+          <button class="btn-warn q-cmd" data-cmd="factory reset" type="button">⟲ Reset Clean Studio</button>
         </div>
 
-        <form id="agent-form" style="display:flex; flex-direction:column; gap:10px;">
-          <div style="display:flex; gap:10px; align-items:center;">
-            <input class="inp" id="agent-input" type="text" placeholder="agent@opareex:~# Type instructions or drop screenshot..." style="flex:1;" />
-            <label class="btn-out" style="cursor:pointer; white-space:nowrap; margin:0;" title="Upload or Paste Screenshot">
+        <form id="agent-form" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <input class="inp" id="agent-input" type="text" placeholder="agent@opareex:~# Type prompt (or 'rollback' / 'factory reset')..." style="flex:1;min-width:220px;" />
+            <label class="btn-out" style="cursor:pointer;white-space:nowrap;margin:0;" title="Upload or Paste Screenshot">
               <span>📷 Attach Image</span>
               <input type="file" id="ai-file" accept="image/*" style="display:none;" />
             </label>
             <button class="btn-lime" id="agent-send-btn" type="submit">Execute Agent</button>
           </div>
-          <div id="image-preview-bar" class="mono" style="font-size:11px; color:var(--adm-accent); display:none;">
+          <div id="image-preview-bar" class="mono" style="font-size:11px;color:var(--adm-accent);display:none;">
             <span>Attached: <strong id="preview-filename"></strong></span>
-            <button type="button" id="remove-img" style="margin-left:10px; color:#ff8e8e;">[Remove]</button>
+            <button type="button" id="remove-img" style="margin-left:10px;color:#ff8e8e;">[Remove]</button>
           </div>
         </form>
       </div>
@@ -241,8 +176,8 @@
           <select class="inp" id="file-select" style="max-width:320px;">
             <option value="assets/data/site-config.json">assets/data/site-config.json</option>
             <option value="index.html">index.html</option>
-            <option value="services.html">services.html</option>
             <option value="work.html">work.html</option>
+            <option value="services.html">services.html</option>
             <option value="about.html">about.html</option>
             <option value="contact.html">contact.html</option>
             <option value="assets/css/opareex.css">assets/css/opareex.css</option>
@@ -255,20 +190,17 @@
       </div>
 
       <div class="deck-view" id="deck-engine">
-        <span class="mono" style="color:var(--adm-accent);font-size:11px;">// 3D SCENE &amp; THEME ENGINE</span>
+        <span class="mono" style="color:var(--adm-accent);font-size:11px;">// NIGHT VALLEY ENGINE &amp; THEME</span>
         <div class="field">
-          <label>Active 3D Hero Scene</label>
+          <label>Active Background Engine</label>
           <div style="display:flex;flex-wrap:wrap;gap:8px;" id="hero-picks">
-            <button class="btn-out" data-hero="halo" type="button">A) Halo Glass Prism</button>
-            <button class="btn-out" data-hero="facet" type="button">B) Facet Glass Shards</button>
-            <button class="btn-out" data-hero="cube" type="button">C) 3D Dispersion Cube</button>
-            <button class="btn-out" data-hero="valley" type="button">D) Night Particle Valley</button>
+            <button class="btn-out active" data-hero="valley" type="button">Night Valley Particle Horizon (Active)</button>
           </div>
         </div>
         <div class="grid-2">
           <div class="field">
-            <label for="cfg-speed">Animation Speed (<span id="lbl-speed">1.0</span>x)</label>
-            <input id="cfg-speed" type="range" min="0.4" max="2.0" step="0.1" value="1.0" />
+            <label for="cfg-speed">Animation Speed (<span id="lbl-speed">1.2</span>x)</label>
+            <input id="cfg-speed" type="range" min="0.4" max="2.0" step="0.1" value="1.2" />
           </div>
           <div class="field">
             <label for="cfg-accent">Accent Color</label>
@@ -302,7 +234,7 @@
 
       <div class="deck-view" id="deck-videos">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span class="mono" style="color:var(--adm-accent);font-size:11px;">// VIDEO SAMPLES (WORK.HTML)</span>
+          <span class="mono" style="color:var(--adm-accent);font-size:11px;">// VIDEO SAMPLES (WORK.HTML 3D REEL DECK &amp; GRID)</span>
           <button class="btn-lime" id="btn-add-video" type="button" style="padding:7px 15px;font-size:12px;">+ Add Video</button>
         </div>
         <div id="video-list" style="display:flex;flex-direction:column;gap:12px;"></div>
@@ -319,6 +251,23 @@
           </div>
           <div id="pass-msg" class="mono" style="font-size:12px;margin-top:8px;"></div>
         </div>
+      </div>
+
+      <div class="deck-view" id="deck-recovery">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <span class="mono" style="color:var(--adm-accent);font-size:11px;">// TIME-MACHINE SNAPSHOTS &amp; INSTANT RECOVERY</span>
+            <h2 style="font-size:19px;margin-top:4px;">Restore Previous State or Factory Clean</h2>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-out" id="btn-save-snap" type="button">+ Save Checkpoint Now</button>
+            <button class="btn-warn" id="btn-recovery-reset" type="button">⟲ Factory Reset &amp; Deploy</button>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--adm-muted);">
+          Every time you run an Agent prompt or deploy, a timestamped restore point is automatically stored. If your site ever becomes messy, restore any clean checkpoint below in one click.
+        </p>
+        <div id="snapshot-list" style="display:flex;flex-direction:column;gap:10px;"></div>
       </div>
     </section>
 
@@ -339,6 +288,37 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    const SNAP_KEY = 'opareex_snapshots_v1';
+    const GOLDEN_DEFAULT_CONFIG = {
+      brand: {
+        name: 'Opareex', tagline: 'Creative, Web & AI Automation Studio', email: 'opareexinfo@gmail.com',
+        facebook: '@opareex', facebookUrl: 'https://facebook.com/opareex',
+        instagram: '@opareex', instagramUrl: 'https://instagram.com/opareex',
+        siteUrl: 'https://opareex.vercel.app'
+      },
+      theme: { bg: '#07080a', surfaceSolid: '#111318', ink: '#f4f3ee', accent: '#c9f300', accentInk: '#111500' },
+      motion: { activeHero: 'valley', animationSpeed: 1.2, particleCount: 4500, smoothScroll: true, customCursor: true },
+      adminTheme: { panelTitle: 'OPAREEX AGENT // STUDIO KERNEL', accent: '#c9f300', bg: '#050608', promptPrefix: 'agent@opareex:~#' },
+      hero: {
+        badge: 'Opareex // Creative, Web & AI Automation Studio', titleTop: 'CRAFTING BOLD',
+        morphWords: ['Websites', 'AI Workflows', 'Motion Reels', 'Brand Systems'], titleBottom: 'PRACTICAL AI.',
+        lead: 'Opareex helps founders, creators, and growing brands launch bespoke websites, cohesive visual media, and official-API automation workflows—built directly with the makers, zero agency fluff.',
+        primaryCta: 'Let’s Work Together →', secondaryCta: 'Explore 07 Services'
+      },
+      videos: [
+        { title: 'Commercial Motion Reel — Sample 01', category: 'Video Editing', aspect: '16:9', type: 'youtube', src: 'https://youtu.be/koWgYSGVtCc?si=6wcMmTMYjuuNbXxN', poster: '', note: 'Video editing sample' },
+        { title: 'Kinetic Obsidian Reel — 01', category: 'Motion Graphics', aspect: '16:9', type: 'mp4', src: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260506_030111_a9e15665-d379-4a7f-8116-695bbe452ad1.mp4', poster: '', note: '3D volumetric card showcase reel' },
+        { title: 'Studio Horizon Edit — 02', category: 'Visual VFX', aspect: '16:9', type: 'mp4', src: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260429_171347_f640c30d-ec21-426a-98bc-77e07c2c60cb.mp4', poster: '', note: '3D volumetric card showcase reel' },
+        { title: 'Pulse Commerce Cut — 03', category: 'Brand Film', aspect: '16:9', type: 'mp4', src: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260503_104800_bc43ae09-f494-43e3-97d7-2f8c1692cfd7.mp4', poster: '', note: '3D volumetric card showcase reel' }
+      ],
+      projects: [
+        { id: '01', cat: 'ai', badge: 'Concept Demo', title: 'Boutique FAQ Concierge', short: 'FAQ CONCIERGE', sub: 'AI SUPPORT // GUARDRAILS & HANDOFF', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_9e7421de-5902-47f8-81a3-d02392c68fb0.png&w=1100&q=85', desc: 'Grounded support widget concept answering catalog and policy inquiries strictly from curated documentation while routing complex tickets to human agents.', points: ['Scoped knowledge retrieval with source citations', 'Automatic escalation to human support inbox', 'Compatible with web chat or official WhatsApp/Instagram APIs'] },
+        { id: '02', cat: 'web', badge: 'Practice Project', title: 'Hex & Editorial Studio', short: 'HEX STUDIO', sub: 'WEBSITE // BRUTALIST COMMERCE', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_bc9dcc9e-09cd-4e45-9072-8d19420c45ac.png&w=1100&q=85', desc: 'Acid-lime and obsidian storefront concept combining bold condensed display type with clean responsive cards and distraction-free navigation.', points: ['Semantic HTML5 & responsive grid layout', 'Accessible keyboard navigation', 'Zero bloated page-builder overhead'] },
+        { id: '03', cat: 'media', badge: 'Concept Demo', title: 'Creator Shorts & Silk Kit', short: 'CREATOR SHORTS', sub: 'VIDEO & MOTION // 9:16 REPURPOSING', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115844_e3917370-94ca-4fde-b231-938c6630c739.png&w=1100&q=85', desc: 'Multi-aspect video repurposing workflow paired with editable Figma social templates for consistent vertical and horizontal publishing.', points: ['16:9 master cuts converted into tight 9:16 reels', 'Synced captions and crisp audio leveling', 'Reusable Figma carousel & thumbnail layouts'] },
+        { id: '04', cat: 'ai', badge: 'Concept Demo', title: 'Lead Intake & CRM Sync', short: 'CRM ROUTER', sub: 'WORKFLOW AUTOMATION // N8N & MAKE', img: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115844_68bb6bd9-4c0b-4fa9-b6ae-e521d48fabeb.png&w=1100&q=85', desc: 'Automated intake architecture validating form payloads, tagging project categories, logging CRM entries in Notion/Airtable, and alerting your team.', points: ['Schema validation & error notification branches', 'Notion / Airtable structured record sync', 'Human review step before client follow-up'] }
+      ]
+    };
+
     let cfg = {};
     let activePreview = 'index.html';
     let attachedImageB64 = null;
@@ -347,15 +327,9 @@
     const gate = document.getElementById('gate');
     const toastEl = document.getElementById('toast');
 
-    function esc(s) {
-      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-
-    function toast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add('show');
-      setTimeout(() => toastEl.classList.remove('show'), 2800);
-    }
+    function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); setTimeout(() => toastEl.classList.remove('show'), 2800); }
+    function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
 
     function deepMerge(target, patch) {
       if (!patch || typeof patch !== 'object') return target;
@@ -370,19 +344,89 @@
       return out;
     }
 
+    function getSnapshots() {
+      try { return JSON.parse(localStorage.getItem(SNAP_KEY) || '[]'); } catch { return []; }
+    }
+
+    function saveSnapshot(label, sourceCfg) {
+      const target = sourceCfg || cfg;
+      if (!target || !target.brand) return;
+      const snaps = getSnapshots();
+      snaps.unshift({ id: Date.now(), time: new Date().toLocaleString(), label: label || 'Checkpoint', data: deepClone(target) });
+      localStorage.setItem(SNAP_KEY, JSON.stringify(snaps.slice(0, 15)));
+      renderSnapshots();
+    }
+
+    function renderSnapshots() {
+      const list = document.getElementById('snapshot-list');
+      if (!list) return;
+      const snaps = getSnapshots();
+      list.innerHTML = '';
+      if (!snaps.length) {
+        list.innerHTML = '<div class="mono" style="font-size:12px;color:var(--adm-muted);">No checkpoints saved yet. Click "+ Save Checkpoint Now" or run an edit.</div>';
+        return;
+      }
+      snaps.forEach((sn, idx) => {
+        const card = document.createElement('div');
+        card.className = 'snap-card';
+        card.innerHTML = `
+          <div>
+            <div class="mono" style="font-size:11.5px;color:var(--adm-accent);">#${idx + 1} · ${esc(sn.label)}</div>
+            <div class="mono" style="font-size:11px;color:var(--adm-muted);margin-top:3px;">${esc(sn.time)}</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-out" data-prev="${sn.id}" type="button" style="padding:6px 12px;font-size:11.5px;">Preview Only</button>
+            <button class="btn-lime" data-apply="${sn.id}" type="button" style="padding:6px 14px;font-size:11.5px;">Restore &amp; Deploy</button>
+          </div>
+        `;
+        card.querySelector('[data-prev]').addEventListener('click', () => {
+          cfg = deepClone(sn.data);
+          populateUI();
+          pushPreview();
+          toast('Snapshot loaded into preview!');
+        });
+        card.querySelector('[data-apply]').addEventListener('click', async () => {
+          cfg = deepClone(sn.data);
+          populateUI();
+          pushPreview();
+          await commitAndDeploy('[Opareex Rollback] Restored checkpoint: ' + sn.label);
+        });
+        list.appendChild(card);
+      });
+    }
+
+    async function undoLastSnapshot(autoDeploy) {
+      const snaps = getSnapshots();
+      if (!snaps.length) {
+        toast('No previous snapshot found — running Factory Reset.');
+        return resetToFactory(autoDeploy);
+      }
+      const latest = snaps.shift();
+      localStorage.setItem(SNAP_KEY, JSON.stringify(snaps));
+      cfg = deepClone(latest.data);
+      cfg.motion = cfg.motion || {};
+      cfg.motion.activeHero = 'valley';
+      populateUI();
+      pushPreview();
+      renderSnapshots();
+      if (autoDeploy) await commitAndDeploy('[Opareex Rollback] Undo to ' + latest.label);
+      toast('Restored snapshot: ' + latest.label);
+      return latest.label;
+    }
+
+    async function resetToFactory(autoDeploy) {
+      saveSnapshot('Before Factory Reset', cfg);
+      cfg = deepClone(GOLDEN_DEFAULT_CONFIG);
+      populateUI();
+      pushPreview();
+      if (autoDeploy) await commitAndDeploy('[Opareex Recovery] Factory Reset to clean Night Valley studio');
+      toast('Restored clean Night Valley studio!');
+    }
+
     function pushPreview() {
       if (!cfg) return;
       sessionStorage.setItem('opareex_preview_config', JSON.stringify(cfg));
-      const frame = document.getElementById('pv-frame');
-      frame.src = `${activePreview}?preview=1&t=${Date.now()}`;
-    }
-
-    function normalizeHeroKey(raw) {
-      const s = String(raw || '').toLowerCase();
-      if (s.includes('facet')) return 'facet';
-      if (s.includes('cube')) return 'cube';
-      if (s.includes('valley')) return 'valley';
-      return 'halo';
+      document.getElementById('pv-frame').src = `${activePreview}?preview=1&t=${Date.now()}`;
     }
 
     function populateUI() {
@@ -391,14 +435,10 @@
       cfg.theme = cfg.theme || {};
       cfg.motion = cfg.motion || {};
       cfg.hero = cfg.hero || {};
+      cfg.motion.activeHero = 'valley';
 
-      const activeHero = normalizeHeroKey(cfg.motion.activeHero);
-      document.querySelectorAll('#hero-picks button').forEach((b) => {
-        b.classList.toggle('active', b.dataset.hero === activeHero);
-      });
-
-      document.getElementById('cfg-speed').value = cfg.motion.animationSpeed || 1;
-      document.getElementById('lbl-speed').textContent = cfg.motion.animationSpeed || 1;
+      document.getElementById('cfg-speed').value = cfg.motion.animationSpeed || 1.2;
+      document.getElementById('lbl-speed').textContent = cfg.motion.animationSpeed || 1.2;
       document.getElementById('cfg-accent').value = cfg.theme.accent || '#c9f300';
       document.getElementById('cfg-bg').value = cfg.theme.bg || '#07080a';
       document.getElementById('cfg-ink').value = cfg.theme.ink || '#f4f3ee';
@@ -414,16 +454,8 @@
       document.getElementById('cfg-hlead').value = cfg.hero.lead || '';
 
       renderVideos();
+      renderSnapshots();
     }
-
-    document.querySelectorAll('#hero-picks button').forEach((b) => {
-      b.addEventListener('click', () => {
-        cfg.motion = cfg.motion || {};
-        cfg.motion.activeHero = b.dataset.hero;
-        populateUI();
-        pushPreview();
-      });
-    });
 
     document.getElementById('cfg-speed').addEventListener('input', (e) => {
       cfg.motion = cfg.motion || {};
@@ -433,22 +465,15 @@
     });
 
     [
-      ['cfg-accent', 'theme', 'accent'],
-      ['cfg-bg', 'theme', 'bg'],
-      ['cfg-ink', 'theme', 'ink'],
-      ['cfg-bname', 'brand', 'name'],
-      ['cfg-btag', 'brand', 'tagline'],
-      ['cfg-email', 'brand', 'email'],
-      ['cfg-fb', 'brand', 'facebook'],
-      ['cfg-ig', 'brand', 'instagram'],
-      ['cfg-hbadge', 'hero', 'badge'],
-      ['cfg-htop', 'hero', 'titleTop'],
-      ['cfg-hbot', 'hero', 'titleBottom'],
-      ['cfg-hlead', 'hero', 'lead']
+      ['cfg-accent', 'theme', 'accent'], ['cfg-bg', 'theme', 'bg'], ['cfg-ink', 'theme', 'ink'],
+      ['cfg-bname', 'brand', 'name'], ['cfg-btag', 'brand', 'tagline'], ['cfg-email', 'brand', 'email'],
+      ['cfg-fb', 'brand', 'facebook'], ['cfg-ig', 'brand', 'instagram'],
+      ['cfg-hbadge', 'hero', 'badge'], ['cfg-htop', 'hero', 'titleTop'], ['cfg-hbot', 'hero', 'titleBottom'], ['cfg-hlead', 'hero', 'lead']
     ].forEach(([id, sec, key]) => {
       const el = document.getElementById(id);
       if (!el) return;
       el.addEventListener('change', (e) => {
+        saveSnapshot(`Manual edit ${sec}.${key}`, cfg);
         cfg[sec] = cfg[sec] || {};
         cfg[sec][key] = e.target.value;
         pushPreview();
@@ -468,7 +493,7 @@
           </div>
           <div class="grid-2">
             <div class="field"><label>Title</label><input class="inp" data-k="title" value="${esc(v.title).replace(/"/g, '&quot;')}" /></div>
-            <div class="field"><label>Type (mp4 / youtube)</label><input class="inp" data-k="type" value="${esc(v.type || 'youtube')}" /></div>
+            <div class="field"><label>Type (mp4 / youtube)</label><input class="inp" data-k="type" value="${esc(v.type || 'mp4')}" /></div>
             <div class="field"><label>Aspect (16:9 / 9:16)</label><input class="inp" data-k="aspect" value="${esc(v.aspect || '16:9')}" /></div>
             <div class="field"><label>Category</label><input class="inp" data-k="category" value="${esc(v.category).replace(/"/g, '&quot;')}" /></div>
             <div class="field" style="grid-column:1/-1;"><label>URL / File Path</label><input class="inp" data-k="src" value="${esc(v.src).replace(/"/g, '&quot;')}" /></div>
@@ -476,11 +501,13 @@
         `;
         div.querySelectorAll('input').forEach((inp) => {
           inp.addEventListener('change', () => {
+            saveSnapshot(`Video #${idx + 1} edit`, cfg);
             cfg.videos[idx][inp.dataset.k] = inp.value;
             pushPreview();
           });
         });
         div.querySelector('[data-del]').addEventListener('click', () => {
+          saveSnapshot(`Remove Video #${idx + 1}`, cfg);
           cfg.videos.splice(idx, 1);
           renderVideos();
           pushPreview();
@@ -490,8 +517,9 @@
     }
 
     document.getElementById('btn-add-video').addEventListener('click', () => {
+      saveSnapshot('Add Video Sample', cfg);
       cfg.videos = cfg.videos || [];
-      cfg.videos.push({ title: 'New Video Sample', category: 'Video Editing', aspect: '16:9', type: 'youtube', src: 'https://www.youtube.com/watch?v=', poster: '', note: '' });
+      cfg.videos.push({ title: 'New Video Sample', category: 'Motion Graphics', aspect: '16:9', type: 'mp4', src: '', poster: '', note: 'Added from admin' });
       renderVideos();
       pushPreview();
     });
@@ -499,44 +527,26 @@
     const fileInput = document.getElementById('ai-file');
     const previewBar = document.getElementById('image-preview-bar');
     const previewName = document.getElementById('preview-filename');
-
     if (fileInput) {
       fileInput.addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = function(evt) {
-          attachedImageB64 = evt.target.result;
-          attachedMime = file.type;
-          previewName.textContent = file.name;
-          previewBar.style.display = 'block';
-        };
+        reader.onload = (evt) => { attachedImageB64 = evt.target.result; attachedMime = file.type; previewName.textContent = file.name; previewBar.style.display = 'block'; };
         reader.readAsDataURL(file);
       });
     }
-
     const removeImgBtn = document.getElementById('remove-img');
     if (removeImgBtn) {
-      removeImgBtn.addEventListener('click', () => {
-        attachedImageB64 = null; attachedMime = null;
-        if (fileInput) fileInput.value = '';
-        previewBar.style.display = 'none';
-      });
+      removeImgBtn.addEventListener('click', () => { attachedImageB64 = null; attachedMime = null; if (fileInput) fileInput.value = ''; previewBar.style.display = 'none'; });
     }
-
     window.addEventListener('paste', (e) => {
       const items = e.clipboardData?.items || [];
       for (const item of items) {
         if (item.type.indexOf('image') === 0) {
           const blob = item.getAsFile();
           const reader = new FileReader();
-          reader.onload = function(evt) {
-            attachedImageB64 = evt.target.result;
-            attachedMime = blob.type;
-            previewName.textContent = 'pasted-screenshot.' + (blob.type.split('/')[1] || 'png');
-            previewBar.style.display = 'block';
-            toast('Screenshot attached from clipboard!');
-          };
+          reader.onload = (evt) => { attachedImageB64 = evt.target.result; attachedMime = blob.type; previewName.textContent = 'pasted-screenshot.' + (blob.type.split('/')[1] || 'png'); previewBar.style.display = 'block'; toast('Screenshot attached from clipboard!'); };
           reader.readAsDataURL(blob);
         }
       }
@@ -546,23 +556,23 @@
       try {
         const res = await fetch('/api/auth');
         const info = await res.json();
-        document.getElementById('login-env-info').textContent =
-          `STATUS → PASSCODE:${info.hasEnvPass ? 'OK' : 'MISSING'} · GEMINI:${info.hasGemini ? 'OK' : 'MISSING'} · GITHUB:${info.hasGitHub ? 'OK' : 'MISSING'}`;
+        document.getElementById('login-env-info').textContent = `STATUS → PASSCODE:${info.hasEnvPass ? 'OK' : 'MISSING'} · GEMINI:${info.hasGemini ? 'OK' : 'MISSING'} · GITHUB:${info.hasGitHub ? 'OK' : 'MISSING'}`;
         document.getElementById('pill-gemini').innerHTML = `<i class="${info.hasGemini ? 'dot-live' : 'dot-wait'}"></i><span>Gemini ${info.hasGemini ? 'Active' : 'Missing'}</span>`;
         document.getElementById('pill-github').innerHTML = `<i class="${info.hasGitHub ? 'dot-live' : 'dot-wait'}"></i><span>GitHub ${info.hasGitHub ? 'Connected' : 'Missing Token'}</span>`;
-
-        if (info.authenticated) {
-          gate.classList.add('hidden');
-          await loadConfig();
-        }
+        if (info.authenticated) { gate.classList.add('hidden'); await loadConfig(); }
       } catch {
-        document.getElementById('login-env-info').textContent = 'Serverless backend inactive.';
+        document.getElementById('login-env-info').textContent = 'Serverless backend inactive (local preview mode).';
       }
     }
 
     async function loadConfig() {
-      const r = await fetch('assets/data/site-config.json?v=' + Date.now());
-      cfg = await r.json();
+      try {
+        const r = await fetch('assets/data/site-config.json?v=' + Date.now());
+        cfg = await r.json();
+      } catch {
+        cfg = deepClone(GOLDEN_DEFAULT_CONFIG);
+      }
+      if (!getSnapshots().length) saveSnapshot('Initial Session State', cfg);
       populateUI();
       pushPreview();
     }
@@ -572,11 +582,7 @@
       const errEl = document.getElementById('login-err');
       errEl.textContent = '';
       const passcode = document.getElementById('login-pass').value;
-      const res = await fetch('/api/auth', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'login', passcode })
-      });
+      const res = await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'login', passcode }) });
       const data = await res.json();
       if (!res.ok) { errEl.textContent = data.error || 'Access Denied'; return; }
       gate.classList.add('hidden');
@@ -608,10 +614,28 @@
     }
 
     async function executeAgent(cmd) {
-      const cleanCmd = cmd || (attachedImageB64 ? 'Analyze this screenshot and fix any visual issues.' : '');
+      const cleanCmd = (cmd || (attachedImageB64 ? 'Analyze this screenshot and fix any visual issues.' : '')).trim();
       if (!cleanCmd && !attachedImageB64) return;
       appendLog(`agent@opareex:~# ${esc(cleanCmd)}`, 'cmd');
+
+      const autoDeploy = document.getElementById('chk-auto-deploy').checked;
+      const lower = cleanCmd.toLowerCase();
+
+      // Instant local Time-Machine Rollback / Factory Reset commands
+      if (/^(undo|rollback|restore|ager obostha|ahger obostha|previous)$/i.test(lower) || lower.includes('undo last')) {
+        const label = await undoLastSnapshot(autoDeploy);
+        appendLog(`<strong>TIME-MACHINE:</strong> Rolled back cleanly to "${esc(label)}".`, 'bot');
+        return;
+      }
+      if (/^(reset|factory reset|reset clean|fix everything|clean studio)$/i.test(lower)) {
+        await resetToFactory(autoDeploy);
+        appendLog('<strong>TIME-MACHINE:</strong> Factory Reset complete — Night Valley & clean default config restored.', 'bot');
+        return;
+      }
+
       agentSend.disabled = true; agentSend.textContent = 'Agent Executing...';
+      saveSnapshot('Before: ' + cleanCmd.slice(0, 38), cfg);
+
       try {
         const res = await fetch('/api/agent', {
           method: 'POST',
@@ -620,7 +644,7 @@
             command: cleanCmd,
             imageBase64: attachedImageB64,
             mimeType: attachedMime,
-            contextData: { currentConfig: cfg }
+            contextData: { currentConfig: cfg, lockedHero: 'valley', instagram: '@opareex' }
           })
         });
         const data = await res.json();
@@ -630,13 +654,12 @@
 
         if (data.configPatch) {
           cfg = deepMerge(cfg, data.configPatch);
+          cfg.motion = cfg.motion || {};
+          cfg.motion.activeHero = 'valley';
           populateUI();
           pushPreview();
           appendLog(`CONFIG PATCH APPLIED:\n${esc(JSON.stringify(data.configPatch, null, 2))}`, 'diff');
-
-          if (document.getElementById('chk-auto-deploy').checked) {
-            await commitAndDeploy('Auto-commit: ' + cleanCmd.slice(0, 60));
-          }
+          if (autoDeploy) await commitAndDeploy('Auto-commit: ' + cleanCmd.slice(0, 60));
         }
 
         if (Array.isArray(data.fileEdits) && data.fileEdits.length) {
@@ -645,12 +668,7 @@
             await fetch('/api/agent', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                action: 'write-file',
-                targetFile: edit.path,
-                fileContent: edit.content,
-                commitMessage: `[Opareex Agent] ${cleanCmd.slice(0, 60)}`
-              })
+              body: JSON.stringify({ action: 'write-file', targetFile: edit.path, fileContent: edit.content, commitMessage: `[Opareex Agent] ${cleanCmd.slice(0, 60)}` })
             });
           }
           toast('Codebase files committed to GitHub.');
@@ -679,6 +697,8 @@
       const btn = document.getElementById('btn-deploy');
       btn.disabled = true; btn.textContent = 'Deploying...';
       try {
+        cfg.motion = cfg.motion || {};
+        cfg.motion.activeHero = 'valley';
         const res = await fetch('/api/agent', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -691,14 +711,22 @@
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Commit failed');
-        toast('Committed to GitHub! Vercel is deploying live (~15s)...');
+        toast('Committed to GitHub! Deploying live...');
       } catch (err) {
         toast('Deploy Error: ' + err.message);
       } finally {
         btn.disabled = false; btn.textContent = 'Commit & Deploy Live →';
       }
     }
-    document.getElementById('btn-deploy').addEventListener('click', () => commitAndDeploy());
+
+    document.getElementById('btn-deploy').addEventListener('click', () => {
+      saveSnapshot('Manual Live Deploy', cfg);
+      commitAndDeploy();
+    });
+    document.getElementById('btn-undo-last').addEventListener('click', () => undoLastSnapshot(document.getElementById('chk-auto-deploy').checked));
+    document.getElementById('btn-factory-reset').addEventListener('click', () => resetToFactory(document.getElementById('chk-auto-deploy').checked));
+    document.getElementById('btn-recovery-reset').addEventListener('click', () => resetToFactory(true));
+    document.getElementById('btn-save-snap').addEventListener('click', () => { saveSnapshot('Manual Checkpoint', cfg); toast('Checkpoint saved!'); });
 
     const fileSel = document.getElementById('file-select');
     const fileEditor = document.getElementById('file-editor');
@@ -706,55 +734,31 @@
       const p = fileSel.value;
       fileEditor.value = 'Loading ' + p + ' from GitHub repository...';
       try {
-        const res = await fetch('/api/agent', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'read-file', targetFile: p })
-        });
+        const res = await fetch('/api/agent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'read-file', targetFile: p }) });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error);
         fileEditor.value = data.content;
-      } catch (err) {
-        fileEditor.value = 'Error reading file: ' + err.message;
-      }
+      } catch (err) { fileEditor.value = 'Error reading file: ' + err.message; }
     }
     document.getElementById('btn-load-file').addEventListener('click', loadSelectedFile);
-
     document.getElementById('btn-save-file').addEventListener('click', async () => {
-      const p = fileSel.value;
-      const content = fileEditor.value;
+      const p = fileSel.value, content = fileEditor.value;
       const btn = document.getElementById('btn-save-file');
       btn.disabled = true; btn.textContent = 'Saving...';
       try {
-        const res = await fetch('/api/agent', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            action: 'write-file',
-            targetFile: p,
-            fileContent: content,
-            commitMessage: `[Opareex Agent] Manual edit of ${p}`
-          })
-        });
+        const res = await fetch('/api/agent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'write-file', targetFile: p, fileContent: content, commitMessage: `[Opareex Agent] Manual edit of ${p}` }) });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error);
         toast(`Committed ${p} to GitHub!`);
-      } catch (err) {
-        toast('Save Error: ' + err.message);
-      } finally {
-        btn.disabled = false; btn.textContent = 'Commit File';
-      }
+      } catch (err) { toast('Save Error: ' + err.message); }
+      finally { btn.disabled = false; btn.textContent = 'Commit File'; }
     });
 
     document.getElementById('btn-change-pass').addEventListener('click', async () => {
       const newPasscode = document.getElementById('new-passcode').value;
       const msgEl = document.getElementById('pass-msg');
       msgEl.textContent = 'Encrypting & updating...';
-      const res = await fetch('/api/auth', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'change-password', newPasscode })
-      });
+      const res = await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'change-password', newPasscode }) });
       const data = await res.json();
       msgEl.style.color = res.ok ? 'var(--adm-accent)' : '#ff8e8e';
       msgEl.textContent = res.ok ? data.message : data.error;
