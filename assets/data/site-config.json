@@ -45,15 +45,6 @@
   },
   "videos": [
     {
-      "title": "Commercial Motion Reel — Sample 01",
-      "category": "Video Editing",
-      "aspect": "16:9",
-      "type": "youtube",
-      "src": "https://youtu.be/koWgYSGVtCc?si=6wcMmTMYjuuNbXxN",
-      "poster": "",
-      "note": "Video editing sample"
-    },
-    {
       "title": "Kinetic Obsidian Reel — 01",
       "category": "Motion Graphics",
       "aspect": "16:9",
