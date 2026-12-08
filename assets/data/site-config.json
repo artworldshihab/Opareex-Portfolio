@@ -75,21 +75,6 @@
   "projects": [
     {
       "id": "01",
-      "cat": "ai",
-      "badge": "Concept Demo",
-      "title": "Boutique FAQ Concierge",
-      "short": "FAQ CONCIERGE",
-      "sub": "AI SUPPORT // GUARDRAILS & HANDOFF",
-      "img": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_9e7421de-5902-47f8-81a3-d02392c68fb0.png&w=1100&q=85",
-      "desc": "Grounded support widget concept answering catalog and policy inquiries strictly from curated documentation while routing complex tickets to human agents.",
-      "points": [
-        "Scoped knowledge retrieval with source citations",
-        "Automatic escalation to human support inbox",
-        "Compatible with web chat or official WhatsApp/Instagram APIs"
-      ]
-    },
-    {
-      "id": "02",
       "cat": "web",
       "badge": "Practice Project",
       "title": "Hex & Editorial Studio",
@@ -104,7 +89,7 @@
       ]
     },
     {
-      "id": "03",
+      "id": "02",
       "cat": "media",
       "badge": "Concept Demo",
       "title": "Creator Shorts & Silk Kit",
@@ -119,7 +104,7 @@
       ]
     },
     {
-      "id": "04",
+      "id": "03",
       "cat": "ai",
       "badge": "Concept Demo",
       "title": "Lead Intake & CRM Sync",
