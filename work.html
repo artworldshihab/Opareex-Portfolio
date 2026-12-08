@@ -19,54 +19,43 @@
     .disclosure { position: relative; z-index: 2; max-width: 1340px; margin: 0 auto 22px; padding: 0 var(--pad); }
     .disclosure-inner { padding: 14px 18px; border-radius: 14px; background: var(--lime-soft); border: 1px solid var(--lime-border); font-size: 13.5px; color: var(--muted); }
 
-    /* 3D VOLUMETRIC VIDEO CARD CYLINDER CAROUSEL (PURE BLACK STAGE) */
+    /* 3D VOLUMETRIC VIDEO CARD CYLINDER (240HZ GPU OPTIMIZED) */
     .deck-view { position: relative; z-index: 2; max-width: 1340px; margin: 0 auto 36px; padding: 0 var(--pad); }
     .deck-view.hidden { display: none; }
     .cylinder-stage {
-      position: relative;
-      width: 100%;
-      height: clamp(460px, 72vh, 680px);
-      background: #000000;
-      border: 1px solid var(--lime-border);
-      border-radius: 26px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      user-select: none;
+      position: relative; width: 100%; height: clamp(460px, 72vh, 680px);
+      background: #000000; border: 1px solid var(--lime-border); border-radius: 26px;
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+      user-select: none; contain: layout style paint;
       box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
     }
     .cylinder-perspective {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      perspective: 1350px;
-      pointer-events: none;
+      position: relative; width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      perspective: 1350px; pointer-events: none;
     }
     .cylinder-world { position: relative; transform-style: preserve-3d; }
     .vol-card { position: absolute; inset: 0; transform-style: preserve-3d; backface-visibility: visible; will-change: transform; }
     .vol-slice { position: absolute; inset: 0; border-radius: 16px; pointer-events: none; overflow: hidden; }
     .vol-slice.mid { border: 1px solid #808080; background-color: #808080; }
     .vol-slice.front, .vol-slice.back {
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background-color: #0f0f0f;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16); background-color: #0f0f0f;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    }
+    .vol-slice.back {
+      background: radial-gradient(circle at 25% 25%, rgba(201, 243, 0, 0.14), transparent 55%),
+                  linear-gradient(135deg, #161920 0%, #090b0f 65%, #12170d 100%);
     }
     .vol-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
     .vol-front-ui { position: absolute; inset: 0; padding: 20px 24px; color: #ffffff; z-index: 10; background: rgba(0, 0, 0, 0.16); }
     .vol-chip { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); width: 29px; height: 29px; }
     .vol-brand-logo { position: absolute; right: 22px; top: 20px; opacity: 0.95; }
     .vol-circles { position: absolute; right: 22px; bottom: 20px; display: flex; align-items: center; opacity: 0.9; }
-    .vol-circles span { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(1px); }
-    .vol-circles span:first-child { background: rgba(255, 255, 255, 0.2); margin-right: -10px; }
-    .vol-circles span:last-child { background: rgba(255, 255, 255, 0.35); }
-    .vol-back-blur { position: absolute; inset: 0; filter: blur(16px); transform: scale(1.15); pointer-events: none; }
-    .vol-mag-stripe { position: absolute; left: 0; right: 0; top: 18px; height: 34px; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); z-index: 10; }
+    .vol-circles span { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.15); }
+    .vol-circles span:first-child { background: rgba(255, 255, 255, 0.22); margin-right: -10px; }
+    .vol-circles span:last-child { background: rgba(255, 255, 255, 0.36); }
+    .vol-mag-stripe { position: absolute; left: 0; right: 0; top: 18px; height: 34px; background: #040507; border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); z-index: 10; }
     .vol-back-info { position: absolute; left: 22px; bottom: 18px; z-index: 20; display: flex; flex-direction: column; gap: 4px; text-align: left; font-family: 'JetBrains Mono', 'DM Mono', monospace; }
     .vol-back-num { font-size: 12px; font-weight: 500; letter-spacing: 0.14em; color: #ffffff; }
     .vol-back-meta { font-size: 9px; font-weight: 500; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.72); display: flex; align-items: center; gap: 8px; text-transform: uppercase; }
@@ -78,7 +67,7 @@
     .shelf-viewport { position: relative; width: 100%; height: clamp(340px, 48vh, 480px); perspective: 1400px; overflow: hidden; touch-action: pan-y; cursor: grab; }
     .shelf-viewport.grabbing { cursor: grabbing; }
     .shelf-stage { position: absolute; left: 50%; top: 48%; width: 0; height: 0; transform-style: preserve-3d; }
-    .tape-item { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; cursor: pointer; }
+    .tape-item { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; cursor: pointer; will-change: transform; }
     .tape-face { position: absolute; border-radius: 10px; overflow: hidden; border: 1px solid rgba(244,243,238,0.22); backface-visibility: hidden; background: #101216; }
     .tape-spine { display: flex; flex-direction: column; justify-content: space-between; padding: 14px 6px; align-items: center; background: #13161d; }
     .tape-spine span { writing-mode: vertical-rl; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); }
@@ -145,7 +134,6 @@
 
     <div class="disclosure"><div class="disclosure-inner"><strong style="color:var(--lime);">DISCLOSURE:</strong> All items are Concept Demos, Practice Projects, or Video Showcases. Manage reels &amp; cards anytime from <strong>admin.html</strong>.</div></div>
 
-    <!-- 1. 3D VOLUMETRIC VIDEO CARD CYLINDER CAROUSEL -->
     <section class="deck-view" id="deck-view" aria-label="Interactive 3D Volumetric Video Card Cylinder">
       <div class="cylinder-stage" id="cylinder-stage">
         <div class="cylinder-perspective">
@@ -153,7 +141,7 @@
         </div>
       </div>
       <div class="deck-controls">
-        <span class="mono" style="font-size:11.5px;color:var(--muted);">MOVE MOUSE FOR 3D PARALLAX TILT // CONTINUOUS VOLUMETRIC CYLINDER</span>
+        <span class="mono" style="font-size:11.5px;color:var(--muted);">MOVE MOUSE FOR 3D PARALLAX TILT // 240HZ VOLUMETRIC CYLINDER</span>
         <div style="display:flex;gap:8px;">
           <button class="pill-btn" id="deck-prev" type="button">← Prev Card</button>
           <button class="pill-btn" id="deck-pause" aria-pressed="false" type="button">Pause Spin</button>
@@ -162,7 +150,6 @@
       </div>
     </section>
 
-    <!-- 2. 3D CURVED SHELF -->
     <section class="arc-view hidden" id="arc-view">
       <div class="shelf-viewport" id="shelf-viewport"><div class="shelf-stage" id="shelf-stage"></div></div>
       <div class="arc-caption">
@@ -172,7 +159,6 @@
       </div>
     </section>
 
-    <!-- 3. FLAT GRID -->
     <section class="grid-view" id="grid-view">
       <div style="display:flex;flex-wrap:wrap;gap:10px;" id="grid-filters">
         <button class="pill-btn" data-cat="all" aria-pressed="true" type="button">All</button>
@@ -183,7 +169,6 @@
       <div class="cards-grid" id="cards-grid"></div>
     </section>
 
-    <!-- 4. VIDEO & MOTION SAMPLES GRID -->
     <section class="video-section reveal" id="videos">
       <span class="op-badge"><span class="op-dot"></span>Video &amp; Motion Samples</span>
       <h2 class="disp" style="font-size:clamp(30px,3.6vw,52px);margin:14px 0 8px;">SHOWCASE <span class="serif-italic" style="color:var(--lime);text-transform:none;">VIDEO REELS</span></h2>
@@ -229,30 +214,10 @@
         { title: "Pulse Commerce Cut — 03", category: "Brand Film", aspect: "16:9", type: "mp4", src: CARD_VIDEOS_FALLBACK[2], note: "3D volumetric card showcase reel." }
       ],
       projects: [
-        {
-          id: "01", cat: "ai", badge: "Concept Demo", title: "Boutique FAQ Concierge", short: "FAQ CONCIERGE", sub: "AI SUPPORT // GUARDRAILS & HANDOFF",
-          img: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_9e7421de-5902-47f8-81a3-d02392c68fb0.png&w=1100&q=85",
-          desc: "Grounded support widget concept answering catalog and policy inquiries strictly from curated documentation with human escalation.",
-          points: ["Scoped knowledge retrieval with source citations", "Automatic escalation to human support inbox", "Compatible with web chat or official WhatsApp/Instagram APIs"]
-        },
-        {
-          id: "02", cat: "web", badge: "Practice Project", title: "Hex & Editorial Studio", short: "HEX STUDIO", sub: "WEBSITE // BRUTALIST COMMERCE",
-          img: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_bc9dcc9e-09cd-4e45-9072-8d19420c45ac.png&w=1100&q=85",
-          desc: "Acid-lime and obsidian storefront concept pairing condensed typography with clean responsive cards.",
-          points: ["Semantic HTML5 & responsive grid layout", "Accessible keyboard navigation", "Zero bloated page-builder overhead"]
-        },
-        {
-          id: "03", cat: "media", badge: "Concept Demo", title: "Creator Shorts & Silk Kit", short: "CREATOR SHORTS", sub: "VIDEO & MOTION // 9:16 REPURPOSING",
-          img: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115844_e3917370-94ca-4fde-b231-938c6630c739.png&w=1100&q=85",
-          desc: "Multi-aspect video repurposing workflow paired with editable Figma social templates.",
-          points: ["16:9 master cuts converted into tight 9:16 reels", "Synced captions and crisp audio leveling", "Reusable Figma carousel & thumbnail layouts"]
-        },
-        {
-          id: "04", cat: "ai", badge: "Concept Demo", title: "Lead Intake & CRM Sync", short: "CRM ROUTER", sub: "WORKFLOW AUTOMATION // N8N & MAKE",
-          img: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115844_68bb6bd9-4c0b-4fa9-b6ae-e521d48fabeb.png&w=1100&q=85",
-          desc: "Automated intake architecture validating form payloads, logging CRM entries in Notion/Airtable, and alerting your team.",
-          points: ["Schema validation & error notification branches", "Notion / Airtable structured record sync", "Human review step before client follow-up"]
-        }
+        { id: "01", cat: "ai", badge: "Concept Demo", title: "Boutique FAQ Concierge", short: "FAQ CONCIERGE", sub: "AI SUPPORT // GUARDRAILS & HANDOFF", img: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_9e7421de-5902-47f8-81a3-d02392c68fb0.png&w=1100&q=85", desc: "Grounded support widget concept answering catalog and policy inquiries strictly from curated documentation with human escalation.", points: ["Scoped knowledge retrieval with source citations", "Automatic escalation to human support inbox", "Compatible with web chat or official WhatsApp/Instagram APIs"] },
+        { id: "02", cat: "web", badge: "Practice Project", title: "Hex & Editorial Studio", short: "HEX STUDIO", sub: "WEBSITE // BRUTALIST COMMERCE", img: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_bc9dcc9e-09cd-4e45-9072-8d19420c45ac.png&w=1100&q=85", desc: "Acid-lime and obsidian storefront concept pairing condensed typography with clean responsive cards.", points: ["Semantic HTML5 & responsive grid layout", "Accessible keyboard navigation", "Zero bloated page-builder overhead"] },
+        { id: "03", cat: "media", badge: "Concept Demo", title: "Creator Shorts & Silk Kit", short: "CREATOR SHORTS", sub: "VIDEO & MOTION // 9:16 REPURPOSING", img: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115844_e3917370-94ca-4fde-b231-938c6630c739.png&w=1100&q=85", desc: "Multi-aspect video repurposing workflow paired with editable Figma social templates.", points: ["16:9 master cuts converted into tight 9:16 reels", "Synced captions and crisp audio leveling", "Reusable Figma carousel & thumbnail layouts"] },
+        { id: "04", cat: "ai", badge: "Concept Demo", title: "Lead Intake & CRM Sync", short: "CRM ROUTER", sub: "WORKFLOW AUTOMATION // N8N & MAKE", img: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115844_68bb6bd9-4c0b-4fa9-b6ae-e521d48fabeb.png&w=1100&q=85", desc: "Automated intake architecture validating form payloads, logging CRM entries in Notion/Airtable, and alerting your team.", points: ["Schema validation & error notification branches", "Notion / Airtable structured record sync", "Human review step before client follow-up"] }
       ]
     };
 
@@ -275,17 +240,22 @@
     btnArc.addEventListener('click', () => setWorkMode('arc'));
     btnGrid.addEventListener('click', () => setWorkMode('grid'));
 
-    // 1. 3D VOLUMETRIC VIDEO CARD CYLINDER CAROUSEL
+    // 1. 240HZ DELTA-TIME 3D VOLUMETRIC VIDEO CARD CYLINDER
     const cylinderStage = document.getElementById('cylinder-stage');
     const cylinderWorld = document.getElementById('cylinder-world');
     const thicknessLayers = [-1.47, -0.73, 0, 0.73, 1.47];
     const cardCount = 5;
-    let volCards = [];
-    let deckProgress = 0;
-    let deckPaused = false;
+    let volCards = [], volVideos = [];
+    let deckProgress = 0, deckPaused = false, deckInView = true;
     let deckMetrics = { cardW: 336, cardH: 211 };
     const deckMouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
-    let deckRafStarted = false;
+    let deckRafStarted = false, lastDeckT = performance.now();
+
+    if (cylinderStage && 'IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        deckInView = entries[0].isIntersecting;
+      }, { threshold: 0.05 }).observe(cylinderStage);
+    }
 
     function updateDeckMetrics() {
       const w = window.innerWidth;
@@ -296,10 +266,7 @@
       cardW = Math.min(336, Math.max(180, cardW));
       const cardH = Math.round(cardW / 1.5925);
       deckMetrics = { cardW, cardH };
-      if (cylinderWorld) {
-        cylinderWorld.style.width = cardW + 'px';
-        cylinderWorld.style.height = cardH + 'px';
-      }
+      if (cylinderWorld) { cylinderWorld.style.width = cardW + 'px'; cylinderWorld.style.height = cardH + 'px'; }
       volCards.forEach((c) => { c.style.width = cardW + 'px'; c.style.height = cardH + 'px'; });
     }
     window.addEventListener('resize', updateDeckMetrics, { passive: true });
@@ -324,11 +291,11 @@
     function buildVolumetricCards(videosList) {
       if (!cylinderWorld) return;
       cylinderWorld.innerHTML = '';
-      volCards = [];
+      volCards = []; volVideos = [];
 
       const mp4s = (videosList || []).filter((v) => v && v.src && !/youtu\.be|youtube\.com/i.test(v.src));
       const videoPool = mp4s.length ? mp4s : CARD_VIDEOS_FALLBACK.map((src, idx) => ({
-        src, title: CARD_DETAILS[idx % CARD_DETAILS.length].name, category: 'Motion Sample'
+        src, title: CARD_DETAILS[idx % CARD_DETAILS.length].name
       }));
 
       for (let i = 0; i < cardCount; i++) {
@@ -337,6 +304,7 @@
         const cardTitle = (item.title || details.name).toUpperCase().slice(0, 22);
         const card = document.createElement('div');
         card.className = 'vol-card';
+        let frontVid = null;
 
         thicknessLayers.forEach((zOffset, layerIdx) => {
           const isFront = layerIdx === thicknessLayers.length - 1;
@@ -350,7 +318,7 @@
             slice.className = 'vol-slice front';
             slice.style.transform = `translateZ(${zOffset}px)`;
             slice.innerHTML = `
-              <video class="vol-video" src="${item.src}" autoplay loop muted playsinline></video>
+              <video class="vol-video" src="${item.src}" loop muted playsinline preload="metadata"></video>
               <div class="vol-front-ui">
                 <svg class="vol-chip" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path fill-rule="evenodd" clip-rule="evenodd" d="M20 8H40V14C40.0016 14.5299 40.2128 15.0377 40.5875 15.4125C40.9623 15.7872 41.4701 15.9984 42 16H59V24H42C41.4701 24.0016 40.9623 24.2128 40.5875 24.5875C40.2128 24.9623 40.0016 25.4701 40 26V52H20V8ZM18 8H8.00039C4.47435 8 1.56576 10.6083 1.08 14H18V8ZM1 16V24V26V34V36V44H18V36H1V34H18V26H1V24H18V16H1ZM1.08 46C1.56576 49.3917 4.47435 52 8.00039 52H18V46H1.08ZM42 14V8H52.0004C55.5264 8 58.4342 10.6084 58.92 14H42ZM59 26H42V34H59V26ZM59 36H42V44H59V36ZM52.0004 52H42V46H58.92C58.4342 49.3916 55.5264 52 52.0004 52Z" fill="url(#chip_grad_${i})"/>
@@ -360,11 +328,11 @@
                 <div class="vol-circles"><span></span><span></span></div>
               </div>
             `;
+            frontVid = slice.querySelector('video');
           } else {
             slice.className = 'vol-slice back';
             slice.style.transform = `translateZ(${zOffset}px) rotateX(180deg)`;
             slice.innerHTML = `
-              <div class="vol-back-blur"><video class="vol-video" src="${item.src}" autoplay loop muted playsinline></video></div>
               <div class="vol-mag-stripe"></div>
               <div class="vol-back-info">
                 <div class="vol-back-num">${details.number}</div>
@@ -377,19 +345,24 @@
 
         cylinderWorld.appendChild(card);
         volCards.push(card);
+        volVideos.push(frontVid);
       }
 
       updateDeckMetrics();
-      if (!deckRafStarted) { deckRafStarted = true; requestAnimationFrame(renderDeckLoop); }
+      if (!deckRafStarted) { deckRafStarted = true; lastDeckT = performance.now(); requestAnimationFrame(renderDeckLoop); }
     }
 
-    function renderDeckLoop() {
+    function renderDeckLoop(now) {
       requestAnimationFrame(renderDeckLoop);
-      if (document.hidden || deckView.classList.contains('hidden')) return;
+      if (document.hidden || !deckInView || deckView.classList.contains('hidden')) { lastDeckT = now; return; }
+      const dt = Math.min((now - lastDeckT) / 1000, 0.05);
+      lastDeckT = now;
 
-      if (!deckPaused) deckProgress += 0.0016;
-      deckMouse.x += (deckMouse.targetX - deckMouse.x) * 0.08;
-      deckMouse.y += (deckMouse.targetY - deckMouse.y) * 0.08;
+      // Exact frame-rate independent speed (identical smoothness at 60Hz, 120Hz, 240Hz)
+      if (!deckPaused) deckProgress += 0.096 * dt;
+      const mEase = 1 - Math.exp(-5.2 * dt);
+      deckMouse.x += (deckMouse.targetX - deckMouse.x) * mEase;
+      deckMouse.y += (deckMouse.targetY - deckMouse.y) * mEase;
 
       const h = cylinderStage ? cylinderStage.clientHeight : window.innerHeight;
       const { cardH } = deckMetrics;
@@ -397,11 +370,11 @@
       const diff = deckProgress - rounded;
       const easedDiff = Math.sign(diff) * Math.pow(Math.abs(diff) * 2, 4.2) / 2;
       const virtualIdx = rounded + easedDiff;
-
       const gap = 36, peekAmount = -55, D = 1350;
 
       for (let i = 0; i < volCards.length; i++) {
         const card = volCards[i];
+        const vid = volVideos[i];
         let offset = i - virtualIdx;
         const half = cardCount / 2;
         while (offset > half) offset -= cardCount;
@@ -409,6 +382,12 @@
 
         const absOffset = Math.abs(offset);
         const sign = Math.sign(offset);
+
+        // Only play videos on center & adjacent cards to keep GPU decode overhead near zero
+        if (vid) {
+          if (absOffset <= 1.55 && vid.paused) vid.play().catch(() => {});
+          else if (absOffset > 1.55 && !vid.paused) vid.pause();
+        }
 
         if (absOffset > 3.0) { card.style.visibility = 'hidden'; continue; }
         card.style.visibility = 'visible';
@@ -446,7 +425,7 @@
         const activeTiltY = deckMouse.x * 15 * centerFactor;
 
         card.style.zIndex = String(Math.round(z));
-        card.style.transform = `translateY(${y.toFixed(2)}px) translateZ(${z.toFixed(2)}px) rotateX(${(localRotX + activeTiltX).toFixed(2)}deg) rotateY(${activeTiltY.toFixed(2)}deg) rotateZ(-3deg)`;
+        card.style.transform = `translate3d(0, ${y.toFixed(2)}px, ${z.toFixed(2)}px) rotateX(${(localRotX + activeTiltX).toFixed(2)}deg) rotateY(${activeTiltY.toFixed(2)}deg) rotateZ(-3deg)`;
       }
     }
 
@@ -513,7 +492,7 @@
     let lastT = performance.now();
     function tick(now) {
       requestAnimationFrame(tick);
-      if (arcView.classList.contains('hidden')) { lastT = now; return; }
+      if (document.hidden || arcView.classList.contains('hidden')) { lastT = now; return; }
       const dt = Math.min((now - lastT) / 1000, 0.05); lastT = now;
       s += (T - s) * (1 - Math.exp((dragging ? -18 : -6.2) * dt));
       const activeIdx = ((Math.round(s) % N) + N) % N;
@@ -532,7 +511,7 @@
         const z = P * (1 - inv) + o * H * 0.14, x = u * sc * 0.88 * inv, y = (H * 0.42 * (1 - sc) * 0.42 - o * H * 0.04) * inv, ry = Math.sign(u) * Math.min(1, Math.abs(u) / U) * 26 * (1 - o) - 90 * o;
         tp.sp.style.width = ws + 'px'; tp.sp.style.height = H + 'px'; tp.sp.style.top = -H/2 + 'px'; tp.sp.style.left = -ws/2 + 'px'; tp.sp.style.transform = `translateZ(${d/2}px)`;
         tp.cv.style.width = d + 'px'; tp.cv.style.height = H + 'px'; tp.cv.style.top = -H/2 + 'px'; tp.cv.style.left = -d/2 + 'px'; tp.cv.style.transform = `rotateY(90deg) translateZ(${ws/2}px)`;
-        tp.box.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${ry}deg)`;
+        tp.box.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, ${z.toFixed(2)}px) rotateY(${ry.toFixed(2)}deg)`;
         tp.box.style.zIndex = String(Math.round(3000 + z));
         tp.shSp.style.setProperty('--shade', String(Math.min(0.65, o * 0.55 + (1 - sc) * 0.4)));
         tp.shCv.style.setProperty('--shade', String((1 - o) * 0.85));
