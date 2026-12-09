@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Contact — Opareex | Let's Work Together</title>
-  <meta name="description" content="Build your project scope with Opareex, compile live brief code, print your official thermal studio dispatch slip, or email opareexinfo@gmail.com." />
+  <meta name="description" content="Build your project scope with Opareex, compile live brief code, print your official thermal dispatch slip with real scannable QR, or email opareexinfo@gmail.com." />
   <link rel="canonical" href="https://opareex.vercel.app/contact.html" />
   <meta property="og:site_name" content="Opareex" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Contact — Opareex Studio" />
-  <meta property="og:description" content="Interactive project scope builder, live code compiler, and 240Hz thermal dispatch printer for Opareex Studio." />
+  <meta property="og:description" content="Interactive project scope builder, live code compiler, and futuristic 3D thermal dispatch printer for Opareex Studio." />
   <meta property="og:url" content="https://opareex.vercel.app/contact.html" />
   <meta property="og:image" content="https://opareex.vercel.app/assets/images/opareex-mark.svg" />
   <link rel="icon" type="image/svg+xml" href="assets/images/opareex-mark.svg" />
@@ -17,9 +17,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/opareex.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/2.0.4/qrcode.min.js"></script>
 
   <style>
     #contact-fx { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none; display: block; }
+    #flight-sparks { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 195; pointer-events: none; display: block; }
     main, .site-footer { position: relative; z-index: 3; }
 
     .contact-hero {
@@ -55,7 +57,6 @@
     .motion-card:hover::before { opacity: 1; }
     .motion-card:hover { border-color: var(--lime-border); }
 
-    /* Quick Studio Presets */
     .preset-strip {
       display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
       padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--border);
@@ -128,31 +129,17 @@
       border: 1px solid rgba(201, 243, 0, 0.3);
       box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
-    .ide-titlebar {
-      padding: 10px 14px; background: #0d1017; border-bottom: 1px solid rgba(244, 243, 238, 0.1);
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
+    .ide-titlebar { padding: 10px 14px; background: #0d1017; border-bottom: 1px solid rgba(244, 243, 238, 0.1); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .ide-dots { display: flex; gap: 6px; }
     .ide-dots i { width: 9px; height: 9px; border-radius: 50%; display: block; }
     .ide-dots i:nth-child(1) { background: #ff5f56; }
     .ide-dots i:nth-child(2) { background: #ffbd2e; }
     .ide-dots i:nth-child(3) { background: #27c93f; }
-    .ide-tab {
-      font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--lime);
-      background: rgba(201, 243, 0, 0.08); border: 1px solid rgba(201, 243, 0, 0.24);
-      padding: 3px 10px; border-radius: 999px;
-    }
-    .ide-telemetry {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-      padding: 8px 14px; background: #080b10; border-bottom: 1px solid rgba(244, 243, 238, 0.07);
-      font-family: 'JetBrains Mono', monospace; font-size: 10px;
-    }
+    .ide-tab { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--lime); background: rgba(201, 243, 0, 0.08); border: 1px solid rgba(201, 243, 0, 0.24); padding: 3px 10px; border-radius: 999px; }
+    .ide-telemetry { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 8px 14px; background: #080b10; border-bottom: 1px solid rgba(244, 243, 238, 0.07); font-family: 'JetBrains Mono', monospace; font-size: 10px; }
     .ide-telemetry div span { display: block; color: var(--dim); font-size: 9px; text-transform: uppercase; }
     .ide-telemetry div strong { color: var(--ink); }
-    .ide-body {
-      padding: 14px 12px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; line-height: 1.66;
-      max-height: 295px; overflow-y: auto; display: grid; grid-template-columns: 26px 1fr; gap: 8px;
-    }
+    .ide-body { padding: 14px 12px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; line-height: 1.66; max-height: 295px; overflow-y: auto; display: grid; grid-template-columns: 26px 1fr; gap: 8px; }
     .ide-gutter { color: rgba(244, 243, 238, 0.24); text-align: right; user-select: none; }
     .ide-code { white-space: pre-wrap; word-break: break-word; color: #dbe1ec; }
     .tk-cm { color: #637083; font-style: italic; }
@@ -162,16 +149,12 @@
     .tk-num { color: #7ce8c3; }
     .tk-cursor { display: inline-block; width: 7px; height: 13px; background: var(--lime); vertical-align: middle; margin-left: 3px; animation: blinkCur 0.85s steps(2) infinite; }
     @keyframes blinkCur { 50% { opacity: 0; } }
-    .ide-console {
-      padding: 9px 14px; background: #040508; border-top: 1px solid rgba(244, 243, 238, 0.08);
-      font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #8cd8a8;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
+    .ide-console { padding: 9px 14px; background: #040508; border-top: 1px solid rgba(244, 243, 238, 0.08); font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #8cd8a8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .slip-actions { display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px; margin-top: 14px; }
 
     /* ========================================================================
-       240HZ 3D CINEMATIC THERMAL PRINTER THEATER (ON-DEMAND)
+       FUTURISTIC 240HZ THERMAL PRINTER THEATER + TEAR & FLY TO DOWNLOADS
        ======================================================================== */
     .printer-theater {
       position: fixed; inset: 0; z-index: 120;
@@ -201,7 +184,6 @@
       box-shadow: 0 36px 84px rgba(0, 0, 0, 0.94), 0 0 64px rgba(201, 243, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.22);
       will-change: transform;
     }
-
     .pos-top-deck { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin-bottom: 12px; }
     .pos-brand-plate { display: flex; align-items: center; gap: 10px; }
     .pos-brand-badge {
@@ -224,19 +206,11 @@
       background: linear-gradient(180deg, #c6c1b2 0%, #f5f2e6 42%, #bfb9a8 100%);
       box-shadow: 0 2px 8px rgba(0,0,0,0.8);
     }
-    .roll-stripes {
-      position: absolute; inset: 0;
-      background: repeating-linear-gradient(180deg, rgba(0,0,0,0.09) 0 3px, transparent 3px 9px);
-      background-size: 100% 18px; will-change: transform;
-    }
+    .roll-stripes { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, rgba(0,0,0,0.09) 0 3px, transparent 3px 9px); background-size: 100% 18px; will-change: transform; }
     .roll-tag { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--muted); letter-spacing: 0.08em; }
 
     .pos-controls { display: flex; align-items: center; gap: 6px; }
-    .pos-hw-btn {
-      padding: 5px 10px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, 0.2);
-      background: #0a0c10; color: var(--muted); font-family: 'JetBrains Mono', monospace;
-      font-size: 9.5px; letter-spacing: 0.08em; cursor: pointer;
-    }
+    .pos-hw-btn { padding: 5px 10px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, 0.2); background: #0a0c10; color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.08em; cursor: pointer; }
     .pos-hw-btn.on { border-color: var(--lime-border); color: var(--lime); }
 
     .pos-oled {
@@ -254,23 +228,32 @@
       background: linear-gradient(180deg, #030406 0%, #1d222c 65%, #07090d 100%);
       border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: inset 0 9px 16px rgba(0, 0, 0, 0.98); overflow: hidden;
     }
-    .pos-cutter-lip::after {
-      content: ""; position: absolute; left: 10px; right: 10px; bottom: 2px; height: 3px;
-      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.28) 0 4px, transparent 4px 8px);
-    }
-    .pos-heat-beam {
-      position: absolute; left: 0; top: 6px; width: 42%; height: 4px;
-      background: linear-gradient(90deg, transparent, #ff9d00, #c9f300, #ffffff, transparent);
-      box-shadow: 0 0 18px #c9f300; opacity: 0; pointer-events: none; will-change: transform, opacity;
-    }
+    .pos-cutter-lip::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 2px; height: 3px; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.28) 0 4px, transparent 4px 8px); }
+    .pos-heat-beam { position: absolute; left: 0; top: 6px; width: 42%; height: 4px; background: linear-gradient(90deg, transparent, #ff9d00, #c9f300, #ffffff, transparent); box-shadow: 0 0 18px #c9f300; opacity: 0; pointer-events: none; will-change: transform, opacity; }
     .pos-cutter-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
     .pos-cutter-flash.snap { animation: cutterSnap 0.25s ease-out; }
     @keyframes cutterSnap { 0% { opacity: 0.78; } 100% { opacity: 0; } }
 
     .receipt-chute { position: relative; z-index: 2; margin: -10px 16px 0; overflow: hidden; padding: 0 6px 24px; perspective: 950px; }
 
+    /* Torn Stub left behind in cutter mouth after tear-off */
+    .torn-stub {
+      position: absolute; top: 0; left: 6px; right: 6px; height: 14px; z-index: 1;
+      background: #e5e0cf; opacity: 0; pointer-events: none;
+      clip-path: polygon(0 0, 100% 0, 100% 70%, 95% 100%, 90% 60%, 84% 100%, 78% 65%, 72% 100%, 66% 55%, 60% 100%, 54% 62%, 48% 100%, 42% 60%, 36% 100%, 30% 65%, 24% 100%, 18% 58%, 12% 100%, 6% 65%, 0 100%);
+    }
+    .torn-stub.show { opacity: 1; }
+
+    /* Laser Perforation Tear Line */
+    .tear-laser {
+      position: absolute; top: 10px; left: 6px; right: 6px; height: 3px; z-index: 10;
+      background: linear-gradient(90deg, #c9f300, #ffffff, #c9f300);
+      box-shadow: 0 0 18px #c9f300, 0 0 32px #ffffff;
+      transform: scaleX(0); transform-origin: left center; opacity: 0; pointer-events: none;
+    }
+
     /* HYPER-REALISTIC 80MM CURVED THERMAL RECEIPT PAPER */
-    .receipt-paper {
+    .receipt-paper, .flying-slip {
       position: relative;
       background:
         linear-gradient(90deg, rgba(0,0,0,0.09) 0%, rgba(255,255,255,0.22) 8%, transparent 22%, transparent 78%, rgba(0,0,0,0.04) 92%, rgba(0,0,0,0.12) 100%),
@@ -279,27 +262,50 @@
       color: #14161a; padding: 26px 20px 24px;
       font-family: 'JetBrains Mono', 'DM Mono', monospace; font-size: 11px; line-height: 1.5;
       box-shadow: 0 28px 64px rgba(0, 0, 0, 0.9), 0 4px 12px rgba(0,0,0,0.5);
-      transform-origin: top center;
-      transform: translate3d(0, -106%, 0);
-      will-change: transform, filter;
+    }
+    .receipt-paper {
+      transform-origin: top center; transform: translate3d(0, -106%, 0); will-change: transform, opacity;
     }
     .receipt-paper::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 24px; background: linear-gradient(180deg, rgba(0, 0, 0, 0.42), transparent); pointer-events: none; }
-    .receipt-paper::after {
+    .receipt-paper::after, .flying-slip::after {
       content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 11px;
       background: linear-gradient(135deg, #f3efe2 50%, transparent 50%), linear-gradient(225deg, #f3efe2 50%, transparent 50%);
       background-size: 11px 11px; background-repeat: repeat-x;
     }
 
-    /* Thermal ink burn reveal per line block */
+    /* Flying Detached 3D Slip -> Browser Download Corner */
+    .flying-slip {
+      position: fixed; left: 0; top: 0; z-index: 196; pointer-events: none;
+      transform-origin: center center; will-change: transform, opacity;
+      border-top: 2px dashed rgba(20, 22, 26, 0.35);
+      box-shadow: 0 34px 90px rgba(0,0,0,0.85), 0 0 36px rgba(201, 243, 0, 0.38);
+      display: none;
+    }
+
+    /* Quantum Browser Download Target Beacon (Top-Right Downloads Corner) */
+    .dl-target-beacon {
+      position: fixed; top: 14px; right: 24px; z-index: 200; pointer-events: none;
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 15px; border-radius: 999px;
+      background: #0a0e07; border: 1.5px solid var(--lime);
+      box-shadow: 0 0 30px rgba(201, 243, 0, 0.45);
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--lime);
+      opacity: 0; transform: translate3d(0, -14px, 0) scale(0.9);
+      transition: opacity 0.25s ease, transform 0.3s var(--ease);
+    }
+    .dl-target-beacon.active { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    .dl-target-beacon.impact {
+      background: var(--lime); color: var(--lime-ink);
+      transform: translate3d(0, 0, 0) scale(1.12);
+      box-shadow: 0 0 55px rgba(201, 243, 0, 0.9);
+    }
+
     .rcpt-burn { transition: opacity 0.22s ease, color 0.35s ease; }
     .rcpt-burn.unprinted { opacity: 0.08; }
     .rcpt-burn.scorching { opacity: 1; color: #7a5c00; }
 
     .rcpt-logo-hero { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 6px; }
-    .rcpt-logo-stamp {
-      width: 48px; height: 48px; border-radius: 12px; padding: 7px;
-      background: #121418; border: 2px solid #121418; box-shadow: 0 2px 0 rgba(0,0,0,0.2); display: grid; place-items: center;
-    }
+    .rcpt-logo-stamp { width: 48px; height: 48px; border-radius: 12px; padding: 7px; background: #121418; border: 2px solid #121418; box-shadow: 0 2px 0 rgba(0,0,0,0.2); display: grid; place-items: center; }
     .rcpt-logo-stamp img { width: 100%; height: 100%; object-fit: contain; }
     .rcpt-brand { font-family: 'Archivo Black', sans-serif; font-size: 19px; letter-spacing: 0.08em; color: #090b0e; }
     .rcpt-sub { text-align: center; font-size: 9px; letter-spacing: 0.14em; color: #4a4f58; text-transform: uppercase; }
@@ -314,9 +320,8 @@
     .rcpt-item span:last-child { text-align: right; }
     .rcpt-desc-box { background: rgba(18, 20, 24, 0.06); border-left: 3px solid #121418; padding: 6px 8px; font-size: 10px; color: #1a1d24; margin-top: 6px; white-space: pre-wrap; word-break: break-word; max-height: 82px; overflow: hidden; }
     .rcpt-verify-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
-    .rcpt-qr { width: 56px; height: 56px; padding: 3px; border: 1.5px solid #121418; display: grid; grid-template-columns: repeat(9, 1fr); gap: 1px; flex-shrink: 0; background: #f3efe2; }
-    .rcpt-qr i { display: block; background: transparent; }
-    .rcpt-qr i.on { background: #121418; }
+    .rcpt-qr-box { padding: 4px; border: 1.5px solid #121418; background: #f3efe2; flex-shrink: 0; display: grid; place-items: center; }
+    .rcpt-qr-box canvas { width: 72px; height: 72px; display: block; image-rendering: pixelated; }
     .rcpt-stamp-box { flex: 1; text-align: center; }
     .rcpt-stamp { display: inline-block; padding: 5px 10px; border: 2.5px solid #121418; font-size: 9.5px; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase; transform: rotate(-2.5deg); opacity: 0; }
     .rcpt-stamp.slam { animation: stampSlam 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
@@ -355,6 +360,12 @@
   <div class="op-cursor-dot" id="op-cursor-dot" aria-hidden="true"></div>
   <div class="op-cursor-ring" id="op-cursor-ring" aria-hidden="true"></div>
   <canvas id="contact-fx" aria-hidden="true"></canvas>
+  <canvas id="flight-sparks" aria-hidden="true"></canvas>
+
+  <!-- QUANTUM DOWNLOAD CORNER BEACON -->
+  <div class="dl-target-beacon" id="dl-target-beacon" aria-live="polite">
+    <span>↓</span><span id="dl-beacon-text">DOWNLOAD TARGET</span>
+  </div>
 
   <header class="site-header">
     <a class="brand-link" id="brand-logo" href="index.html" aria-label="Opareex Home">
@@ -392,7 +403,7 @@
           <span class="line-mask"><span class="line-rise d1"><span class="serif-italic" style="color:var(--lime);text-transform:none;">Together.</span></span></span>
         </h1>
         <p style="font-size:17px;color:var(--muted);max-width:54ch;margin:0;">
-          Configure your scope below—watch your brief compile into live code, then fire our 240Hz thermal dispatch printer to generate your slip.
+          Configure your scope below—watch your brief compile into live code, then fire our 240Hz thermal dispatch machine with scannable QR verification.
         </p>
       </div>
 
@@ -519,7 +530,7 @@
 
           <div class="slip-actions">
             <button class="outline-pill" id="btn-print-trigger" type="button" style="justify-content:center;">⎙ Fire Thermal Printer</button>
-            <button class="cta-pill" id="btn-download-trigger" type="button" style="justify-content:center;">Print &amp; Download PNG ↓</button>
+            <button class="cta-pill" id="btn-download-trigger" type="button" style="justify-content:center;">Print &amp; Fly to Downloads ↓</button>
           </div>
         </div>
 
@@ -577,6 +588,9 @@
       </div>
 
       <div class="receipt-chute">
+        <div class="torn-stub" id="torn-stub" aria-hidden="true"></div>
+        <div class="tear-laser" id="tear-laser" aria-hidden="true"></div>
+
         <article class="receipt-paper" id="receipt-paper">
           <div class="rcpt-burn">
             <div class="rcpt-logo-hero">
@@ -617,10 +631,12 @@
 
           <div class="rcpt-burn">
             <div class="rcpt-verify-row">
-              <div class="rcpt-qr" id="rcpt-qr" aria-hidden="true"></div>
+              <div class="rcpt-qr-box" title="Scan with phone camera to view full dispatch brief">
+                <canvas id="rcpt-qr-canvas" width="144" height="144"></canvas>
+              </div>
               <div class="rcpt-stamp-box">
                 <div class="rcpt-stamp" id="rcpt-stamp">VERIFIED // READY</div>
-                <div style="font-size:8.5px;color:#4f5460;margin-top:5px;">100% CODE IP · 14D SUPPORT</div>
+                <div style="font-size:8.5px;color:#4f5460;margin-top:5px;">SCAN QR FOR LIVE BRIEF</div>
               </div>
             </div>
             <div class="rcpt-barcode-wrap">
@@ -633,12 +649,15 @@
       </div>
 
       <div class="theater-actions" id="theater-actions">
-        <button class="cta-pill" id="btn-theater-download" type="button">✂ Tear &amp; Download PNG</button>
+        <button class="cta-pill" id="btn-theater-download" type="button">✂ Tear &amp; Fly to Downloads</button>
         <a class="outline-pill" id="btn-theater-mail" href="mailto:opareexinfo@gmail.com">↗ Send via Email App</a>
         <button class="outline-pill" id="btn-theater-reprint" type="button">⎙ Reprint</button>
       </div>
     </div>
   </div>
+
+  <!-- CLONED 3D FLYING SLIP OVERLAY -->
+  <div class="flying-slip" id="flying-slip" aria-hidden="true"></div>
 
   <footer class="site-footer">
     <div class="footer-grid">
@@ -778,7 +797,7 @@
       });
     }
 
-    // 5. LIVE BRIEF COMPILER + 240HZ REAL-TIME PHYSICS THERMAL PRINTER ENGINE
+    // 5. LIVE BRIEF COMPILER + REAL SCANNABLE QR + 240HZ PRINTER + TEAR & FLY TO DOWNLOADS
     (function () {
       const form = document.getElementById('inquiry-form');
       const presetBtns = document.querySelectorAll('.preset-btn');
@@ -810,6 +829,8 @@
       const rollStripes = document.getElementById('roll-stripes');
       const heatBeam = document.getElementById('pos-heat-beam');
       const cutterFlash = document.getElementById('pos-cutter-flash');
+      const tornStub = document.getElementById('torn-stub');
+      const tearLaser = document.getElementById('tear-laser');
       const printerLed = document.getElementById('printer-led');
       const printerStatus = document.getElementById('printer-status');
       const oledScore = document.getElementById('oled-score');
@@ -818,6 +839,12 @@
       const theaterActions = document.getElementById('theater-actions');
 
       const receiptPaper = document.getElementById('receipt-paper');
+      const flyingSlip = document.getElementById('flying-slip');
+      const dlBeacon = document.getElementById('dl-target-beacon');
+      const dlBeaconText = document.getElementById('dl-beacon-text');
+      const sparksCvs = document.getElementById('flight-sparks');
+      const sparksCtx = sparksCvs ? sparksCvs.getContext('2d', { alpha: true }) : null;
+
       const burnBlocks = Array.from(receiptPaper.querySelectorAll('.rcpt-burn'));
       const rcptIdEl = document.getElementById('rcpt-id');
       const rcptTimeEl = document.getElementById('rcpt-time');
@@ -829,7 +856,7 @@
       const rcptEmailEl = document.getElementById('rcpt-client-email');
       const rcptOrgEl = document.getElementById('rcpt-client-org');
       const rcptDescEl = document.getElementById('rcpt-desc');
-      const rcptQrEl = document.getElementById('rcpt-qr');
+      const rcptQrCanvas = document.getElementById('rcpt-qr-canvas');
       const rcptStampEl = document.getElementById('rcpt-stamp');
       const rcptBarcodeEl = document.getElementById('rcpt-barcode');
       const rcptBarTextEl = document.getElementById('rcpt-bar-code-text');
@@ -852,10 +879,19 @@
       let isDispatched = false;
       let sfxEnabled = true;
       let currentScore = 0;
+      let isFlying = false;
 
       const receiptCode = 'OPX-2026-' + String(Math.floor(1000 + Math.random() * 8999));
       rcptIdEl.textContent = receiptCode;
       rcptBarTextEl.textContent = `* ${receiptCode} *`;
+
+      function resizeSparks() {
+        if (!sparksCvs) return;
+        sparksCvs.width = window.innerWidth;
+        sparksCvs.height = window.innerHeight;
+      }
+      resizeSparks();
+      window.addEventListener('resize', resizeSparks, { passive: true });
 
       let cachedBrandLogoImg = null;
       fetch('assets/images/opareex-mark.svg')
@@ -889,15 +925,39 @@
             osc.connect(gain); gain.connect(ac.destination);
             osc.start(now + 0.2 + i * 0.14); osc.stop(now + 0.2 + i * 0.14 + 0.06);
           }
-          const cutOsc = ac.createOscillator(), cutGain = ac.createGain();
-          cutOsc.type = 'triangle';
-          cutOsc.frequency.setValueAtTime(1320, now + 1.85);
-          cutOsc.frequency.exponentialRampToValueAtTime(140, now + 1.96);
-          cutGain.gain.setValueAtTime(0.055, now + 1.85);
-          cutGain.gain.exponentialRampToValueAtTime(0.001, now + 1.97);
-          cutOsc.connect(cutGain); cutGain.connect(ac.destination);
-          cutOsc.start(now + 1.85); cutOsc.stop(now + 1.98);
-          setTimeout(() => ac.close().catch(() => {}), 2200);
+          setTimeout(() => ac.close().catch(() => {}), 2000);
+        } catch {}
+      }
+
+      function playTearAndWhooshSound() {
+        if (!sfxEnabled) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        try {
+          const ac = new AudioCtx();
+          const now = ac.currentTime;
+          // Crisp paper rip burst (filtered white noise)
+          const bufSize = Math.floor(ac.sampleRate * 0.22);
+          const buf = ac.createBuffer(1, bufSize, ac.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufSize);
+          const noise = ac.createBufferSource(); noise.buffer = buf;
+          const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(2400, now); bp.Q.value = 1.6;
+          const nGain = ac.createGain(); nGain.gain.setValueAtTime(0.18, now); nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          noise.connect(bp); bp.connect(nGain); nGain.connect(ac.destination);
+          noise.start(now);
+
+          // Futuristic upward flight chime on arrival
+          const osc = ac.createOscillator(), oGain = ac.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now + 0.24);
+          osc.frequency.exponentialRampToValueAtTime(1180, now + 0.96);
+          oGain.gain.setValueAtTime(0.001, now + 0.24);
+          oGain.gain.linearRampToValueAtTime(0.04, now + 0.86);
+          oGain.gain.exponentialRampToValueAtTime(0.001, now + 1.05);
+          osc.connect(oGain); oGain.connect(ac.destination);
+          osc.start(now + 0.24); osc.stop(now + 1.08);
+          setTimeout(() => ac.close().catch(() => {}), 1400);
         } catch {}
       }
 
@@ -910,19 +970,65 @@
         } catch { return new Date().toLocaleString(); }
       }
 
-      const qrMatrix = [];
-      let seed = 0;
-      for (let i = 0; i < receiptCode.length; i++) seed = (seed * 31 + receiptCode.charCodeAt(i)) >>> 0;
-      for (let r = 0; r < 9; r++) {
-        for (let c = 0; c < 9; c++) {
-          const inTL = r < 3 && c < 3, inTR = r < 3 && c >= 6, inBL = r >= 6 && c < 3;
-          let on = false;
-          if (inTL || inTR || inBL) { const lr = r % 6, lc = c % 6; on = lr === 0 || lr === 2 || lc === 0 || lc === 2 || (lr === 1 && lc === 1); }
-          else { seed = (seed * 1664525 + 1013904223) >>> 0; on = (seed & 1) === 1; }
-          qrMatrix.push(on);
+      // 100% REAL SCANNABLE ISO/IEC 18004 QR GENERATOR
+      function buildQrPayload() {
+        const srv = selectedServices.join(', ') || 'General Studio Inquiry';
+        const cli = nameEl.value.trim() || 'Guest';
+        const eml = emailEl.value.trim() || 'Not provided';
+        const tim = selectedTimeline || 'Flexible';
+        const bdg = selectedBudget || 'Flexible';
+        const note = (descEl.value.trim() || '').replace(/\s+/g, ' ').slice(0, 85);
+        return [
+          `OPAREEX STUDIO RECEIPT`,
+          `ID: ${receiptCode}`,
+          `Client: ${cli} (${eml})`,
+          `Services: ${srv}`,
+          `Timeline: ${tim} | Budget: ${bdg}`,
+          note ? `Note: ${note}` : '',
+          `Contact: opareexinfo@gmail.com`,
+          `https://opareex.vercel.app/contact.html`
+        ].filter(Boolean).join('\n').slice(0, 260);
+      }
+
+      function createQrObject() {
+        if (typeof window.qrcode !== 'function') return null;
+        let text = buildQrPayload();
+        for (let attempt = 0; attempt < 3; attempt++) {
+          try {
+            const qr = window.qrcode(0, 'M');
+            qr.addData(text);
+            qr.make();
+            return qr;
+          } catch {
+            text = text.slice(0, Math.floor(text.length * 0.65));
+          }
+        }
+        return null;
+      }
+
+      function drawRealQrToCanvas(targetCanvas, qr, bgHex, fgHex) {
+        if (!targetCanvas || !qr) return;
+        const count = qr.getModuleCount();
+        const size = targetCanvas.width;
+        const ctx = targetCanvas.getContext('2d');
+        const quiet = 2;
+        const total = count + quiet * 2;
+        const cell = size / total;
+        ctx.fillStyle = bgHex;
+        ctx.fillRect(0, 0, size, size);
+        ctx.fillStyle = fgHex;
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (qr.isDark(r, c)) {
+              const x = Math.floor((c + quiet) * cell);
+              const y = Math.floor((r + quiet) * cell);
+              const w = Math.ceil((c + quiet + 1) * cell) - x;
+              const h = Math.ceil((r + quiet + 1) * cell) - y;
+              ctx.fillRect(x, y, w, h);
+            }
+          }
         }
       }
-      rcptQrEl.innerHTML = qrMatrix.map((on) => `<i class="${on ? 'on' : ''}"></i>`).join('');
 
       const barcodeBars = [];
       for (let i = 0; i < (receiptCode + 'OPAREEX').length; i++) {
@@ -979,47 +1085,23 @@
         syncBrief();
       }
 
-      // Quick Presets
       const PRESETS = {
-        web: {
-          services: ['Website & Landing Page Development', 'Social Media Design & Content Support'],
-          platforms: ['Website / Web App'],
-          timeline: '1-2 Weeks', budget: '$1,000 - $3,000',
-          desc: 'Launching a high-speed custom studio website with 3D interactions and responsive mobile UI.'
-        },
-        ai: {
-          services: ['AI & Workflow Automation', 'Customer Support & Message Management'],
-          platforms: ['Instagram Official API', 'WhatsApp Business API', 'Notion / Airtable / CRM'],
-          timeline: '3-4 Weeks', budget: '$3,000 - $7,500',
-          desc: 'Official-API customer FAQ concierge with human escalation and automated Notion CRM lead logging.'
-        },
-        media: {
-          services: ['Video Editing & Content Repurposing', 'Social Media Design & Content Support'],
-          platforms: ['YouTube Data API', 'Instagram Official API'],
-          timeline: '1-2 Weeks', budget: 'Under $1,000',
-          desc: '16:9 YouTube mastercut editing plus 9:16 vertical reel repurposing with kinetic captions and thumbnails.'
-        }
+        web: { services: ['Website & Landing Page Development', 'Social Media Design & Content Support'], platforms: ['Website / Web App'], timeline: '1-2 Weeks', budget: '$1,000 - $3,000', desc: 'Launching a high-speed custom studio website with 3D interactions and responsive mobile UI.' },
+        ai: { services: ['AI & Workflow Automation', 'Customer Support & Message Management'], platforms: ['Instagram Official API', 'WhatsApp Business API', 'Notion / Airtable / CRM'], timeline: '3-4 Weeks', budget: '$3,000 - $7,500', desc: 'Official-API customer FAQ concierge with human escalation and automated Notion CRM lead logging.' },
+        media: { services: ['Video Editing & Content Repurposing', 'Social Media Design & Content Support'], platforms: ['YouTube Data API', 'Instagram Official API'], timeline: '1-2 Weeks', budget: 'Under $1,000', desc: '16:9 YouTube mastercut editing plus 9:16 vertical reel repurposing with kinetic captions and thumbnails.' }
       };
 
       presetBtns.forEach((btn) => {
         btn.addEventListener('click', (e) => {
           burstFromEvent(e);
-          const p = PRESETS[btn.dataset.preset];
-          if (!p) return;
-          isDispatched = false;
-          selectedServices.length = 0;
-          p.services.forEach((s) => selectedServices.push(s));
-          selectedPlatforms.clear();
-          p.platforms.forEach((pl) => selectedPlatforms.add(pl));
+          const p = PRESETS[btn.dataset.preset]; if (!p) return;
+          isDispatched = false; selectedServices.length = 0; p.services.forEach((s) => selectedServices.push(s));
+          selectedPlatforms.clear(); p.platforms.forEach((pl) => selectedPlatforms.add(pl));
           platformBtns.forEach((b) => b.setAttribute('aria-pressed', String(selectedPlatforms.has(b.dataset.val))));
-          selectedTimeline = p.timeline;
-          timelineBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.val === selectedTimeline)));
-          selectedBudget = p.budget;
-          budgetBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.val === selectedBudget)));
+          selectedTimeline = p.timeline; timelineBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.val === selectedTimeline)));
+          selectedBudget = p.budget; budgetBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.val === selectedBudget)));
           if (!descEl.value.trim()) descEl.value = p.desc;
-          updateApiNotice();
-          logCompiler(`preset loaded: ${btn.textContent.trim()}`);
-          renderSlots();
+          updateApiNotice(); logCompiler(`preset loaded: ${btn.textContent.trim()}`); renderSlots();
         });
       });
 
@@ -1104,6 +1186,7 @@
         else meterHint.textContent = '100% Compiled! Click Print, Copy, or Download to fire the thermal slip.';
       }
 
+      let currentQrObj = null;
       function syncReceiptDOM() {
         rcptTimeEl.textContent = getBstTimestamp();
         rcptServicesEl.innerHTML = selectedServices.length
@@ -1116,6 +1199,9 @@
         rcptEmailEl.textContent = emailEl.value.trim() || '-';
         rcptOrgEl.textContent = orgEl.value.trim() || '-';
         rcptDescEl.textContent = descEl.value.trim() || 'Project scope drafted via Opareex Studio.';
+
+        currentQrObj = createQrObject();
+        drawRealQrToCanvas(rcptQrCanvas, currentQrObj, '#f3efe2', '#121418');
 
         if (isDispatched) { rcptStampEl.textContent = 'DISPATCHED // <24H TRIAGE'; rcptStampEl.classList.add('dispatched'); }
         else { rcptStampEl.textContent = 'VERIFIED // READY'; rcptStampEl.classList.remove('dispatched'); }
@@ -1166,7 +1252,7 @@
         mCtx.font = '500 19px "JetBrains Mono", "DM Mono", monospace';
         const descLines = wrapLines(mCtx, descEl.value.trim() || 'Project scope drafted via Opareex Studio Dispatch Terminal.', innerW - 30);
         const srvList = selectedServices.length ? selectedServices : ['Awaiting primary service'];
-        const H = 940 + srvList.length * 36 + descLines.length * 28 + 210;
+        const H = 980 + srvList.length * 36 + descLines.length * 28 + 210;
 
         const c = document.createElement('canvas'); c.width = W; c.height = H;
         const ctx = c.getContext('2d');
@@ -1238,21 +1324,23 @@
         descLines.forEach((ln, idx) => ctx.fillText(ln, padX + 18, y + 32 + idx * 28));
         y += boxH + 34;
 
-        const qrSize = 118, qrX = padX, qrY = y;
+        // Draw 100% REAL Scannable QR Code onto PNG
+        const qrSize = 156, qrX = padX, qrY = y;
         ctx.strokeStyle = '#121418'; ctx.lineWidth = 3; ctx.strokeRect(qrX, qrY, qrSize, qrSize);
-        const cell = (qrSize - 16) / 9;
-        for (let r = 0; r < 9; r++) for (let col = 0; col < 9; col++) if (qrMatrix[r * 9 + col]) {
-          ctx.fillStyle = '#121418'; ctx.fillRect(qrX + 8 + col * cell, qrY + 8 + r * cell, cell - 1, cell - 1);
+        const qrObj = currentQrObj || createQrObject();
+        if (qrObj) {
+          const qrTmp = document.createElement('canvas'); qrTmp.width = 148; qrTmp.height = 148;
+          drawRealQrToCanvas(qrTmp, qrObj, '#f3efe2', '#121418');
+          ctx.drawImage(qrTmp, qrX + 4, qrY + 4);
         }
 
-        // Circular Studio Seal + Boxed Verification Stamp
         const stampTxt = isDispatched ? 'DISPATCHED // <24H TRIAGE' : 'VERIFIED // READY';
-        ctx.save(); ctx.translate(W - padX - 210, qrY + 52); ctx.rotate(-0.04);
+        ctx.save(); ctx.translate(W - padX - 200, qrY + 66); ctx.rotate(-0.04);
         ctx.strokeStyle = isDispatched ? '#1f5c00' : '#121418'; ctx.lineWidth = 4; ctx.strokeRect(-195, -24, 390, 46);
         ctx.fillStyle = isDispatched ? '#1f5c00' : '#121418'; ctx.textAlign = 'center'; ctx.font = '800 19px "JetBrains Mono", monospace';
         ctx.fillText(stampTxt, 0, 6); ctx.restore();
         ctx.fillStyle = '#4f5460'; ctx.textAlign = 'center'; ctx.font = '600 14px "JetBrains Mono", monospace';
-        ctx.fillText('100% CODE IP · 14-DAY DEFECT SUPPORT', W - padX - 210, qrY + 108);
+        ctx.fillText('SCAN QR WITH PHONE TO READ BRIEF', W - padX - 200, qrY + 126);
         y += qrSize + 44;
 
         let bx = (W - 480) / 2;
@@ -1267,45 +1355,175 @@
         const a = document.createElement('a'); a.download = `Opareex-Dispatch-${receiptCode}.png`; a.href = c.toDataURL('image/png'); a.click();
       }
 
+      // 240HZ REAL-LIFE TEAR & 3D FLIGHT TO BROWSER DOWNLOAD CORNER
+      function triggerTearAndFlyDownload() {
+        if (isFlying) return;
+        isFlying = true;
+        stopPrintAnim();
+
+        const rect = receiptPaper.getBoundingClientRect();
+        playTearAndWhooshSound();
+        printerStatus.textContent = 'LASER CUTTING PERFORATION...';
+        dlBeaconText.textContent = 'INCOMING SLIP';
+        dlBeacon.classList.add('active');
+        dlBeacon.classList.remove('impact');
+
+        // Phase 1: Laser perforation sweep across top of receipt
+        tearLaser.style.opacity = '1';
+        tearLaser.style.transition = 'transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease';
+        tearLaser.style.transform = 'scaleX(1)';
+
+        setTimeout(() => {
+          // Copy rendered receipt visual + real QR canvas into flying clone
+          flyingSlip.innerHTML = receiptPaper.innerHTML;
+          const srcQr = rcptQrCanvas;
+          const flyQr = flyingSlip.querySelector('#rcpt-qr-canvas');
+          if (srcQr && flyQr) {
+            const fCtx = flyQr.getContext('2d');
+            fCtx.drawImage(srcQr, 0, 0);
+          }
+
+          flyingSlip.style.width = rect.width + 'px';
+          flyingSlip.style.display = 'block';
+          flyingSlip.style.opacity = '1';
+
+          // Hide original slip & reveal jagged torn stub left inside printer mouth
+          receiptPaper.style.opacity = '0';
+          tornStub.classList.add('show');
+          tearLaser.style.opacity = '0';
+          printerStatus.textContent = 'DISPATCHING TO DOWNLOADS...';
+
+          const startCx = rect.left + rect.width * 0.5;
+          const startCy = rect.top + rect.height * 0.5;
+          const bRect = dlBeacon.getBoundingClientRect();
+          const endCx = bRect.left + bRect.width * 0.5;
+          const endCy = bRect.top + bRect.height * 0.5;
+
+          // Curved control point lifting upward-left before banking toward top-right Downloads icon
+          const ctrlX = startCx - Math.min(140, window.innerWidth * 0.14);
+          const ctrlY = Math.min(startCy, endCy) - 90;
+
+          const flyParticles = [];
+          const flyStart = performance.now();
+          const flyDur = 860;
+
+          function stepFly(now) {
+            const rawT = Math.min(1, (now - flyStart) / flyDur);
+            // Smooth cubic ease-in-out acceleration into the browser corner
+            const t = rawT < 0.5 ? 4 * rawT * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 3) / 2;
+
+            // Quadratic Bezier curve
+            const mt = 1 - t;
+            const cx = mt * mt * startCx + 2 * mt * t * ctrlX + t * t * endCx;
+            const cy = mt * mt * startCy + 2 * mt * t * ctrlY + t * t * endCy;
+
+            const scale = 1 - t * 0.92;
+            const rx = Math.sin(t * Math.PI) * 34;
+            const ry = -Math.sin(t * Math.PI) * 44;
+            const rz = t * 24;
+            const alpha = rawT > 0.85 ? Math.max(0, (1 - rawT) / 0.15) : 1;
+
+            const tx = cx - rect.width * 0.5;
+            const ty = cy - rect.height * 0.5;
+            flyingSlip.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) perspective(950px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) rotateZ(${rz.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+            flyingSlip.style.opacity = String(alpha);
+
+            // Spawn electric-lime photon sparks trailing behind the flying slip
+            if (sparksCtx && rawT < 0.9) {
+              for (let s = 0; s < 2; s++) {
+                flyParticles.push({
+                  x: cx + (Math.random() - 0.5) * 34 * scale,
+                  y: cy + (Math.random() - 0.5) * 34 * scale,
+                  vx: (Math.random() - 0.5) * 60, vy: (Math.random() - 0.5) * 60 + 25,
+                  life: 1, r: 1.5 + Math.random() * 2.2
+                });
+              }
+            }
+
+            if (sparksCtx) {
+              sparksCtx.clearRect(0, 0, sparksCvs.width, sparksCvs.height);
+              for (let i = flyParticles.length - 1; i >= 0; i--) {
+                const p = flyParticles[i];
+                p.x += p.vx * 0.016; p.y += p.vy * 0.016; p.life -= 0.032;
+                if (p.life <= 0) { flyParticles.splice(i, 1); continue; }
+                sparksCtx.beginPath(); sparksCtx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+                sparksCtx.fillStyle = `rgba(201, 243, 0, ${p.life.toFixed(2)})`;
+                sparksCtx.fill();
+              }
+            }
+
+            if (rawT < 1) {
+              requestAnimationFrame(stepFly);
+            } else {
+              flyingSlip.style.display = 'none';
+              dlBeaconText.textContent = '✓ RECEIPT SAVED!';
+              dlBeacon.classList.add('impact');
+              printerStatus.textContent = 'EXPORTED TO DOWNLOADS ✓';
+
+              // Actual high-res PNG download fires right as the slip enters the Downloads icon!
+              downloadThermalSlipPng();
+
+              // Clean shockwave ring fade out on sparks canvas
+              let ringR = 12, ringAlpha = 1;
+              function waveLoop() {
+                if (!sparksCtx || ringAlpha <= 0) {
+                  if (sparksCtx) sparksCtx.clearRect(0, 0, sparksCvs.width, sparksCvs.height);
+                  return;
+                }
+                sparksCtx.clearRect(0, 0, sparksCvs.width, sparksCvs.height);
+                ringR += 4.5; ringAlpha -= 0.04;
+                sparksCtx.strokeStyle = `rgba(201, 243, 0, ${Math.max(0, ringAlpha).toFixed(2)})`;
+                sparksCtx.lineWidth = 2.5;
+                sparksCtx.beginPath(); sparksCtx.arc(endCx, endCy, ringR, 0, Math.PI * 2); sparksCtx.stroke();
+                requestAnimationFrame(waveLoop);
+              }
+              requestAnimationFrame(waveLoop);
+
+              setTimeout(() => {
+                dlBeacon.classList.remove('active', 'impact');
+                isFlying = false;
+              }, 2200);
+            }
+          }
+          requestAnimationFrame(stepFly);
+        }, 230);
+      }
+
       // 240HZ REAL-TIME PHYSICS SPRING PENDULUM ON HOVERED RECEIPT
       let hoverRx = 0, hoverRy = 0, curRx = 0, curRy = 0, isEjected = false;
       receiptPaper.addEventListener('pointermove', (e) => {
-        if (!isEjected) return;
+        if (!isEjected || isFlying) return;
         const r = receiptPaper.getBoundingClientRect();
         hoverRx = -(((e.clientY - r.top) / r.height) - 0.5) * 9;
         hoverRy = (((e.clientX - r.left) / r.width) - 0.5) * 11;
       }, { passive: true });
       receiptPaper.addEventListener('pointerleave', () => { hoverRx = 0; hoverRy = 0; });
 
-      // 240HZ CONTINUOUS THERMAL PRINTER PHYSICS ENGINE (rAF driven)
       let printRaf = 0;
-      function stopPrintAnim() {
-        if (printRaf) { cancelAnimationFrame(printRaf); printRaf = 0; }
-      }
+      function stopPrintAnim() { if (printRaf) { cancelAnimationFrame(printRaf); printRaf = 0; } }
 
-      function launchPrinterTheater(autoDownloadPng) {
+      function launchPrinterTheater(autoFlyDownload) {
         syncBrief();
         stopPrintAnim();
-        isEjected = false;
+        isEjected = false; isFlying = false;
         hoverRx = 0; hoverRy = 0; curRx = 0; curRy = 0;
 
         theater.classList.add('open');
         theaterActions.classList.remove('ready');
         rcptStampEl.classList.remove('slam');
         cutterFlash.classList.remove('snap');
+        tornStub.classList.remove('show');
+        tearLaser.style.opacity = '0'; tearLaser.style.transform = 'scaleX(0)';
+        flyingSlip.style.display = 'none';
         printerLed.classList.add('printing');
         printerStatus.textContent = 'HEATING HEAD 185°C...';
 
-        // Reset paper completely tucked inside the slot & unprinted
+        receiptPaper.style.opacity = '1';
         receiptPaper.style.transform = 'translate3d(0, -106%, 0)';
         burnBlocks.forEach((b) => { b.classList.add('unprinted'); b.classList.remove('scorching'); });
 
-        const startAt = performance.now();
-        const warmupMs = 240;
-        const printMs = 1650;
-        let soundPlayed = false;
-        let cutDone = false;
-        let settled = false;
+        const startAt = performance.now(), warmupMs = 240, printMs = 1620;
+        let soundPlayed = false, cutDone = false, settled = false;
 
         function stepPrinter(now) {
           if (!theater.classList.contains('open')) return;
@@ -1316,41 +1534,25 @@
             printRaf = requestAnimationFrame(stepPrinter);
             return;
           }
-
-          if (!soundPlayed) {
-            soundPlayed = true;
-            playThermalSound();
-            printerStatus.textContent = 'PRINTING MANIFEST...';
-          }
+          if (!soundPlayed) { soundPlayed = true; playThermalSound(); printerStatus.textContent = 'PRINTING MANIFEST...'; }
 
           const p = Math.min(1, (elapsed - warmupMs) / printMs);
           if (p < 1) {
-            // Smooth 240Hz stepper feed with subtle harmonic line cadence
             const baseCurve = 1 - Math.pow(1 - p, 1.45);
             const microStep = Math.sin(p * Math.PI * 16) * 0.008 * (1 - p);
             const prog = Math.min(1, Math.max(0, baseCurve + microStep));
-            const pctY = -106 + prog * 106;
-
-            receiptPaper.style.transform = `translate3d(0, ${pctY.toFixed(2)}%, 0)`;
-
-            // Spin top paper roll & sweep thermal printhead laser
+            receiptPaper.style.transform = `translate3d(0, ${(-106 + prog * 106).toFixed(2)}%, 0)`;
             rollStripes.style.transform = `translate3d(0, ${((p * 160) % 18).toFixed(2)}px, 0)`;
             const sweepX = (Math.sin(elapsed * 0.025) * 0.5 + 0.5) * 140 - 15;
-            heatBeam.style.opacity = '1';
-            heatBeam.style.transform = `translate3d(${sweepX.toFixed(1)}%, 0, 0)`;
+            heatBeam.style.opacity = '1'; heatBeam.style.transform = `translate3d(${sweepX.toFixed(1)}%, 0, 0)`;
+            posChassis.style.transform = `translate3d(${(Math.sin(elapsed * 0.09) * 0.65).toFixed(2)}px, 0, 0)`;
 
-            // Subtle chassis stepper vibration
-            const vibX = Math.sin(elapsed * 0.09) * 0.65;
-            posChassis.style.transform = `translate3d(${vibX.toFixed(2)}px, 0, 0)`;
-
-            // Live line-by-line thermal ink burn right as each section exits slot
             const litIdx = Math.floor(prog * (burnBlocks.length + 0.5));
             for (let i = 0; i < burnBlocks.length; i++) {
               const blk = burnBlocks[i];
-              if (i < litIdx) { blk.classList.remove('unprinted', 'scorching'); }
+              if (i < litIdx) blk.classList.remove('unprinted', 'scorching');
               else if (i === litIdx) { blk.classList.remove('unprinted'); blk.classList.add('scorching'); }
             }
-
             printRaf = requestAnimationFrame(stepPrinter);
             return;
           }
@@ -1365,11 +1567,9 @@
           }
 
           const postElapsed = elapsed - warmupMs - printMs;
-          if (postElapsed < 720) {
-            // Damped physical paper pendulum swing after cut!
+          if (postElapsed < 700) {
             const decay = Math.exp(-postElapsed * 0.0055);
-            const swingRx = Math.sin(postElapsed * 0.022) * -9 * decay;
-            receiptPaper.style.transform = `translate3d(0, 0%, 0) rotateX(${swingRx.toFixed(2)}deg)`;
+            receiptPaper.style.transform = `translate3d(0, 0%, 0) rotateX(${(Math.sin(postElapsed * 0.022) * -9 * decay).toFixed(2)}deg)`;
             printRaf = requestAnimationFrame(stepPrinter);
             return;
           }
@@ -1381,25 +1581,29 @@
             printerStatus.textContent = isDispatched ? 'DISPATCHED · READY' : 'PRINTED · READY';
             rcptStampEl.classList.add('slam');
             theaterActions.classList.add('ready');
-            if (autoDownloadPng) downloadThermalSlipPng();
+            if (autoFlyDownload) {
+              setTimeout(() => triggerTearAndFlyDownload(), 420);
+              return;
+            }
           }
 
-          // Smooth 240Hz interactive 3D spring hover on hanging receipt
-          curRx += (hoverRx - curRx) * 0.12;
-          curRy += (hoverRy - curRy) * 0.12;
-          receiptPaper.style.transform = `translate3d(0, 0%, 0) rotateX(${curRx.toFixed(2)}deg) rotateY(${curRy.toFixed(2)}deg)`;
-          printRaf = requestAnimationFrame(stepPrinter);
+          if (!isFlying) {
+            curRx += (hoverRx - curRx) * 0.12;
+            curRy += (hoverRy - curRy) * 0.12;
+            receiptPaper.style.transform = `translate3d(0, 0%, 0) rotateX(${curRx.toFixed(2)}deg) rotateY(${curRy.toFixed(2)}deg)`;
+            printRaf = requestAnimationFrame(stepPrinter);
+          }
         }
-
         printRaf = requestAnimationFrame(stepPrinter);
       }
 
       function closePrinterTheater() {
         stopPrintAnim();
-        isEjected = false;
-        posChassis.style.transform = '';
-        heatBeam.style.opacity = '0';
+        isEjected = false; isFlying = false;
+        posChassis.style.transform = ''; heatBeam.style.opacity = '0';
         printerLed.classList.remove('printing');
+        flyingSlip.style.display = 'none';
+        dlBeacon.classList.remove('active', 'impact');
         theater.classList.remove('open');
       }
 
@@ -1410,11 +1614,7 @@
       btnPrintTrigger.addEventListener('click', (e) => { burstFromEvent(e); launchPrinterTheater(false); });
       btnDownloadTrigger.addEventListener('click', (e) => { burstFromEvent(e); launchPrinterTheater(true); });
       btnTheaterReprint.addEventListener('click', () => launchPrinterTheater(false));
-      btnTheaterDownload.addEventListener('click', () => {
-        receiptPaper.style.transition = 'transform 0.22s ease';
-        receiptPaper.style.transform = 'translate3d(0, 14px, 0) rotateX(-4deg)';
-        setTimeout(() => { receiptPaper.style.transition = ''; downloadThermalSlipPng(); }, 180);
-      });
+      btnTheaterDownload.addEventListener('click', () => triggerTearAndFlyDownload());
 
       function showStatus(msg, ok) { statusEl.textContent = msg; statusEl.className = 'status-banner show ' + (ok ? 'ok' : 'err'); }
 
@@ -1455,7 +1655,7 @@
         try { if (navigator.clipboard) await navigator.clipboard.writeText(compileBrief()).catch(() => {}); } catch {}
 
         launchPrinterTheater(false);
-        showStatus(`Ticket ${receiptCode} compiled & printed! Click "Tear & Download PNG" or "Send via Email App" to transmit directly.`, true);
+        showStatus(`Ticket ${receiptCode} compiled & printed! Click "✂ Tear & Fly to Downloads" or scan the QR code with your phone.`, true);
         submitBtn.disabled = false; submitBtn.textContent = 'Compile & Print Dispatch →';
       });
 
