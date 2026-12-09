@@ -1,0 +1,49 @@
+[
+  {
+    "id": "OPX-2026-7909",
+    "clientName": "manik",
+    "email": "hello@gmail.com",
+    "org": "",
+    "referenceLink": "",
+    "services": [
+      "Website & Landing Page Development",
+      "Social Media Design & Content Support"
+    ],
+    "platforms": [
+      "Website / Web App"
+    ],
+    "timeline": "1-2 Weeks",
+    "budget": "$1,000 - $3,000",
+    "description": "Launching a high-speed custom studio website with 3D interactions and responsive mobile UI.",
+    "stage": 0,
+    "progress": 10,
+    "statusLabel": "BRIEF RECEIVED",
+    "milestones": [
+      {
+        "label": "Brief Received & Logged",
+        "done": true
+      },
+      {
+        "label": "Feasibility & Official API Review",
+        "done": false
+      },
+      {
+        "label": "Design & Engineering Sprint",
+        "done": false
+      },
+      {
+        "label": "Cross-Device QA & Client Review",
+        "done": false
+      },
+      {
+        "label": "Final Delivery & 100% IP Handover",
+        "done": false
+      }
+    ],
+    "publicNote": "Your project brief has been logged into Opareex Studio. Direct builder triage within 24 hours.",
+    "privateNotes": "",
+    "deliverableUrl": "",
+    "createdAt": "2026-12-09T05:57:00.679Z",
+    "updatedAt": "2026-12-09T05:57:00.679Z"
+  }
+]
