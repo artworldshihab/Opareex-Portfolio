@@ -1,3 +1,4 @@
+html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,12 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Contact — Opareex | Let's Work Together</title>
   <meta name="description" content="Build your project scope with Opareex, compile live brief code, print your official thermal dispatch slip with real scannable QR, and track your project live." />
-  <link rel="canonical" href="https://opareex.vercel.app/contact.html" />
+  <link rel="canonical" href="https://opareex.vercel.app/contact" />
   <meta property="og:site_name" content="Opareex" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Contact — Opareex Studio" />
   <meta property="og:description" content="Interactive project scope builder, live code compiler, and futuristic 3D thermal dispatch printer with live project tracking for Opareex Studio." />
-  <meta property="og:url" content="https://opareex.vercel.app/contact.html" />
+  <meta property="og:url" content="https://opareex.vercel.app/contact" />
   <meta property="og:image" content="https://opareex.vercel.app/assets/images/opareex-mark.svg" />
   <link rel="icon" type="image/svg+xml" href="assets/images/opareex-mark.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -119,6 +120,7 @@
     .field input:focus, .field textarea:focus { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(201, 243, 0, 0.12); outline: none; }
     .field textarea { min-height: 118px; resize: vertical; }
 
+    /* REAL-TIME BRIEF CODE COMPILER IDE */
     .sticky-side { position: sticky; top: 92px; display: flex; flex-direction: column; gap: 18px; }
     .meter-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(244, 243, 238, 0.1); overflow: hidden; margin: 10px 0 6px; }
     .meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #a6cf00, var(--lime)); box-shadow: 0 0 12px var(--lime); transition: width 0.45s var(--ease); }
@@ -152,7 +154,9 @@
 
     .slip-actions { display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px; margin-top: 14px; }
 
-    /* PRINTER THEATER OVERLAY */
+    /* ========================================================================
+       FUTURISTIC 240HZ THERMAL PRINTER THEATER + TEAR & FLY TO DOWNLOADS
+       ======================================================================== */
     .printer-theater {
       position: fixed; inset: 0; z-index: 120;
       background: radial-gradient(circle at 50% 22%, rgba(22, 28, 12, 0.94), rgba(3, 4, 6, 0.97) 74%);
@@ -382,10 +386,7 @@
 
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <button class="drawer-close" id="drawer-close" type="button" aria-label="Close menu">✕</button>
-    <a href="index.html">Home</a>
-    <a href="services.html">Services</a>
-    <a href="work.html">Work</a>
-    <a href="about.html">About</a>
+    <a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a>
     <a href="contact.html" aria-current="page">Let’s Work Together</a>
     <a href="track.html">Track Order</a>
   </div>
@@ -1313,7 +1314,7 @@
         descLines.forEach((ln, idx) => ctx.fillText(ln, padX + 18, y + 32 + idx * 28));
         y += boxH + 34;
 
-        // Draw Real Scannable QR Code linking to track.html?id=...
+        // Draw 100% REAL Scannable QR Code onto PNG
         const qrSize = 156, qrX = padX, qrY = y;
         ctx.strokeStyle = '#121418'; ctx.lineWidth = 3; ctx.strokeRect(qrX, qrY, qrSize, qrSize);
         const qrObj = currentQrObj || createQrObject();
