@@ -1,79 +1,32 @@
-// api/contact.js — Ultra-Reliable Lead Alert (Telegram + Resend Email)
-
-async function sendTelegramAlert(token, chatId, data) {
-  if (!token || !chatId) {
-    return { ok: false, reason: 'TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is missing in Vercel Env' };
-  }
-
-  // Clean strings
-  const cleanToken = token.trim();
-  const cleanChatId = chatId.trim();
-
-  const text = `🚀 <b>NEW PROJECT BRIEF RECEIVED!</b>\n` +
-    `━━━━━━━━━━━━━━━━━━━━\n` +
-    `🆔 <b>Tracking ID:</b> <code>${data.id}</code>\n` +
-    `👤 <b>Client:</b> ${data.name}\n` +
-    `📧 <b>Email:</b> ${data.email}\n` +
-    `🏢 <b>Handle/Org:</b> ${data.org || 'None'}\n` +
-    `🌐 <b>Link:</b> ${data.link || 'None'}\n` +
-    `━━━━━━━━━━━━━━━━━━━━\n` +
-    `🛠 <b>Services:</b> ${(data.services || []).join(', ') || 'None'}\n` +
-    `🎯 <b>Platforms:</b> ${(data.platforms || []).join(', ') || 'Not specified'}\n` +
-    `⏱ <b>Timeline:</b> ${data.timeline}\n` +
-    `💰 <b>Budget:</b> ${data.budget}\n` +
-    `━━━━━━━━━━━━━━━━━━━━\n` +
-    `📝 <b>Description:</b>\n<i>${data.description}</i>\n` +
-    `━━━━━━━━━━━━━━━━━━━━\n` +
-    `🔗 <a href="https://opareex.vercel.app/track.html?id=${data.id}">Open Live Tracker</a>`;
-
-  try {
-    const res = await fetch(`https://api.telegram.org/bot${cleanToken}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: cleanChatId,
-        text: text,
-        parse_mode: 'HTML',
-        disable_web_page_preview: false
-      })
-    });
-    const resJson = await res.json();
-    if (!res.ok) {
-      console.error('Telegram API Error:', resJson);
-      return { ok: false, reason: resJson.description || 'Telegram rejected message' };
-    }
-    return { ok: true };
-  } catch (err) {
-    console.error('Telegram Fetch Exception:', err);
-    return { ok: false, reason: err.message };
-  }
-}
+// api/contact.js — Bulletproof Studio Lead Intake (Resend Email + Tracker Sync)
 
 async function sendResendEmail(apiKey, data) {
   if (!apiKey) {
-    return { ok: false, reason: 'RESEND_API_KEY is missing in Vercel Env' };
+    console.warn('RESEND_API_KEY is not set in Vercel environment variables.');
+    return { ok: false, reason: 'RESEND_API_KEY missing' };
   }
 
   const cleanKey = apiKey.trim();
-  // Resend free tier sends strictly to the verified account owner email
   const targetEmail = (process.env.STUDIO_EMAIL || 'personalworkmake@gmail.com').trim();
 
   const html = `
-    <div style="background:#07080a; color:#f4f3ee; padding:28px; border-radius:12px; font-family:monospace; border:1px solid #c9f300; max-width:600px; margin:0 auto;">
-      <h2 style="color:#c9f300; margin:0 0 12px;">NEW OPAREEX INTAKE DISPATCH</h2>
-      <p><strong>Tracking ID:</strong> <span style="color:#c9f300;">${data.id}</span></p>
-      <p><strong>Client:</strong> ${data.name} (&lt;${data.email}&gt;)</p>
-      <p><strong>Handle/Brand:</strong> ${data.org || 'None'}</p>
+    <div style="background:#07080a; color:#f4f3ee; padding:32px; border-radius:14px; font-family:monospace; border:1px solid #c9f300; max-width:600px; margin:0 auto;">
+      <h2 style="color:#c9f300; margin:0 0 12px;">🚨 NEW OPAREEX INTAKE DISPATCH</h2>
+      <p><strong>Tracking ID:</strong> <span style="color:#c9f300; font-size:16px;">${data.id}</span></p>
+      <p><strong>Client Name:</strong> ${data.name}</p>
+      <p><strong>Client Email:</strong> <a href="mailto:${data.email}" style="color:#c9f300;">${data.email}</a></p>
+      <p><strong>Organization/Handle:</strong> ${data.org || 'None'}</p>
+      <p><strong>Reference Link:</strong> ${data.link ? `<a href="${data.link}" style="color:#c9f300;">${data.link}</a>` : 'None'}</p>
       <p><strong>Timeline:</strong> ${data.timeline} | <strong>Budget:</strong> ${data.budget}</p>
       <hr style="border:0; border-top:1px dashed #333; margin:16px 0;" />
-      <p><strong>Services:</strong></p>
-      <ul>${(data.services || []).map(s => `<li>${s}</li>`).join('')}</ul>
-      <p><strong>Platforms:</strong> ${(data.platforms || []).join(', ') || 'Not specified'}</p>
+      <p><strong>Selected Services:</strong></p>
+      <ul style="color:#c9f300;">${(data.services || []).map(s => `<li>${s}</li>`).join('')}</ul>
+      <p><strong>Target Platforms:</strong> ${(data.platforms || []).join(', ') || 'Not specified'}</p>
       <hr style="border:0; border-top:1px dashed #333; margin:16px 0;" />
-      <p><strong>Description:</strong></p>
-      <p style="background:#11141b; padding:12px; border-left:3px solid #c9f300; white-space:pre-wrap;">${data.description}</p>
+      <p><strong>Project Description:</strong></p>
+      <p style="background:#11141b; padding:14px; border-left:3px solid #c9f300; white-space:pre-wrap; color:#e0e4ec;">${data.description}</p>
       <br/>
-      <a href="https://opareex.vercel.app/track.html?id=${data.id}" style="background:#c9f300; color:#101400; padding:10px 18px; text-decoration:none; font-weight:bold; border-radius:999px;">Open Live Tracker &rarr;</a>
+      <a href="https://opareex.vercel.app/track.html?id=${data.id}" style="display:inline-block; background:#c9f300; color:#101400; padding:12px 22px; text-decoration:none; font-weight:bold; border-radius:999px;">Open Live Tracker &rarr;</a>
     </div>
   `;
 
@@ -94,10 +47,10 @@ async function sendResendEmail(apiKey, data) {
     });
     const resJson = await res.json();
     if (!res.ok) {
-      console.error('Resend API Error:', resJson);
+      console.error('Resend API Error Response:', resJson);
       return { ok: false, reason: resJson.message || 'Resend error' };
     }
-    return { ok: true };
+    return { ok: true, id: resJson.id };
   } catch (err) {
     console.error('Resend Fetch Exception:', err);
     return { ok: false, reason: err.message };
@@ -105,6 +58,14 @@ async function sendResendEmail(apiKey, data) {
 }
 
 export default async function handler(req, res) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+
+  if (req.method === 'OPTIONS') {
+    return res.status(200).end();
+  }
+
   if (req.method !== 'POST') {
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
   }
@@ -131,33 +92,31 @@ export default async function handler(req, res) {
       timestamp: new Date().toISOString()
     };
 
-    // Trigger Telegram
-    const tgResult = await sendTelegramAlert(process.env.TELEGRAM_BOT_TOKEN, process.env.TELEGRAM_CHAT_ID, leadData);
+    // 1. Send Email via Resend
+    const resendKey = process.env.RESEND_API_KEY;
+    const emailResult = await resendEmailAlert ? await sendResendEmail(resendKey, leadData) : { ok: false };
 
-    // Trigger Resend
-    const resendResult = await sendResendEmail(process.env.RESEND_API_KEY, leadData);
-
-    // Also register in orders database (non-blocking)
+    // 2. Register into live tracking orders database
     try {
       const host = req.headers.host || 'opareex.vercel.app';
       const proto = req.headers['x-forwarded-proto'] || 'https';
-      fetch(`${proto}://${host}/api/track`, {
+      await fetch(`${proto}://${host}/api/track`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(leadData)
-      }).catch(() => {});
-    } catch {}
-
-    const anySuccess = tgResult.ok || resendResult.ok;
+      });
+    } catch (dbErr) {
+      console.error('Tracker DB sync error:', dbErr);
+    }
 
     return res.status(200).json({
       ok: true,
-      alerted: anySuccess,
-      telegram: tgResult,
-      email: resendResult,
+      alerted: emailResult.ok,
+      emailDebug: emailResult,
       trackingId: leadData.id
     });
   } catch (err) {
+    console.error('Contact API unhandled exception:', err);
     return res.status(500).json({ ok: false, error: err.message });
   }
 }
