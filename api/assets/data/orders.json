@@ -1,0 +1,34 @@
+[
+  {
+    "id": "OPX-2026-DEMO",
+    "clientName": "Demo Studio Client",
+    "email": "client@example.com",
+    "org": "@demobrand",
+    "services": [
+      "Website & Landing Page Development",
+      "AI & Workflow Automation"
+    ],
+    "platforms": [
+      "Website / Web App",
+      "Notion / Airtable / CRM"
+    ],
+    "timeline": "1-2 Weeks",
+    "budget": "$1,000 - $3,000",
+    "description": "Sample studio project demonstrating live client progress tracking controlled from Opareex Admin.",
+    "stage": 2,
+    "progress": 65,
+    "statusLabel": "IN PROGRESS",
+    "milestones": [
+      { "label": "Project Brief & API Scope Verified", "done": true },
+      { "label": "UI Architecture & 3D Motion System", "done": true },
+      { "label": "Core Frontend & Automation Build", "done": false },
+      { "label": "Cross-Device QA & 240Hz Polish", "done": false },
+      { "label": "Final Launch & 100% IP Handover", "done": false }
+    ],
+    "publicNote": "UI architecture and 3D hero scene are complete. Currently wiring automation webhooks and responsive polish.",
+    "privateNotes": "Demo order — safe to edit or delete from admin.html.",
+    "deliverableUrl": "https://opareex.vercel.app",
+    "createdAt": "2026-12-09T05:00:00.000Z",
+    "updatedAt": "2026-12-09T11:00:00.000Z"
+  }
+]
