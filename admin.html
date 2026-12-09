@@ -62,7 +62,6 @@
     .field label { font-family: 'DM Mono', monospace; font-size: 10.5px; color: var(--adm-muted); text-transform: uppercase; }
     .snap-card { padding: 14px; border-radius: 12px; background: var(--adm-card); border: 1px solid var(--adm-border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
 
-    /* Client Order Tracking Manager */
     .order-card { padding: 16px; border-radius: 16px; background: var(--adm-card); border: 1px solid var(--adm-border); display: flex; flex-direction: column; gap: 12px; }
     .order-card.highlight { border-color: var(--adm-border-accent); }
     .order-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
@@ -137,7 +136,6 @@
     </aside>
 
     <section class="main-deck">
-      <!-- 1. AGENT TERMINAL -->
       <div class="deck-view active" id="deck-agent">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
           <div>
@@ -178,11 +176,11 @@
         </form>
       </div>
 
-      <!-- 2. CLIENT ORDERS & LIVE TRACKING CONTROL -->
+      <!-- 2. CLIENT ORDERS & TRACKING CONTROL -->
       <div class="deck-view" id="deck-orders">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
           <div>
-            <span class="mono" style="color:var(--adm-accent);font-size:11px;">// CLIENT PROJECT TRACKING REGISTRY (ASSETS/DATA/ORDERS.JSON)</span>
+            <span class="mono" style="color:var(--adm-accent);font-size:11px;">// CLIENT PROJECT TRACKING REGISTRY</span>
             <h2 style="font-size:20px;margin-top:4px;">Control Client Progress &amp; Milestones</h2>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -264,7 +262,7 @@
       <!-- 6. VIDEO SAMPLES -->
       <div class="deck-view" id="deck-videos">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span class="mono" style="color:var(--adm-accent);font-size:11px;">// VIDEO SAMPLES (WORK.HTML 3D REEL DECK &amp; GRID)</span>
+          <span class="mono" style="color:var(--adm-accent);font-size:11px;">// VIDEO SAMPLES</span>
           <button class="btn-lime" id="btn-add-video" type="button" style="padding:7px 15px;font-size:12px;">+ Add Video</button>
         </div>
         <div id="video-list" style="display:flex;flex-direction:column;gap:12px;"></div>
@@ -308,7 +306,6 @@
           <button class="btn-out pv-btn active" data-page="index.html" type="button" style="padding:5px 9px;">Home</button>
           <button class="btn-out pv-btn" data-page="work.html" type="button" style="padding:5px 9px;">Work</button>
           <button class="btn-out pv-btn" data-page="contact.html" type="button" style="padding:5px 9px;">Contact</button>
-          <button class="btn-out pv-btn" data-page="track.html?id=OPX-2026-DEMO" type="button" style="padding:5px 9px;">Track</button>
           <button class="btn-out" id="btn-pv-refresh" type="button" style="padding:5px 9px;">↻</button>
         </div>
       </div>
@@ -468,9 +465,6 @@
       renderVideos(); pushPreview();
     });
 
-    // =========================================================================
-    // CLIENT ORDERS & LIVE TRACKING MANAGER
-    // =========================================================================
     async function loadOrders() {
       try {
         const res = await fetch('/api/agent', {
@@ -533,7 +527,7 @@
 
       listEl.innerHTML = '';
       if (!filtered.length) {
-        listEl.innerHTML = '<div class="mono" style="font-size:12px;color:var(--adm-muted);padding:14px;">No tracking orders match your filter. Click "+ New Order ID" to add one.</div>';
+        listEl.innerHTML = '<div class="mono" style="font-size:12px;color:var(--adm-muted);padding:14px;">No tracking orders match your filter.</div>';
         return;
       }
 
@@ -551,8 +545,8 @@
               <span class="mono" style="font-size:11px;color:var(--adm-muted);">${esc(o.email || '')}</span>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button class="btn-out" data-copy-link type="button" style="padding:5px 11px;font-size:11px;">Copy Track Link</button>
-              <a class="btn-out" href="track.html?id=${encodeURIComponent(o.id)}" target="_blank" style="padding:5px 11px;font-size:11px;">Track ↗</a>
+              <button class="btn-out" data-copy-link type="button" style="padding:5px 11px;font-size:11px;">Copy Link</button>
+              <a class="btn-out" href="${trackUrl}" target="_blank" rel="noopener noreferrer" style="padding:5px 11px;font-size:11px;">Track ↗</a>
               <button class="btn-warn" data-del-ord type="button" style="padding:5px 11px;font-size:11px;">Delete</button>
             </div>
           </div>
@@ -582,7 +576,7 @@
               </select>
             </div>
             <div class="field">
-              <label>Deliverable / Preview URL (Optional)</label>
+              <label>Deliverable / Preview URL</label>
               <input class="inp" data-k="deliverableUrl" type="url" placeholder="https://staging-link..." value="${esc(o.deliverableUrl || '').replace(/"/g, '&quot;')}" />
             </div>
             <div class="field">
@@ -594,11 +588,11 @@
               <input class="inp" data-k="services" type="text" value="${esc((o.services || []).join(', ')).replace(/"/g, '&quot;')}" />
             </div>
             <div class="field" style="grid-column:1/-1;">
-              <label>Public Update Message (Shown to Client on Track Page)</label>
+              <label>Public Update Message (Shown to Client)</label>
               <textarea class="inp" data-k="publicNote" rows="2">${esc(o.publicNote || '')}</textarea>
             </div>
             <div class="field" style="grid-column:1/-1;">
-              <label>Private Admin Notes (Never Shown to Client)</label>
+              <label>Private Admin Notes</label>
               <input class="inp" data-k="privateNotes" type="text" placeholder="Internal notes..." value="${esc(o.privateNotes || '').replace(/"/g, '&quot;')}" />
             </div>
           </div>
@@ -655,7 +649,7 @@
         });
 
         card.querySelector('[data-copy-link]').addEventListener('click', () => {
-          navigator.clipboard && navigator.clipboard.writeText(trackUrl).then(() => toast('Track link copied: ' + o.id));
+          navigator.clipboard && navigator.clipboard.writeText(trackUrl).then(() => toast('Track link copied!'));
         });
         card.querySelector('[data-del-ord]').addEventListener('click', () => {
           if (confirm(`Delete tracking order ${o.id}?`)) { orders.splice(realIdx, 1); renderOrders(); }
@@ -689,7 +683,6 @@
       toast('Created ' + id + ' — click Save & Push Orders Live!');
     });
 
-    // Image Attach & Paste
     const fileInput = document.getElementById('ai-file'), previewBar = document.getElementById('image-preview-bar'), previewName = document.getElementById('preview-filename');
     if (fileInput) {
       fileInput.addEventListener('change', (e) => {
@@ -757,7 +750,6 @@
       const autoDeploy = document.getElementById('chk-auto-deploy').checked;
       const lower = cleanCmd.toLowerCase();
 
-      // Quick Tracking Terminal Command: track OPX-2026-DEMO 85% "Note"
       const trackMatch = cleanCmd.match(/^track\s+(OPX-[A-Z0-9-]+)\s+(\d{1,3})%?(?:\s+["']([^"']+)["'])?/i);
       if (trackMatch) {
         const tid = trackMatch[1].toUpperCase();
@@ -887,3 +879,4 @@
   </script>
 </body>
 </html>
+vai please bujo jeno kono vul na hoy eita tei ekhon kaj korbo please shob kichu buje shune kaj koro
