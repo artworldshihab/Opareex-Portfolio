@@ -11,15 +11,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --adm-bg: #050608;
-      --adm-panel: #0a0d12;
-      --adm-card: #10141b;
-      --adm-ink: #f4f3ee;
-      --adm-muted: rgba(244, 243, 238, 0.65);
-      --adm-accent: #c9f300;
-      --adm-accent-ink: #101400;
-      --adm-border: rgba(244, 243, 238, 0.14);
-      --adm-border-accent: rgba(201, 243, 0, 0.42);
+      --adm-bg: #050608; --adm-panel: #0a0d12; --adm-card: #10141b;
+      --adm-ink: #f4f3ee; --adm-muted: rgba(244, 243, 238, 0.65);
+      --adm-accent: #c9f300; --adm-accent-ink: #101400;
+      --adm-border: rgba(244, 243, 238, 0.14); --adm-border-accent: rgba(201, 243, 0, 0.42);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: var(--adm-bg); color: var(--adm-ink); font-family: 'DM Sans', system-ui, sans-serif; min-height: 100vh; overflow-x: hidden; }
@@ -31,26 +26,26 @@
     .gate { position: fixed; inset: 0; z-index: 1000; background: radial-gradient(circle at 50% 35%, #151f0d, #050608 75%); display: grid; place-items: center; padding: 20px; }
     .gate.hidden { display: none; }
     .gate-card { width: 100%; max-width: 440px; background: var(--adm-panel); border: 1px solid var(--adm-border-accent); border-radius: 24px; padding: 34px; box-shadow: 0 30px 100px rgba(0,0,0,0.9), 0 0 40px rgba(201,243,0,0.15); }
-    .inp { width: 100%; padding: 12px 14px; border-radius: 10px; background: #06070a; border: 1px solid var(--adm-border); color: var(--adm-ink); }
-    .inp:focus { outline: none; border-color: var(--adm-accent); box-shadow: 0 0 14px rgba(201,243,0,0.25); }
-    .btn-lime { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; border-radius: 999px; background: var(--adm-accent); color: var(--adm-accent-ink); font-weight: 700; font-size: 13.5px; box-shadow: 0 0 20px rgba(201, 243, 0, 0.35); transition: transform 0.2s ease, box-shadow 0.2s ease; }
-    .btn-lime:hover { transform: translateY(-1px); box-shadow: 0 0 30px rgba(201, 243, 0, 0.55); }
+    .inp { width: 100%; padding: 11px 13px; border-radius: 10px; background: #06070a; border: 1px solid var(--adm-border); color: var(--adm-ink); font-size: 13.5px; }
+    .inp:focus { outline: none; border-color: var(--adm-accent); box-shadow: 0 0 14px rgba(201,243,0,0.22); }
+    .btn-lime { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 20px; border-radius: 999px; background: var(--adm-accent); color: var(--adm-accent-ink); font-weight: 700; font-size: 13px; box-shadow: 0 0 20px rgba(201, 243, 0, 0.35); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .btn-lime:hover { transform: translateY(-1px); box-shadow: 0 0 28px rgba(201, 243, 0, 0.55); }
     .btn-lime:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-out { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 15px; border-radius: 999px; border: 1px solid var(--adm-border); background: var(--adm-card); font-size: 12.5px; }
+    .btn-out { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--adm-border); background: var(--adm-card); font-size: 12px; }
     .btn-out:hover, .btn-out.active { border-color: var(--adm-accent); color: var(--adm-accent); }
-    .btn-warn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(255, 189, 46, 0.5); background: rgba(255, 189, 46, 0.1); color: #ffd369; font-size: 12.5px; font-weight: 600; }
+    .btn-warn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255, 189, 46, 0.5); background: rgba(255, 189, 46, 0.1); color: #ffd369; font-size: 12px; font-weight: 600; }
     .btn-warn:hover { border-color: #ffbd2e; background: rgba(255, 189, 46, 0.2); }
 
-    .topbar { position: sticky; top: 0; z-index: 50; padding: 12px 24px; background: rgba(5, 6, 8, 0.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--adm-border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .topbar { position: sticky; top: 0; z-index: 50; padding: 12px 24px; background: rgba(5, 6, 8, 0.94); border-bottom: 1px solid var(--adm-border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .agent-brand { display: flex; align-items: center; gap: 12px; }
     .pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--adm-border); background: var(--adm-card); font-family: 'DM Mono', monospace; font-size: 11px; color: var(--adm-muted); }
     .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--adm-accent); box-shadow: 0 0 8px var(--adm-accent); }
     .dot-wait { width: 7px; height: 7px; border-radius: 50%; background: #ffbd2e; }
 
-    .workspace { max-width: 1540px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 245px 1.15fr 0.95fr; gap: 18px; align-items: start; }
+    .workspace { max-width: 1560px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 252px 1.18fr 0.92fr; gap: 18px; align-items: start; }
     .sidebar, .main-deck, .preview-deck { background: var(--adm-panel); border: 1px solid var(--adm-border); border-radius: 20px; padding: 20px; }
-    .sidebar { display: flex; flex-direction: column; gap: 8px; position: sticky; top: 76px; }
-    .nav-btn { text-align: left; padding: 11px 14px; border-radius: 12px; font-size: 13.5px; color: var(--adm-muted); border: 1px solid transparent; display: flex; justify-content: space-between; }
+    .sidebar { display: flex; flex-direction: column; gap: 7px; position: sticky; top: 76px; }
+    .nav-btn { text-align: left; padding: 11px 14px; border-radius: 12px; font-size: 13px; color: var(--adm-muted); border: 1px solid transparent; display: flex; justify-content: space-between; align-items: center; }
     .nav-btn.active { background: rgba(201, 243, 0, 0.1); border-color: var(--adm-border-accent); color: var(--adm-accent); font-weight: 600; }
 
     .deck-view { display: none; flex-direction: column; gap: 16px; }
@@ -62,17 +57,27 @@
     .agent-msg.diff { color: #b7c2d0; font-size: 11px; background: #0c1017; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--adm-border); white-space: pre-wrap; overflow-x: auto; }
     .agent-msg.err { color: #ff8e8e; }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .field { display: flex; flex-direction: column; gap: 6px; }
-    .field label { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--adm-muted); text-transform: uppercase; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-family: 'DM Mono', monospace; font-size: 10.5px; color: var(--adm-muted); text-transform: uppercase; }
     .snap-card { padding: 14px; border-radius: 12px; background: var(--adm-card); border: 1px solid var(--adm-border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+
+    /* Client Order Tracking Manager */
+    .order-card { padding: 16px; border-radius: 16px; background: var(--adm-card); border: 1px solid var(--adm-border); display: flex; flex-direction: column; gap: 12px; }
+    .order-card.highlight { border-color: var(--adm-border-accent); }
+    .order-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .order-id-tag { font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 700; color: var(--adm-accent); }
+    .ord-prog-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; }
+    .ord-range { width: 100%; accent-color: var(--adm-accent); cursor: pointer; }
+    .ord-mile-list { display: flex; flex-direction: column; gap: 6px; }
+    .ord-mile-row { display: flex; align-items: center; gap: 8px; }
 
     .preview-deck { position: sticky; top: 76px; display: flex; flex-direction: column; gap: 12px; }
     .preview-frame { width: 100%; height: 550px; border-radius: 14px; border: 1px solid var(--adm-border-accent); background: #000; box-shadow: 0 0 28px rgba(201, 243, 0, 0.08); }
     .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 12px 24px; border-radius: 999px; background: var(--adm-accent); color: var(--adm-accent-ink); font-weight: 700; font-size: 13.5px; z-index: 2000; display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
     .toast.show { display: block; }
 
-    @media (max-width: 1200px) { .workspace { grid-template-columns: 1fr; } .sidebar, .preview-deck { position: static; } }
+    @media (max-width: 1240px) { .workspace { grid-template-columns: 1fr; } .sidebar, .preview-deck { position: static; } }
     @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -86,7 +91,7 @@
           <div style="font-weight:700;font-size:18px;">Authenticate Operator</div>
         </div>
       </div>
-      <p style="font-size:13.5px;color:var(--adm-muted);margin-bottom:16px;">Enter your secret studio passcode to unlock autonomous codebase access, Time-Machine recovery, and live deploy.</p>
+      <p style="font-size:13.5px;color:var(--adm-muted);margin-bottom:16px;">Enter your secret studio passcode to unlock autonomous codebase access, client order tracking, and live deploy.</p>
       <input class="inp" id="login-pass" type="password" placeholder="Enter studio passcode..." required autocomplete="current-password" />
       <div id="login-env-info" class="mono" style="font-size:11px;color:var(--adm-muted);margin:12px 0;">Checking system status...</div>
       <div id="login-err" class="mono" style="font-size:12px;color:#ff8e8e;margin-bottom:12px;"></div>
@@ -102,15 +107,15 @@
       <img src="assets/images/opareex-mark.svg" alt="" style="width:32px;height:32px;" />
       <div>
         <div class="mono" style="color:var(--adm-accent);font-size:13px;font-weight:600;">OPAREEX AGENT // AUTONOMOUS STUDIO KERNEL</div>
-        <div class="mono" style="font-size:10.5px;color:var(--adm-muted);">NIGHT VALLEY LOCKED · TIME-MACHINE SNAPSHOTS ACTIVE</div>
+        <div class="mono" style="font-size:10.5px;color:var(--adm-muted);">NIGHT VALLEY · CLIENT TRACKER · TIME-MACHINE ACTIVE</div>
       </div>
     </div>
 
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
       <span class="pill" id="pill-gemini"><i class="dot-wait"></i><span>Gemini Vision</span></span>
       <span class="pill" id="pill-github"><i class="dot-wait"></i><span>GitHub Commits</span></span>
-      <button class="btn-warn" id="btn-undo-last" type="button" title="Restore previous snapshot">↶ Undo Last</button>
-      <button class="btn-warn" id="btn-factory-reset" type="button" title="Restore clean factory state">⟲ Factory Reset</button>
+      <button class="btn-warn" id="btn-undo-last" type="button">↶ Undo Last</button>
+      <button class="btn-warn" id="btn-factory-reset" type="button">⟲ Factory Reset</button>
       <button class="btn-out" id="btn-export" type="button">Backup JSON</button>
       <button class="btn-lime" id="btn-deploy" type="button">Commit &amp; Deploy Live →</button>
       <button class="btn-out" id="btn-logout" type="button">Lock Agent</button>
@@ -120,21 +125,24 @@
   <main class="workspace">
     <aside class="sidebar">
       <button class="nav-btn active" data-tab="agent" type="button"><span>1. Agent Terminal &amp; Vision</span><span>⌘</span></button>
-      <button class="nav-btn" data-tab="codebase" type="button"><span>2. File Explorer</span><span>📂</span></button>
-      <button class="nav-btn" data-tab="engine" type="button"><span>3. Night Valley &amp; Theme</span><span>◈</span></button>
-      <button class="nav-btn" data-tab="copy" type="button"><span>4. Copy &amp; Channels</span><span>✎</span></button>
-      <button class="nav-btn" data-tab="videos" type="button"><span>5. Video Samples</span><span>▶</span></button>
-      <button class="nav-btn" data-tab="security" type="button"><span>6. Security &amp; Passcode</span><span>🔒</span></button>
-      <button class="nav-btn" data-tab="recovery" type="button"><span>7. Recovery &amp; Snapshots</span><span>⟲</span></button>
-      <a class="btn-out" href="index.html" target="_blank" style="margin-top:12px;justify-content:center;">Open Production Site ↗</a>
+      <button class="nav-btn" data-tab="orders" type="button"><span>2. Client Orders &amp; Tracking</span><span id="nav-orders-count" class="mono" style="color:var(--adm-accent);">0</span></button>
+      <button class="nav-btn" data-tab="codebase" type="button"><span>3. File Explorer</span><span>📂</span></button>
+      <button class="nav-btn" data-tab="engine" type="button"><span>4. Night Valley &amp; Theme</span><span>◈</span></button>
+      <button class="nav-btn" data-tab="copy" type="button"><span>5. Copy &amp; Channels</span><span>✎</span></button>
+      <button class="nav-btn" data-tab="videos" type="button"><span>6. Video Samples</span><span>▶</span></button>
+      <button class="nav-btn" data-tab="security" type="button"><span>7. Security &amp; Passcode</span><span>🔒</span></button>
+      <button class="nav-btn" data-tab="recovery" type="button"><span>8. Recovery &amp; Snapshots</span><span>⟲</span></button>
+      <a class="btn-out" href="track.html" target="_blank" style="margin-top:12px;justify-content:center;">Open Client Tracker ↗</a>
+      <a class="btn-out" href="index.html" target="_blank" style="justify-content:center;">Open Production Site ↗</a>
     </aside>
 
     <section class="main-deck">
+      <!-- 1. AGENT TERMINAL -->
       <div class="deck-view active" id="deck-agent">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
           <div>
-            <span class="mono" style="color:var(--adm-accent);font-size:11px;">// AUTONOMOUS AI ENGINEER (VISION + TIME-MACHINE)</span>
-            <h2 style="font-size:21px;margin-top:4px;">Prompt Changes or Instant Rollback</h2>
+            <span class="mono" style="color:var(--adm-accent);font-size:11px;">// AUTONOMOUS AI ENGINEER (VISION + TRACKING + RECOVERY)</span>
+            <h2 style="font-size:21px;margin-top:4px;">Prompt Changes, Tracking &amp; Rollback</h2>
           </div>
           <label class="mono" style="font-size:11px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--adm-muted);">
             <input type="checkbox" id="chk-auto-deploy" checked />
@@ -143,20 +151,20 @@
         </div>
 
         <div class="agent-terminal" id="agent-log">
-          <div class="agent-msg bot"><strong>OPAREEX AGENT:</strong> Ready. Every edit automatically saves a Time-Machine snapshot. Type any design/content/video prompt, attach a screenshot (Ctrl+V), or type <code>undo</code> / <code>rollback</code> / <code>reset</code> to restore your clean state in 1 command.</div>
+          <div class="agent-msg bot"><strong>OPAREEX AGENT:</strong> Ready. Type site prompts, attach screenshots (Ctrl+V), update client tracking (e.g. <code>track OPX-2026-DEMO 80% "Ready for review"</code>), or type <code>undo</code> / <code>reset</code> anytime.</div>
         </div>
 
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button class="btn-out q-cmd" data-cmd="track OPX-2026-DEMO 85% &quot;QA polish nearly complete!&quot;" type="button">Demo Order → 85%</button>
           <button class="btn-out q-cmd" data-cmd="Keep Night Valley animationSpeed at 1.2 and set electric lime accent #c9f300" type="button">Clean Night Valley</button>
           <button class="btn-out q-cmd" data-cmd="Add a new MP4 reel titled 'Brand Motion Reel' to videos list" type="button">+ Add Reel Sample</button>
-          <button class="btn-out q-cmd" data-cmd="Make sure instagram is @opareex and email is opareexinfo@gmail.com" type="button">Fix @opareex Handle</button>
           <button class="btn-warn q-cmd" data-cmd="rollback" type="button">↶ Undo Last Change</button>
           <button class="btn-warn q-cmd" data-cmd="factory reset" type="button">⟲ Reset Clean Studio</button>
         </div>
 
         <form id="agent-form" style="display:flex;flex-direction:column;gap:10px;">
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-            <input class="inp" id="agent-input" type="text" placeholder="agent@opareex:~# Type prompt (or 'rollback' / 'factory reset')..." style="flex:1;min-width:220px;" />
+            <input class="inp" id="agent-input" type="text" placeholder="agent@opareex:~# Type prompt, 'track ID 75%', or 'rollback'..." style="flex:1;min-width:220px;" />
             <label class="btn-out" style="cursor:pointer;white-space:nowrap;margin:0;" title="Upload or Paste Screenshot">
               <span>📷 Attach Image</span>
               <input type="file" id="ai-file" accept="image/*" style="display:none;" />
@@ -170,18 +178,51 @@
         </form>
       </div>
 
+      <!-- 2. CLIENT ORDERS & LIVE TRACKING CONTROL -->
+      <div class="deck-view" id="deck-orders">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <span class="mono" style="color:var(--adm-accent);font-size:11px;">// CLIENT PROJECT TRACKING REGISTRY (ASSETS/DATA/ORDERS.JSON)</span>
+            <h2 style="font-size:20px;margin-top:4px;">Control Client Progress &amp; Milestones</h2>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-out" id="btn-reload-orders" type="button">↻ Reload</button>
+            <button class="btn-out" id="btn-add-order" type="button">+ New Order ID</button>
+            <button class="btn-lime" id="btn-save-orders" type="button">Save &amp; Push Orders Live →</button>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input class="inp" id="ord-search" type="text" placeholder="Search Tracking ID, client name, or service..." style="flex:1;min-width:200px;" />
+          <select class="inp" id="ord-filter" style="max-width:200px;">
+            <option value="ALL">All Statuses</option>
+            <option value="BRIEF RECEIVED">Brief Received</option>
+            <option value="DISCOVERY">Discovery</option>
+            <option value="IN PROGRESS">In Progress</option>
+            <option value="REVIEW READY">Review Ready</option>
+            <option value="DELIVERED">Delivered</option>
+            <option value="ON HOLD">On Hold</option>
+          </select>
+        </div>
+
+        <div id="orders-list" style="display:flex;flex-direction:column;gap:14px;"></div>
+      </div>
+
+      <!-- 3. FILE EXPLORER -->
       <div class="deck-view" id="deck-codebase">
         <span class="mono" style="color:var(--adm-accent);font-size:11px;">// DIRECT REPOSITORY FILE CONTROLLER</span>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
           <select class="inp" id="file-select" style="max-width:320px;">
             <option value="assets/data/site-config.json">assets/data/site-config.json</option>
+            <option value="assets/data/orders.json">assets/data/orders.json</option>
             <option value="index.html">index.html</option>
             <option value="work.html">work.html</option>
+            <option value="contact.html">contact.html</option>
+            <option value="track.html">track.html</option>
             <option value="services.html">services.html</option>
             <option value="about.html">about.html</option>
-            <option value="contact.html">contact.html</option>
             <option value="assets/css/opareex.css">assets/css/opareex.css</option>
-            <option value="assets/js/hero-engines.js">assets/js/hero-engines.js</option>
+            <option value="assets/js/opareex-core.js">assets/js/opareex-core.js</option>
           </select>
           <button class="btn-out" id="btn-load-file" type="button">Load From GitHub</button>
           <button class="btn-lime" id="btn-save-file" type="button" style="padding:9px 18px;">Commit File</button>
@@ -189,34 +230,22 @@
         <textarea class="inp mono" id="file-editor" rows="18" style="font-size:12px;line-height:1.55;white-space:pre;"></textarea>
       </div>
 
+      <!-- 4. NIGHT VALLEY & THEME -->
       <div class="deck-view" id="deck-engine">
         <span class="mono" style="color:var(--adm-accent);font-size:11px;">// NIGHT VALLEY ENGINE &amp; THEME</span>
         <div class="field">
           <label>Active Background Engine</label>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;" id="hero-picks">
-            <button class="btn-out active" data-hero="valley" type="button">Night Valley Particle Horizon (Active)</button>
-          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;"><button class="btn-out active" type="button">Night Valley Particle Horizon (Locked)</button></div>
         </div>
         <div class="grid-2">
-          <div class="field">
-            <label for="cfg-speed">Animation Speed (<span id="lbl-speed">1.2</span>x)</label>
-            <input id="cfg-speed" type="range" min="0.4" max="2.0" step="0.1" value="1.2" />
-          </div>
-          <div class="field">
-            <label for="cfg-accent">Accent Color</label>
-            <input class="inp" id="cfg-accent" type="color" value="#c9f300" style="height:44px;padding:4px;" />
-          </div>
-          <div class="field">
-            <label for="cfg-bg">Background Color</label>
-            <input class="inp" id="cfg-bg" type="color" value="#07080a" style="height:44px;padding:4px;" />
-          </div>
-          <div class="field">
-            <label for="cfg-ink">Text Ink Color</label>
-            <input class="inp" id="cfg-ink" type="color" value="#f4f3ee" style="height:44px;padding:4px;" />
-          </div>
+          <div class="field"><label for="cfg-speed">Animation Speed (<span id="lbl-speed">1.2</span>x)</label><input id="cfg-speed" type="range" min="0.4" max="2.0" step="0.1" value="1.2" /></div>
+          <div class="field"><label for="cfg-accent">Accent Color</label><input class="inp" id="cfg-accent" type="color" value="#c9f300" style="height:44px;padding:4px;" /></div>
+          <div class="field"><label for="cfg-bg">Background Color</label><input class="inp" id="cfg-bg" type="color" value="#07080a" style="height:44px;padding:4px;" /></div>
+          <div class="field"><label for="cfg-ink">Text Ink Color</label><input class="inp" id="cfg-ink" type="color" value="#f4f3ee" style="height:44px;padding:4px;" /></div>
         </div>
       </div>
 
+      <!-- 5. COPY & CHANNELS -->
       <div class="deck-view" id="deck-copy">
         <span class="mono" style="color:var(--adm-accent);font-size:11px;">// BRAND COPY &amp; STUDIO CHANNELS</span>
         <div class="grid-2">
@@ -232,6 +261,7 @@
         </div>
       </div>
 
+      <!-- 6. VIDEO SAMPLES -->
       <div class="deck-view" id="deck-videos">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <span class="mono" style="color:var(--adm-accent);font-size:11px;">// VIDEO SAMPLES (WORK.HTML 3D REEL DECK &amp; GRID)</span>
@@ -240,6 +270,7 @@
         <div id="video-list" style="display:flex;flex-direction:column;gap:12px;"></div>
       </div>
 
+      <!-- 7. SECURITY -->
       <div class="deck-view" id="deck-security">
         <span class="mono" style="color:var(--adm-accent);font-size:11px;">// AGENT SECURITY &amp; ENCRYPTION</span>
         <div class="field" style="margin-top:8px;">
@@ -253,6 +284,7 @@
         </div>
       </div>
 
+      <!-- 8. RECOVERY & SNAPSHOTS -->
       <div class="deck-view" id="deck-recovery">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
           <div>
@@ -264,21 +296,20 @@
             <button class="btn-warn" id="btn-recovery-reset" type="button">⟲ Factory Reset &amp; Deploy</button>
           </div>
         </div>
-        <p style="font-size:13px;color:var(--adm-muted);">
-          Every time you run an Agent prompt or deploy, a timestamped restore point is automatically stored. If your site ever becomes messy, restore any clean checkpoint below in one click.
-        </p>
+        <p style="font-size:13px;color:var(--adm-muted);">Every edit automatically records a restore point. Restore any clean checkpoint below in one click.</p>
         <div id="snapshot-list" style="display:flex;flex-direction:column;gap:10px;"></div>
       </div>
     </section>
 
     <aside class="preview-deck">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span class="mono" style="font-size:11.5px;color:var(--adm-accent);">AGENT LIVE PREVIEW</span>
-        <div style="display:flex;gap:6px;">
-          <button class="btn-out pv-btn active" data-page="index.html" type="button" style="padding:5px 10px;">Home</button>
-          <button class="btn-out pv-btn" data-page="work.html" type="button" style="padding:5px 10px;">Work</button>
-          <button class="btn-out pv-btn" data-page="services.html" type="button" style="padding:5px 10px;">Services</button>
-          <button class="btn-out" id="btn-pv-refresh" type="button" style="padding:5px 10px;">↻</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+        <span class="mono" style="font-size:11.5px;color:var(--adm-accent);">LIVE PREVIEW</span>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button class="btn-out pv-btn active" data-page="index.html" type="button" style="padding:5px 9px;">Home</button>
+          <button class="btn-out pv-btn" data-page="work.html" type="button" style="padding:5px 9px;">Work</button>
+          <button class="btn-out pv-btn" data-page="contact.html" type="button" style="padding:5px 9px;">Contact</button>
+          <button class="btn-out pv-btn" data-page="track.html?id=OPX-2026-DEMO" type="button" style="padding:5px 9px;">Track</button>
+          <button class="btn-out" id="btn-pv-refresh" type="button" style="padding:5px 9px;">↻</button>
         </div>
       </div>
       <iframe class="preview-frame" id="pv-frame" title="Opareex Live Preview" src="index.html?preview=1"></iframe>
@@ -290,21 +321,11 @@
   <script>
     const SNAP_KEY = 'opareex_snapshots_v1';
     const GOLDEN_DEFAULT_CONFIG = {
-      brand: {
-        name: 'Opareex', tagline: 'Creative, Web & AI Automation Studio', email: 'opareexinfo@gmail.com',
-        facebook: '@opareex', facebookUrl: 'https://facebook.com/opareex',
-        instagram: '@opareex', instagramUrl: 'https://instagram.com/opareex',
-        siteUrl: 'https://opareex.vercel.app'
-      },
+      brand: { name: 'Opareex', tagline: 'Creative, Web & AI Automation Studio', email: 'opareexinfo@gmail.com', facebook: '@opareex', facebookUrl: 'https://facebook.com/opareex', instagram: '@opareex', instagramUrl: 'https://instagram.com/opareex', siteUrl: 'https://opareex.vercel.app' },
       theme: { bg: '#07080a', surfaceSolid: '#111318', ink: '#f4f3ee', accent: '#c9f300', accentInk: '#111500' },
       motion: { activeHero: 'valley', animationSpeed: 1.2, particleCount: 4500, smoothScroll: true, customCursor: true },
       adminTheme: { panelTitle: 'OPAREEX AGENT // STUDIO KERNEL', accent: '#c9f300', bg: '#050608', promptPrefix: 'agent@opareex:~#' },
-      hero: {
-        badge: 'Opareex // Creative, Web & AI Automation Studio', titleTop: 'CRAFTING BOLD',
-        morphWords: ['Websites', 'AI Workflows', 'Motion Reels', 'Brand Systems'], titleBottom: 'PRACTICAL AI.',
-        lead: 'Opareex helps founders, creators, and growing brands launch bespoke websites, cohesive visual media, and official-API automation workflows—built directly with the makers, zero agency fluff.',
-        primaryCta: 'Let’s Work Together →', secondaryCta: 'Explore 07 Services'
-      },
+      hero: { badge: 'Opareex // Creative, Web & AI Automation Studio', titleTop: 'CRAFTING BOLD', morphWords: ['Websites', 'AI Workflows', 'Motion Reels', 'Brand Systems'], titleBottom: 'PRACTICAL AI.', lead: 'Opareex helps founders, creators, and growing brands launch bespoke websites, cohesive visual media, and official-API automation workflows—built directly with the makers, zero agency fluff.', primaryCta: 'Let’s Work Together →', secondaryCta: 'Explore 07 Services' },
       videos: [
         { title: 'Commercial Motion Reel — Sample 01', category: 'Video Editing', aspect: '16:9', type: 'youtube', src: 'https://youtu.be/koWgYSGVtCc?si=6wcMmTMYjuuNbXxN', poster: '', note: 'Video editing sample' },
         { title: 'Kinetic Obsidian Reel — 01', category: 'Motion Graphics', aspect: '16:9', type: 'mp4', src: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260506_030111_a9e15665-d379-4a7f-8116-695bbe452ad1.mp4', poster: '', note: '3D volumetric card showcase reel' },
@@ -319,10 +340,9 @@
       ]
     };
 
-    let cfg = {};
+    let cfg = {}, orders = [];
     let activePreview = 'index.html';
-    let attachedImageB64 = null;
-    let attachedMime = null;
+    let attachedImageB64 = null, attachedMime = null;
 
     const gate = document.getElementById('gate');
     const toastEl = document.getElementById('toast');
@@ -335,19 +355,13 @@
       if (!patch || typeof patch !== 'object') return target;
       const out = Array.isArray(target) ? [...target] : { ...target };
       for (const k of Object.keys(patch)) {
-        if (patch[k] && typeof patch[k] === 'object' && !Array.isArray(patch[k]) && out[k] && typeof out[k] === 'object') {
-          out[k] = deepMerge(out[k], patch[k]);
-        } else {
-          out[k] = patch[k];
-        }
+        if (patch[k] && typeof patch[k] === 'object' && !Array.isArray(patch[k]) && out[k] && typeof out[k] === 'object') out[k] = deepMerge(out[k], patch[k]);
+        else out[k] = patch[k];
       }
       return out;
     }
 
-    function getSnapshots() {
-      try { return JSON.parse(localStorage.getItem(SNAP_KEY) || '[]'); } catch { return []; }
-    }
-
+    function getSnapshots() { try { return JSON.parse(localStorage.getItem(SNAP_KEY) || '[]'); } catch { return []; } }
     function saveSnapshot(label, sourceCfg) {
       const target = sourceCfg || cfg;
       if (!target || !target.brand) return;
@@ -362,53 +376,23 @@
       if (!list) return;
       const snaps = getSnapshots();
       list.innerHTML = '';
-      if (!snaps.length) {
-        list.innerHTML = '<div class="mono" style="font-size:12px;color:var(--adm-muted);">No checkpoints saved yet. Click "+ Save Checkpoint Now" or run an edit.</div>';
-        return;
-      }
+      if (!snaps.length) { list.innerHTML = '<div class="mono" style="font-size:12px;color:var(--adm-muted);">No checkpoints saved yet.</div>'; return; }
       snaps.forEach((sn, idx) => {
-        const card = document.createElement('div');
-        card.className = 'snap-card';
-        card.innerHTML = `
-          <div>
-            <div class="mono" style="font-size:11.5px;color:var(--adm-accent);">#${idx + 1} · ${esc(sn.label)}</div>
-            <div class="mono" style="font-size:11px;color:var(--adm-muted);margin-top:3px;">${esc(sn.time)}</div>
-          </div>
-          <div style="display:flex;gap:8px;">
-            <button class="btn-out" data-prev="${sn.id}" type="button" style="padding:6px 12px;font-size:11.5px;">Preview Only</button>
-            <button class="btn-lime" data-apply="${sn.id}" type="button" style="padding:6px 14px;font-size:11.5px;">Restore &amp; Deploy</button>
-          </div>
-        `;
-        card.querySelector('[data-prev]').addEventListener('click', () => {
-          cfg = deepClone(sn.data);
-          populateUI();
-          pushPreview();
-          toast('Snapshot loaded into preview!');
-        });
-        card.querySelector('[data-apply]').addEventListener('click', async () => {
-          cfg = deepClone(sn.data);
-          populateUI();
-          pushPreview();
-          await commitAndDeploy('[Opareex Rollback] Restored checkpoint: ' + sn.label);
-        });
+        const card = document.createElement('div'); card.className = 'snap-card';
+        card.innerHTML = `<div><div class="mono" style="font-size:11.5px;color:var(--adm-accent);">#${idx + 1} · ${esc(sn.label)}</div><div class="mono" style="font-size:11px;color:var(--adm-muted);margin-top:3px;">${esc(sn.time)}</div></div><div style="display:flex;gap:8px;"><button class="btn-out" data-prev="${sn.id}" type="button" style="padding:6px 12px;font-size:11.5px;">Preview</button><button class="btn-lime" data-apply="${sn.id}" type="button" style="padding:6px 14px;font-size:11.5px;">Restore &amp; Deploy</button></div>`;
+        card.querySelector('[data-prev]').addEventListener('click', () => { cfg = deepClone(sn.data); populateUI(); pushPreview(); toast('Snapshot loaded into preview!'); });
+        card.querySelector('[data-apply]').addEventListener('click', async () => { cfg = deepClone(sn.data); populateUI(); pushPreview(); await commitAndDeploy('[Opareex Rollback] ' + sn.label); });
         list.appendChild(card);
       });
     }
 
     async function undoLastSnapshot(autoDeploy) {
       const snaps = getSnapshots();
-      if (!snaps.length) {
-        toast('No previous snapshot found — running Factory Reset.');
-        return resetToFactory(autoDeploy);
-      }
+      if (!snaps.length) { toast('No previous snapshot found — running Factory Reset.'); return resetToFactory(autoDeploy); }
       const latest = snaps.shift();
       localStorage.setItem(SNAP_KEY, JSON.stringify(snaps));
-      cfg = deepClone(latest.data);
-      cfg.motion = cfg.motion || {};
-      cfg.motion.activeHero = 'valley';
-      populateUI();
-      pushPreview();
-      renderSnapshots();
+      cfg = deepClone(latest.data); cfg.motion = cfg.motion || {}; cfg.motion.activeHero = 'valley';
+      populateUI(); pushPreview(); renderSnapshots();
       if (autoDeploy) await commitAndDeploy('[Opareex Rollback] Undo to ' + latest.label);
       toast('Restored snapshot: ' + latest.label);
       return latest.label;
@@ -417,8 +401,7 @@
     async function resetToFactory(autoDeploy) {
       saveSnapshot('Before Factory Reset', cfg);
       cfg = deepClone(GOLDEN_DEFAULT_CONFIG);
-      populateUI();
-      pushPreview();
+      populateUI(); pushPreview();
       if (autoDeploy) await commitAndDeploy('[Opareex Recovery] Factory Reset to clean Night Valley studio');
       toast('Restored clean Night Valley studio!');
     }
@@ -426,23 +409,19 @@
     function pushPreview() {
       if (!cfg) return;
       sessionStorage.setItem('opareex_preview_config', JSON.stringify(cfg));
-      document.getElementById('pv-frame').src = `${activePreview}?preview=1&t=${Date.now()}`;
+      const sep = activePreview.includes('?') ? '&' : '?';
+      document.getElementById('pv-frame').src = `${activePreview}${sep}preview=1&t=${Date.now()}`;
     }
 
     function populateUI() {
       if (!cfg) return;
-      cfg.brand = cfg.brand || {};
-      cfg.theme = cfg.theme || {};
-      cfg.motion = cfg.motion || {};
-      cfg.hero = cfg.hero || {};
+      cfg.brand = cfg.brand || {}; cfg.theme = cfg.theme || {}; cfg.motion = cfg.motion || {}; cfg.hero = cfg.hero || {};
       cfg.motion.activeHero = 'valley';
-
       document.getElementById('cfg-speed').value = cfg.motion.animationSpeed || 1.2;
       document.getElementById('lbl-speed').textContent = cfg.motion.animationSpeed || 1.2;
       document.getElementById('cfg-accent').value = cfg.theme.accent || '#c9f300';
       document.getElementById('cfg-bg').value = cfg.theme.bg || '#07080a';
       document.getElementById('cfg-ink').value = cfg.theme.ink || '#f4f3ee';
-
       document.getElementById('cfg-bname').value = cfg.brand.name || '';
       document.getElementById('cfg-btag').value = cfg.brand.tagline || '';
       document.getElementById('cfg-email').value = cfg.brand.email || '';
@@ -452,16 +431,12 @@
       document.getElementById('cfg-htop').value = cfg.hero.titleTop || '';
       document.getElementById('cfg-hbot').value = cfg.hero.titleBottom || '';
       document.getElementById('cfg-hlead').value = cfg.hero.lead || '';
-
-      renderVideos();
-      renderSnapshots();
+      renderVideos(); renderSnapshots();
     }
 
     document.getElementById('cfg-speed').addEventListener('input', (e) => {
-      cfg.motion = cfg.motion || {};
-      cfg.motion.animationSpeed = Number(e.target.value);
-      document.getElementById('lbl-speed').textContent = e.target.value;
-      pushPreview();
+      cfg.motion = cfg.motion || {}; cfg.motion.animationSpeed = Number(e.target.value);
+      document.getElementById('lbl-speed').textContent = e.target.value; pushPreview();
     });
 
     [
@@ -472,81 +447,265 @@
     ].forEach(([id, sec, key]) => {
       const el = document.getElementById(id);
       if (!el) return;
-      el.addEventListener('change', (e) => {
-        saveSnapshot(`Manual edit ${sec}.${key}`, cfg);
-        cfg[sec] = cfg[sec] || {};
-        cfg[sec][key] = e.target.value;
-        pushPreview();
-      });
+      el.addEventListener('change', (e) => { saveSnapshot(`Manual edit ${sec}.${key}`, cfg); cfg[sec] = cfg[sec] || {}; cfg[sec][key] = e.target.value; pushPreview(); });
     });
 
     function renderVideos() {
-      const wrap = document.getElementById('video-list');
-      wrap.innerHTML = '';
+      const wrap = document.getElementById('video-list'); wrap.innerHTML = '';
       (cfg.videos || []).forEach((v, idx) => {
         const div = document.createElement('div');
         div.style.cssText = 'padding:14px;border-radius:12px;background:var(--adm-card);border:1px solid var(--adm-border);display:flex;flex-direction:column;gap:10px;';
-        div.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong class="mono" style="font-size:11.5px;color:var(--adm-accent);">VIDEO #${idx + 1}</strong>
-            <button class="btn-out" data-del="${idx}" type="button" style="padding:4px 10px;font-size:11px;">Remove</button>
-          </div>
-          <div class="grid-2">
-            <div class="field"><label>Title</label><input class="inp" data-k="title" value="${esc(v.title).replace(/"/g, '&quot;')}" /></div>
-            <div class="field"><label>Type (mp4 / youtube)</label><input class="inp" data-k="type" value="${esc(v.type || 'mp4')}" /></div>
-            <div class="field"><label>Aspect (16:9 / 9:16)</label><input class="inp" data-k="aspect" value="${esc(v.aspect || '16:9')}" /></div>
-            <div class="field"><label>Category</label><input class="inp" data-k="category" value="${esc(v.category).replace(/"/g, '&quot;')}" /></div>
-            <div class="field" style="grid-column:1/-1;"><label>URL / File Path</label><input class="inp" data-k="src" value="${esc(v.src).replace(/"/g, '&quot;')}" /></div>
-          </div>
-        `;
-        div.querySelectorAll('input').forEach((inp) => {
-          inp.addEventListener('change', () => {
-            saveSnapshot(`Video #${idx + 1} edit`, cfg);
-            cfg.videos[idx][inp.dataset.k] = inp.value;
-            pushPreview();
-          });
-        });
-        div.querySelector('[data-del]').addEventListener('click', () => {
-          saveSnapshot(`Remove Video #${idx + 1}`, cfg);
-          cfg.videos.splice(idx, 1);
-          renderVideos();
-          pushPreview();
-        });
+        div.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><strong class="mono" style="font-size:11.5px;color:var(--adm-accent);">VIDEO #${idx + 1}</strong><button class="btn-out" data-del="${idx}" type="button" style="padding:4px 10px;font-size:11px;">Remove</button></div><div class="grid-2"><div class="field"><label>Title</label><input class="inp" data-k="title" value="${esc(v.title).replace(/"/g, '&quot;')}" /></div><div class="field"><label>Type (mp4 / youtube)</label><input class="inp" data-k="type" value="${esc(v.type || 'mp4')}" /></div><div class="field"><label>Aspect (16:9 / 9:16)</label><input class="inp" data-k="aspect" value="${esc(v.aspect || '16:9')}" /></div><div class="field"><label>Category</label><input class="inp" data-k="category" value="${esc(v.category).replace(/"/g, '&quot;')}" /></div><div class="field" style="grid-column:1/-1;"><label>URL / File Path</label><input class="inp" data-k="src" value="${esc(v.src).replace(/"/g, '&quot;')}" /></div></div>`;
+        div.querySelectorAll('input').forEach((inp) => inp.addEventListener('change', () => { saveSnapshot(`Video #${idx + 1} edit`, cfg); cfg.videos[idx][inp.dataset.k] = inp.value; pushPreview(); }));
+        div.querySelector('[data-del]').addEventListener('click', () => { saveSnapshot(`Remove Video #${idx + 1}`, cfg); cfg.videos.splice(idx, 1); renderVideos(); pushPreview(); });
         wrap.appendChild(div);
       });
     }
 
     document.getElementById('btn-add-video').addEventListener('click', () => {
-      saveSnapshot('Add Video Sample', cfg);
-      cfg.videos = cfg.videos || [];
+      saveSnapshot('Add Video Sample', cfg); cfg.videos = cfg.videos || [];
       cfg.videos.push({ title: 'New Video Sample', category: 'Motion Graphics', aspect: '16:9', type: 'mp4', src: '', poster: '', note: 'Added from admin' });
-      renderVideos();
-      pushPreview();
+      renderVideos(); pushPreview();
     });
 
-    const fileInput = document.getElementById('ai-file');
-    const previewBar = document.getElementById('image-preview-bar');
-    const previewName = document.getElementById('preview-filename');
+    // =========================================================================
+    // CLIENT ORDERS & LIVE TRACKING MANAGER
+    // =========================================================================
+    async function loadOrders() {
+      try {
+        const res = await fetch('/api/agent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'read-file', targetFile: 'assets/data/orders.json' })
+        });
+        const data = await res.json();
+        if (res.ok && data.content) {
+          const parsed = JSON.parse(data.content);
+          if (Array.isArray(parsed)) { orders = parsed; renderOrders(); return; }
+        }
+      } catch {}
+      try {
+        const r = await fetch('assets/data/orders.json?v=' + Date.now());
+        if (r.ok) { const parsed = await r.json(); if (Array.isArray(parsed)) orders = parsed; }
+      } catch { orders = []; }
+      renderOrders();
+    }
+
+    async function saveOrdersLive(customMsg) {
+      const btn = document.getElementById('btn-save-orders');
+      btn.disabled = true; btn.textContent = 'Pushing Live...';
+      try {
+        const res = await fetch('/api/agent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'write-file',
+            targetFile: 'assets/data/orders.json',
+            fileContent: JSON.stringify(orders, null, 2) + '\n',
+            commitMessage: customMsg || '[Opareex Tracker] Update client order progress'
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Failed to commit orders.json');
+        toast('Client Tracking updated live!');
+      } catch (err) {
+        toast('Order Save Error: ' + err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Save & Push Orders Live →';
+      }
+    }
+
+    function renderOrders() {
+      const listEl = document.getElementById('orders-list');
+      const countEl = document.getElementById('nav-orders-count');
+      if (countEl) countEl.textContent = String(orders.length);
+      if (!listEl) return;
+
+      const q = (document.getElementById('ord-search').value || '').trim().toLowerCase();
+      const statusF = document.getElementById('ord-filter').value;
+
+      const filtered = orders.filter((o) => {
+        if (statusF !== 'ALL' && String(o.statusLabel || '').toUpperCase() !== statusF) return false;
+        if (!q) return true;
+        const hay = [o.id, o.clientName, o.email, o.org, ...(o.services || [])].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      listEl.innerHTML = '';
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="mono" style="font-size:12px;color:var(--adm-muted);padding:14px;">No tracking orders match your filter. Click "+ New Order ID" to add one.</div>';
+        return;
+      }
+
+      filtered.forEach((o) => {
+        const realIdx = orders.indexOf(o);
+        const card = document.createElement('article');
+        card.className = 'order-card' + (Number(o.progress) < 100 ? ' highlight' : '');
+        const trackUrl = `${location.origin}/track.html?id=${encodeURIComponent(o.id)}`;
+
+        card.innerHTML = `
+          <div class="order-head">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span class="order-id-tag">${esc(o.id)}</span>
+              <span class="mono" style="font-size:12px;color:var(--adm-ink);font-weight:700;">${esc(o.clientName || 'Client')}</span>
+              <span class="mono" style="font-size:11px;color:var(--adm-muted);">${esc(o.email || '')}</span>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn-out" data-copy-link type="button" style="padding:5px 11px;font-size:11px;">Copy Track Link</button>
+              <a class="btn-out" href="track.html?id=${encodeURIComponent(o.id)}" target="_blank" style="padding:5px 11px;font-size:11px;">Track ↗</a>
+              <button class="btn-warn" data-del-ord type="button" style="padding:5px 11px;font-size:11px;">Delete</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Progress (<span data-pct-lbl>${Number(o.progress) || 0}</span>%)</label>
+              <div class="ord-prog-row">
+                <input class="ord-range" data-k="progress" type="range" min="0" max="100" step="5" value="${Number(o.progress) || 0}" />
+                <input class="inp" data-k="progressNum" type="number" min="0" max="100" value="${Number(o.progress) || 0}" style="width:72px;padding:6px 8px;text-align:center;" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Status Label</label>
+              <select class="inp" data-k="statusLabel">
+                ${['BRIEF RECEIVED', 'DISCOVERY', 'IN PROGRESS', 'REVIEW READY', 'DELIVERED', 'ON HOLD'].map((st) => `<option value="${st}" ${o.statusLabel === st ? 'selected' : ''}>${st}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label>Pipeline Stage (0–4)</label>
+              <select class="inp" data-k="stage">
+                <option value="0" ${Number(o.stage) === 0 ? 'selected' : ''}>01. Brief Received</option>
+                <option value="1" ${Number(o.stage) === 1 ? 'selected' : ''}>02. Discovery &amp; API</option>
+                <option value="2" ${Number(o.stage) === 2 ? 'selected' : ''}>03. Design &amp; Build</option>
+                <option value="3" ${Number(o.stage) === 3 ? 'selected' : ''}>04. QA &amp; Review</option>
+                <option value="4" ${Number(o.stage) === 4 ? 'selected' : ''}>05. Delivered</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Deliverable / Preview URL (Optional)</label>
+              <input class="inp" data-k="deliverableUrl" type="url" placeholder="https://staging-link..." value="${esc(o.deliverableUrl || '').replace(/"/g, '&quot;')}" />
+            </div>
+            <div class="field">
+              <label>Client Name</label>
+              <input class="inp" data-k="clientName" type="text" value="${esc(o.clientName || '').replace(/"/g, '&quot;')}" />
+            </div>
+            <div class="field">
+              <label>Services (comma-separated)</label>
+              <input class="inp" data-k="services" type="text" value="${esc((o.services || []).join(', ')).replace(/"/g, '&quot;')}" />
+            </div>
+            <div class="field" style="grid-column:1/-1;">
+              <label>Public Update Message (Shown to Client on Track Page)</label>
+              <textarea class="inp" data-k="publicNote" rows="2">${esc(o.publicNote || '')}</textarea>
+            </div>
+            <div class="field" style="grid-column:1/-1;">
+              <label>Private Admin Notes (Never Shown to Client)</label>
+              <input class="inp" data-k="privateNotes" type="text" placeholder="Internal notes..." value="${esc(o.privateNotes || '').replace(/"/g, '&quot;')}" />
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="mono" style="font-size:10.5px;color:var(--adm-muted);">MILESTONES</span>
+              <button class="btn-out" data-add-mile type="button" style="padding:3px 10px;font-size:10.5px;">+ Milestone</button>
+            </div>
+            <div class="ord-mile-list" data-miles></div>
+          </div>
+        `;
+
+        const pctLbl = card.querySelector('[data-pct-lbl]');
+        const rangeEl = card.querySelector('[data-k="progress"]');
+        const numEl = card.querySelector('[data-k="progressNum"]');
+        const touchOrder = () => { orders[realIdx].updatedAt = new Date().toISOString(); };
+
+        rangeEl.addEventListener('input', () => {
+          const val = Number(rangeEl.value);
+          orders[realIdx].progress = val; numEl.value = val; pctLbl.textContent = val; touchOrder();
+        });
+        numEl.addEventListener('change', () => {
+          const val = Math.max(0, Math.min(100, Number(numEl.value) || 0));
+          orders[realIdx].progress = val; numEl.value = val; rangeEl.value = val; pctLbl.textContent = val; touchOrder();
+        });
+
+        card.querySelector('[data-k="statusLabel"]').addEventListener('change', (e) => { orders[realIdx].statusLabel = e.target.value; touchOrder(); });
+        card.querySelector('[data-k="stage"]').addEventListener('change', (e) => { orders[realIdx].stage = Number(e.target.value); touchOrder(); });
+        card.querySelector('[data-k="deliverableUrl"]').addEventListener('change', (e) => { orders[realIdx].deliverableUrl = e.target.value.trim(); touchOrder(); });
+        card.querySelector('[data-k="clientName"]').addEventListener('change', (e) => { orders[realIdx].clientName = e.target.value; touchOrder(); });
+        card.querySelector('[data-k="services"]').addEventListener('change', (e) => { orders[realIdx].services = e.target.value.split(',').map((s) => s.trim()).filter(Boolean); touchOrder(); });
+        card.querySelector('[data-k="publicNote"]').addEventListener('change', (e) => { orders[realIdx].publicNote = e.target.value; touchOrder(); });
+        card.querySelector('[data-k="privateNotes"]').addEventListener('change', (e) => { orders[realIdx].privateNotes = e.target.value; touchOrder(); });
+
+        const milesWrap = card.querySelector('[data-miles]');
+        function renderMiles() {
+          milesWrap.innerHTML = '';
+          (orders[realIdx].milestones || []).forEach((m, mIdx) => {
+            const mr = document.createElement('div'); mr.className = 'ord-mile-row';
+            mr.innerHTML = `<input type="checkbox" ${m.done ? 'checked' : ''} style="accent-color:var(--adm-accent);width:16px;height:16px;" /><input class="inp" type="text" value="${esc(m.label).replace(/"/g, '&quot;')}" style="padding:6px 10px;font-size:12px;" /><button class="btn-out" type="button" style="padding:4px 9px;font-size:10px;">✕</button>`;
+            mr.querySelector('input[type="checkbox"]').addEventListener('change', (ev) => { orders[realIdx].milestones[mIdx].done = ev.target.checked; touchOrder(); });
+            mr.querySelector('input[type="text"]').addEventListener('change', (ev) => { orders[realIdx].milestones[mIdx].label = ev.target.value; touchOrder(); });
+            mr.querySelector('button').addEventListener('click', () => { orders[realIdx].milestones.splice(mIdx, 1); touchOrder(); renderMiles(); });
+            milesWrap.appendChild(mr);
+          });
+        }
+        renderMiles();
+
+        card.querySelector('[data-add-mile]').addEventListener('click', () => {
+          orders[realIdx].milestones = orders[realIdx].milestones || [];
+          orders[realIdx].milestones.push({ label: 'New Milestone', done: false });
+          touchOrder(); renderMiles();
+        });
+
+        card.querySelector('[data-copy-link]').addEventListener('click', () => {
+          navigator.clipboard && navigator.clipboard.writeText(trackUrl).then(() => toast('Track link copied: ' + o.id));
+        });
+        card.querySelector('[data-del-ord]').addEventListener('click', () => {
+          if (confirm(`Delete tracking order ${o.id}?`)) { orders.splice(realIdx, 1); renderOrders(); }
+        });
+
+        listEl.appendChild(card);
+      });
+    }
+
+    document.getElementById('ord-search').addEventListener('input', renderOrders);
+    document.getElementById('ord-filter').addEventListener('change', renderOrders);
+    document.getElementById('btn-reload-orders').addEventListener('click', loadOrders);
+    document.getElementById('btn-save-orders').addEventListener('click', () => saveOrdersLive());
+    document.getElementById('btn-add-order').addEventListener('click', () => {
+      const id = 'OPX-2026-' + String(Math.floor(1000 + Math.random() * 8999));
+      const nowIso = new Date().toISOString();
+      orders.unshift({
+        id, clientName: 'New Studio Client', email: '', org: '', services: ['Website & Landing Page Development'],
+        platforms: ['Website / Web App'], timeline: '1-2 Weeks', budget: 'Flexible',
+        stage: 0, progress: 15, statusLabel: 'BRIEF RECEIVED',
+        milestones: [
+          { label: 'Brief Received & Verified', done: true },
+          { label: 'Design & Architecture', done: false },
+          { label: 'Build & QA Polish', done: false },
+          { label: 'Launch & 100% IP Handover', done: false }
+        ],
+        publicNote: 'Order initialized. Kickoff in progress.', privateNotes: '', deliverableUrl: '',
+        createdAt: nowIso, updatedAt: nowIso
+      });
+      renderOrders();
+      toast('Created ' + id + ' — click Save & Push Orders Live!');
+    });
+
+    // Image Attach & Paste
+    const fileInput = document.getElementById('ai-file'), previewBar = document.getElementById('image-preview-bar'), previewName = document.getElementById('preview-filename');
     if (fileInput) {
       fileInput.addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
+        const file = e.target.files[0]; if (!file) return;
         const reader = new FileReader();
         reader.onload = (evt) => { attachedImageB64 = evt.target.result; attachedMime = file.type; previewName.textContent = file.name; previewBar.style.display = 'block'; };
         reader.readAsDataURL(file);
       });
     }
     const removeImgBtn = document.getElementById('remove-img');
-    if (removeImgBtn) {
-      removeImgBtn.addEventListener('click', () => { attachedImageB64 = null; attachedMime = null; if (fileInput) fileInput.value = ''; previewBar.style.display = 'none'; });
-    }
+    if (removeImgBtn) removeImgBtn.addEventListener('click', () => { attachedImageB64 = null; attachedMime = null; if (fileInput) fileInput.value = ''; previewBar.style.display = 'none'; });
     window.addEventListener('paste', (e) => {
-      const items = e.clipboardData?.items || [];
-      for (const item of items) {
+      for (const item of (e.clipboardData?.items || [])) {
         if (item.type.indexOf('image') === 0) {
-          const blob = item.getAsFile();
-          const reader = new FileReader();
-          reader.onload = (evt) => { attachedImageB64 = evt.target.result; attachedMime = blob.type; previewName.textContent = 'pasted-screenshot.' + (blob.type.split('/')[1] || 'png'); previewBar.style.display = 'block'; toast('Screenshot attached from clipboard!'); };
+          const blob = item.getAsFile(), reader = new FileReader();
+          reader.onload = (evt) => { attachedImageB64 = evt.target.result; attachedMime = blob.type; previewName.textContent = 'pasted-screenshot.' + (blob.type.split('/')[1] || 'png'); previewBar.style.display = 'block'; toast('Screenshot attached!'); };
           reader.readAsDataURL(blob);
         }
       }
@@ -554,44 +713,30 @@
 
     async function checkAuth() {
       try {
-        const res = await fetch('/api/auth');
-        const info = await res.json();
+        const res = await fetch('/api/auth'); const info = await res.json();
         document.getElementById('login-env-info').textContent = `STATUS → PASSCODE:${info.hasEnvPass ? 'OK' : 'MISSING'} · GEMINI:${info.hasGemini ? 'OK' : 'MISSING'} · GITHUB:${info.hasGitHub ? 'OK' : 'MISSING'}`;
         document.getElementById('pill-gemini').innerHTML = `<i class="${info.hasGemini ? 'dot-live' : 'dot-wait'}"></i><span>Gemini ${info.hasGemini ? 'Active' : 'Missing'}</span>`;
-        document.getElementById('pill-github').innerHTML = `<i class="${info.hasGitHub ? 'dot-live' : 'dot-wait'}"></i><span>GitHub ${info.hasGitHub ? 'Connected' : 'Missing Token'}</span>`;
-        if (info.authenticated) { gate.classList.add('hidden'); await loadConfig(); }
-      } catch {
-        document.getElementById('login-env-info').textContent = 'Serverless backend inactive (local preview mode).';
-      }
+        document.getElementById('pill-github').innerHTML = `<i class="${info.hasGitHub ? 'dot-live' : 'dot-wait'}"></i><span>GitHub ${info.hasGitHub ? 'Connected' : 'Missing'}</span>`;
+        if (info.authenticated) { gate.classList.add('hidden'); await Promise.all([loadConfig(), loadOrders()]); }
+      } catch { document.getElementById('login-env-info').textContent = 'Serverless backend inactive.'; }
     }
 
     async function loadConfig() {
-      try {
-        const r = await fetch('assets/data/site-config.json?v=' + Date.now());
-        cfg = await r.json();
-      } catch {
-        cfg = deepClone(GOLDEN_DEFAULT_CONFIG);
-      }
+      try { const r = await fetch('assets/data/site-config.json?v=' + Date.now()); cfg = await r.json(); } catch { cfg = deepClone(GOLDEN_DEFAULT_CONFIG); }
       if (!getSnapshots().length) saveSnapshot('Initial Session State', cfg);
-      populateUI();
-      pushPreview();
+      populateUI(); pushPreview();
     }
 
     document.getElementById('login-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const errEl = document.getElementById('login-err');
-      errEl.textContent = '';
-      const passcode = document.getElementById('login-pass').value;
-      const res = await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'login', passcode }) });
+      e.preventDefault(); const errEl = document.getElementById('login-err'); errEl.textContent = '';
+      const res = await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'login', passcode: document.getElementById('login-pass').value }) });
       const data = await res.json();
       if (!res.ok) { errEl.textContent = data.error || 'Access Denied'; return; }
-      gate.classList.add('hidden');
-      await loadConfig();
+      gate.classList.add('hidden'); await Promise.all([loadConfig(), loadOrders()]);
     });
 
     document.getElementById('btn-logout').addEventListener('click', async () => {
-      await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'logout' }) });
-      location.reload();
+      await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'logout' }) }); location.reload();
     });
 
     document.querySelectorAll('.nav-btn').forEach((btn) => {
@@ -601,17 +746,8 @@
       });
     });
 
-    const agentLog = document.getElementById('agent-log');
-    const agentInput = document.getElementById('agent-input');
-    const agentSend = document.getElementById('agent-send-btn');
-
-    function appendLog(html, cls) {
-      const div = document.createElement('div');
-      div.className = 'agent-msg ' + cls;
-      div.innerHTML = html;
-      agentLog.appendChild(div);
-      agentLog.scrollTop = agentLog.scrollHeight;
-    }
+    const agentLog = document.getElementById('agent-log'), agentInput = document.getElementById('agent-input'), agentSend = document.getElementById('agent-send-btn');
+    function appendLog(html, cls) { const div = document.createElement('div'); div.className = 'agent-msg ' + cls; div.innerHTML = html; agentLog.appendChild(div); agentLog.scrollTop = agentLog.scrollHeight; }
 
     async function executeAgent(cmd) {
       const cleanCmd = (cmd || (attachedImageB64 ? 'Analyze this screenshot and fix any visual issues.' : '')).trim();
@@ -621,16 +757,32 @@
       const autoDeploy = document.getElementById('chk-auto-deploy').checked;
       const lower = cleanCmd.toLowerCase();
 
-      // Instant local Time-Machine Rollback / Factory Reset commands
+      // Quick Tracking Terminal Command: track OPX-2026-DEMO 85% "Note"
+      const trackMatch = cleanCmd.match(/^track\s+(OPX-[A-Z0-9-]+)\s+(\d{1,3})%?(?:\s+["']([^"']+)["'])?/i);
+      if (trackMatch) {
+        const tid = trackMatch[1].toUpperCase();
+        const pct = Math.max(0, Math.min(100, Number(trackMatch[2])));
+        const note = trackMatch[3];
+        const ord = orders.find((o) => String(o.id || '').toUpperCase() === tid);
+        if (!ord) { appendLog(`TRACKING ERROR: Order "${esc(tid)}" not found.`, 'err'); return; }
+        ord.progress = pct;
+        ord.stage = pct >= 100 ? 4 : pct >= 80 ? 3 : pct >= 45 ? 2 : pct >= 20 ? 1 : 0;
+        ord.statusLabel = pct >= 100 ? 'DELIVERED' : pct >= 80 ? 'REVIEW READY' : pct >= 25 ? 'IN PROGRESS' : 'BRIEF RECEIVED';
+        if (note) ord.publicNote = note;
+        ord.updatedAt = new Date().toISOString();
+        renderOrders();
+        if (autoDeploy) await saveOrdersLive(`[Opareex Tracker] ${tid} -> ${pct}%`);
+        appendLog(`<strong>TRACKER UPDATED:</strong> ${esc(tid)} set to ${pct}% (${esc(ord.statusLabel)}).`, 'bot');
+        return;
+      }
+
       if (/^(undo|rollback|restore|ager obostha|ahger obostha|previous)$/i.test(lower) || lower.includes('undo last')) {
         const label = await undoLastSnapshot(autoDeploy);
-        appendLog(`<strong>TIME-MACHINE:</strong> Rolled back cleanly to "${esc(label)}".`, 'bot');
-        return;
+        appendLog(`<strong>TIME-MACHINE:</strong> Rolled back cleanly to "${esc(label)}".`, 'bot'); return;
       }
       if (/^(reset|factory reset|reset clean|fix everything|clean studio)$/i.test(lower)) {
         await resetToFactory(autoDeploy);
-        appendLog('<strong>TIME-MACHINE:</strong> Factory Reset complete — Night Valley & clean default config restored.', 'bot');
-        return;
+        appendLog('<strong>TIME-MACHINE:</strong> Factory Reset complete.', 'bot'); return;
       }
 
       agentSend.disabled = true; agentSend.textContent = 'Agent Executing...';
@@ -640,24 +792,15 @@
         const res = await fetch('/api/agent', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            command: cleanCmd,
-            imageBase64: attachedImageB64,
-            mimeType: attachedMime,
-            contextData: { currentConfig: cfg, lockedHero: 'valley', instagram: '@opareex' }
-          })
+          body: JSON.stringify({ command: cleanCmd, imageBase64: attachedImageB64, mimeType: attachedMime, contextData: { currentConfig: cfg, lockedHero: 'valley', instagram: '@opareex' } })
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Execution failed');
-
         appendLog(`<strong>AGENT (${esc(data.model)}):</strong> ${esc(data.reply)}`, 'bot');
 
         if (data.configPatch) {
-          cfg = deepMerge(cfg, data.configPatch);
-          cfg.motion = cfg.motion || {};
-          cfg.motion.activeHero = 'valley';
-          populateUI();
-          pushPreview();
+          cfg = deepMerge(cfg, data.configPatch); cfg.motion = cfg.motion || {}; cfg.motion.activeHero = 'valley';
+          populateUI(); pushPreview();
           appendLog(`CONFIG PATCH APPLIED:\n${esc(JSON.stringify(data.configPatch, null, 2))}`, 'diff');
           if (autoDeploy) await commitAndDeploy('Auto-commit: ' + cleanCmd.slice(0, 60));
         }
@@ -665,100 +808,63 @@
         if (Array.isArray(data.fileEdits) && data.fileEdits.length) {
           for (const edit of data.fileEdits) {
             appendLog(`Writing file: ${esc(edit.path)}...`, 'bot');
-            await fetch('/api/agent', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ action: 'write-file', targetFile: edit.path, fileContent: edit.content, commitMessage: `[Opareex Agent] ${cleanCmd.slice(0, 60)}` })
-            });
+            await fetch('/api/agent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'write-file', targetFile: edit.path, fileContent: edit.content, commitMessage: `[Opareex Agent] ${cleanCmd.slice(0, 60)}` }) });
           }
           toast('Codebase files committed to GitHub.');
         }
 
         attachedImageB64 = null; attachedMime = null;
-        if (fileInput) fileInput.value = '';
-        if (previewBar) previewBar.style.display = 'none';
-      } catch (err) {
-        appendLog(`ERROR: ${esc(err.message)}`, 'err');
-      } finally {
-        agentSend.disabled = false; agentSend.textContent = 'Execute Agent';
-      }
+        if (fileInput) fileInput.value = ''; if (previewBar) previewBar.style.display = 'none';
+      } catch (err) { appendLog(`ERROR: ${esc(err.message)}`, 'err'); }
+      finally { agentSend.disabled = false; agentSend.textContent = 'Execute Agent'; }
     }
 
     document.getElementById('agent-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const val = agentInput.value.trim();
-      if (!val && !attachedImageB64) return;
-      agentInput.value = '';
-      executeAgent(val);
+      e.preventDefault(); const val = agentInput.value.trim(); if (!val && !attachedImageB64) return;
+      agentInput.value = ''; executeAgent(val);
     });
     document.querySelectorAll('.q-cmd').forEach((b) => b.addEventListener('click', () => executeAgent(b.dataset.cmd)));
 
     async function commitAndDeploy(msg) {
-      const btn = document.getElementById('btn-deploy');
-      btn.disabled = true; btn.textContent = 'Deploying...';
+      const btn = document.getElementById('btn-deploy'); btn.disabled = true; btn.textContent = 'Deploying...';
       try {
-        cfg.motion = cfg.motion || {};
-        cfg.motion.activeHero = 'valley';
-        const res = await fetch('/api/agent', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            action: 'write-file',
-            targetFile: 'assets/data/site-config.json',
-            fileContent: JSON.stringify(cfg, null, 2) + '\n',
-            commitMessage: msg || '[Opareex Agent] Update site-config.json'
-          })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Commit failed');
+        cfg.motion = cfg.motion || {}; cfg.motion.activeHero = 'valley';
+        const res = await fetch('/api/agent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'write-file', targetFile: 'assets/data/site-config.json', fileContent: JSON.stringify(cfg, null, 2) + '\n', commitMessage: msg || '[Opareex Agent] Update site-config.json' }) });
+        const data = await res.json(); if (!res.ok) throw new Error(data.error || 'Commit failed');
         toast('Committed to GitHub! Deploying live...');
-      } catch (err) {
-        toast('Deploy Error: ' + err.message);
-      } finally {
-        btn.disabled = false; btn.textContent = 'Commit & Deploy Live →';
-      }
+      } catch (err) { toast('Deploy Error: ' + err.message); }
+      finally { btn.disabled = false; btn.textContent = 'Commit & Deploy Live →'; }
     }
 
-    document.getElementById('btn-deploy').addEventListener('click', () => {
-      saveSnapshot('Manual Live Deploy', cfg);
-      commitAndDeploy();
-    });
+    document.getElementById('btn-deploy').addEventListener('click', () => { saveSnapshot('Manual Live Deploy', cfg); commitAndDeploy(); });
     document.getElementById('btn-undo-last').addEventListener('click', () => undoLastSnapshot(document.getElementById('chk-auto-deploy').checked));
     document.getElementById('btn-factory-reset').addEventListener('click', () => resetToFactory(document.getElementById('chk-auto-deploy').checked));
     document.getElementById('btn-recovery-reset').addEventListener('click', () => resetToFactory(true));
     document.getElementById('btn-save-snap').addEventListener('click', () => { saveSnapshot('Manual Checkpoint', cfg); toast('Checkpoint saved!'); });
 
-    const fileSel = document.getElementById('file-select');
-    const fileEditor = document.getElementById('file-editor');
-    async function loadSelectedFile() {
-      const p = fileSel.value;
-      fileEditor.value = 'Loading ' + p + ' from GitHub repository...';
+    const fileSel = document.getElementById('file-select'), fileEditor = document.getElementById('file-editor');
+    document.getElementById('btn-load-file').addEventListener('click', async () => {
+      const p = fileSel.value; fileEditor.value = 'Loading ' + p + '...';
       try {
         const res = await fetch('/api/agent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'read-file', targetFile: p }) });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error);
+        const data = await res.json(); if (!res.ok) throw new Error(data.error);
         fileEditor.value = data.content;
       } catch (err) { fileEditor.value = 'Error reading file: ' + err.message; }
-    }
-    document.getElementById('btn-load-file').addEventListener('click', loadSelectedFile);
+    });
     document.getElementById('btn-save-file').addEventListener('click', async () => {
-      const p = fileSel.value, content = fileEditor.value;
-      const btn = document.getElementById('btn-save-file');
+      const p = fileSel.value, content = fileEditor.value, btn = document.getElementById('btn-save-file');
       btn.disabled = true; btn.textContent = 'Saving...';
       try {
         const res = await fetch('/api/agent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'write-file', targetFile: p, fileContent: content, commitMessage: `[Opareex Agent] Manual edit of ${p}` }) });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error);
+        const data = await res.json(); if (!res.ok) throw new Error(data.error);
         toast(`Committed ${p} to GitHub!`);
       } catch (err) { toast('Save Error: ' + err.message); }
       finally { btn.disabled = false; btn.textContent = 'Commit File'; }
     });
 
     document.getElementById('btn-change-pass').addEventListener('click', async () => {
-      const newPasscode = document.getElementById('new-passcode').value;
-      const msgEl = document.getElementById('pass-msg');
-      msgEl.textContent = 'Encrypting & updating...';
-      const res = await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'change-password', newPasscode }) });
+      const msgEl = document.getElementById('pass-msg'); msgEl.textContent = 'Encrypting & updating...';
+      const res = await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'change-password', newPasscode: document.getElementById('new-passcode').value }) });
       const data = await res.json();
       msgEl.style.color = res.ok ? 'var(--adm-accent)' : '#ff8e8e';
       msgEl.textContent = res.ok ? data.message : data.error;
@@ -772,8 +878,7 @@
     document.querySelectorAll('.pv-btn').forEach((b) => {
       b.addEventListener('click', () => {
         document.querySelectorAll('.pv-btn').forEach((x) => x.classList.toggle('active', x === b));
-        activePreview = b.dataset.page;
-        pushPreview();
+        activePreview = b.dataset.page; pushPreview();
       });
     });
     document.getElementById('btn-pv-refresh').addEventListener('click', pushPreview);
