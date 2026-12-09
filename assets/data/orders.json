@@ -1,5 +1,51 @@
 [
   {
+    "id": "OPX-2026-3683",
+    "clientName": "Hello",
+    "email": "opareex@gmail.com",
+    "org": "",
+    "referenceLink": "",
+    "services": [
+      "Customer Support & Message Management"
+    ],
+    "platforms": [
+      "Instagram Official API"
+    ],
+    "timeline": "Flexible (1-2+ Months)",
+    "budget": "Under $1,000",
+    "description": "Kaj Ta Kore Dekte Chai",
+    "stage": 0,
+    "progress": 10,
+    "statusLabel": "BRIEF RECEIVED",
+    "milestones": [
+      {
+        "label": "Brief Received & Logged",
+        "done": true
+      },
+      {
+        "label": "Feasibility & Official API Review",
+        "done": false
+      },
+      {
+        "label": "Design & Engineering Sprint",
+        "done": false
+      },
+      {
+        "label": "Cross-Device QA & Client Review",
+        "done": false
+      },
+      {
+        "label": "Final Delivery & 100% IP Handover",
+        "done": false
+      }
+    ],
+    "publicNote": "Your project brief has been logged into Opareex Studio. Direct builder triage within 24 hours.",
+    "privateNotes": "",
+    "deliverableUrl": "",
+    "createdAt": "2026-12-09T06:31:00.609Z",
+    "updatedAt": "2026-12-09T06:31:00.609Z"
+  },
+  {
     "id": "OPX-2026-7909",
     "clientName": "manik",
     "email": "hello@gmail.com",
