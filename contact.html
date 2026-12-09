@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Contact — Opareex | Let's Work Together</title>
-  <meta name="description" content="Build your project scope with Opareex, compile live brief code, print your official thermal dispatch slip with real scannable QR, or email opareexinfo@gmail.com." />
+  <meta name="description" content="Build your project scope with Opareex, compile live brief code, print your official thermal dispatch slip with real scannable QR, and track your project live." />
   <link rel="canonical" href="https://opareex.vercel.app/contact.html" />
   <meta property="og:site_name" content="Opareex" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Contact — Opareex Studio" />
-  <meta property="og:description" content="Interactive project scope builder, live code compiler, and futuristic 3D thermal dispatch printer for Opareex Studio." />
+  <meta property="og:description" content="Interactive project scope builder, live code compiler, and futuristic 3D thermal dispatch printer with live project tracking for Opareex Studio." />
   <meta property="og:url" content="https://opareex.vercel.app/contact.html" />
   <meta property="og:image" content="https://opareex.vercel.app/assets/images/opareex-mark.svg" />
   <link rel="icon" type="image/svg+xml" href="assets/images/opareex-mark.svg" />
@@ -244,7 +244,6 @@
     }
     .torn-stub.show { opacity: 1; }
 
-    /* Laser Perforation Tear Line */
     .tear-laser {
       position: absolute; top: 10px; left: 6px; right: 6px; height: 3px; z-index: 10;
       background: linear-gradient(90deg, #c9f300, #ffffff, #c9f300);
@@ -273,7 +272,6 @@
       background-size: 11px 11px; background-repeat: repeat-x;
     }
 
-    /* Flying Detached 3D Slip -> Browser Download Corner */
     .flying-slip {
       position: fixed; left: 0; top: 0; z-index: 196; pointer-events: none;
       transform-origin: center center; will-change: transform, opacity;
@@ -282,7 +280,6 @@
       display: none;
     }
 
-    /* Quantum Browser Download Target Beacon (Top-Right Downloads Corner) */
     .dl-target-beacon {
       position: fixed; top: 14px; right: 24px; z-index: 200; pointer-events: none;
       display: flex; align-items: center; gap: 10px;
@@ -379,6 +376,7 @@
       <a href="work.html" data-scramble>Work</a>
       <a href="about.html" data-scramble>About</a>
       <a href="contact.html" aria-current="page" data-scramble>Contact</a>
+      <a href="track.html" data-scramble>Track</a>
     </nav>
     <div class="header-actions">
       <a class="cta-pill desktop-only" href="#inquiry-form">Build Scope →</a>
@@ -392,6 +390,7 @@
     <button class="drawer-close" id="drawer-close" type="button" aria-label="Close menu">✕</button>
     <a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a>
     <a href="contact.html" aria-current="page">Let’s Work Together</a>
+    <a href="track.html">Track Order</a>
   </div>
 
   <main>
@@ -403,7 +402,7 @@
           <span class="line-mask"><span class="line-rise d1"><span class="serif-italic" style="color:var(--lime);text-transform:none;">Together.</span></span></span>
         </h1>
         <p style="font-size:17px;color:var(--muted);max-width:54ch;margin:0;">
-          Configure your scope below—watch your brief compile into live code, then fire our 240Hz thermal dispatch machine with scannable QR verification.
+          Configure your scope below—watch your brief compile into live code, print your official thermal slip with scannable QR verification, and track completion live.
         </p>
       </div>
 
@@ -494,6 +493,7 @@
             <button class="cta-pill" id="btn-submit" type="submit">Compile &amp; Print Dispatch →</button>
             <button class="outline-pill" id="btn-copy" type="button">Copy &amp; Print Brief</button>
             <a class="outline-pill" id="btn-mailto" href="mailto:opareexinfo@gmail.com">Send via Email App ↗</a>
+            <a class="outline-pill" id="btn-open-tracker" href="track.html" target="_blank" style="display:none;color:var(--lime);border-color:var(--lime-border);">Track Progress Live ↗</a>
           </div>
 
           <div class="status-banner" id="form-status" role="status" aria-live="polite"></div>
@@ -519,7 +519,7 @@
             <div class="ide-telemetry">
               <div><span>MODULES</span><strong id="tel-mods">0 / 7</strong></div>
               <div><span>EST. SPRINTS</span><strong id="tel-sprints">--</strong></div>
-              <div><span>OWNERSHIP</span><strong>100% IP</strong></div>
+              <div><span>TRACKING ID</span><strong id="tel-tid" style="color:var(--lime);">--</strong></div>
             </div>
             <div class="ide-body">
               <div class="ide-gutter" id="ide-gutter" aria-hidden="true">1</div>
@@ -604,7 +604,7 @@
           <div class="rcpt-burn">
             <div class="rcpt-invert-bar">OFFICIAL DISPATCH MANIFEST</div>
             <div class="rcpt-row"><span class="rcpt-label">MERCHANT ID</span><span class="rcpt-val">OPX-BD-2026 // ST-01</span></div>
-            <div class="rcpt-row"><span class="rcpt-label">TXN REF</span><span class="rcpt-val" id="rcpt-id">OPX-2026-0001</span></div>
+            <div class="rcpt-row"><span class="rcpt-label">TRACKING ID</span><span class="rcpt-val" id="rcpt-id">OPX-2026-0001</span></div>
             <div class="rcpt-row"><span class="rcpt-label">ISSUED (BST)</span><span class="rcpt-val" id="rcpt-time">--/--/---- --:--</span></div>
           </div>
 
@@ -631,12 +631,12 @@
 
           <div class="rcpt-burn">
             <div class="rcpt-verify-row">
-              <div class="rcpt-qr-box" title="Scan with phone camera to view full dispatch brief">
+              <div class="rcpt-qr-box" title="Scan with phone camera to track live project status">
                 <canvas id="rcpt-qr-canvas" width="144" height="144"></canvas>
               </div>
               <div class="rcpt-stamp-box">
                 <div class="rcpt-stamp" id="rcpt-stamp">VERIFIED // READY</div>
-                <div style="font-size:8.5px;color:#4f5460;margin-top:5px;">SCAN QR FOR LIVE BRIEF</div>
+                <div style="font-size:8.5px;color:#4f5460;margin-top:5px;">SCAN TO TRACK LIVE PROGRESS</div>
               </div>
             </div>
             <div class="rcpt-barcode-wrap">
@@ -650,13 +650,13 @@
 
       <div class="theater-actions" id="theater-actions">
         <button class="cta-pill" id="btn-theater-download" type="button">✂ Tear &amp; Fly to Downloads</button>
-        <a class="outline-pill" id="btn-theater-mail" href="mailto:opareexinfo@gmail.com">↗ Send via Email App</a>
+        <a class="cta-pill" id="btn-theater-track" href="track.html" target="_blank" style="background:var(--ink);color:var(--bg);">Track Live Progress ↗</a>
+        <a class="outline-pill" id="btn-theater-mail" href="mailto:opareexinfo@gmail.com">↗ Send via Email</a>
         <button class="outline-pill" id="btn-theater-reprint" type="button">⎙ Reprint</button>
       </div>
     </div>
   </div>
 
-  <!-- CLONED 3D FLYING SLIP OVERLAY -->
   <div class="flying-slip" id="flying-slip" aria-hidden="true"></div>
 
   <footer class="site-footer">
@@ -674,7 +674,7 @@
           <a href="services.html#suite-05">Social Media Design</a><a href="services.html#suite-06">Brand Collaboration Support</a><a href="services.html#suite-07">Custom AI Solutions</a>
         </div>
       </div>
-      <div><span class="footer-title">Pages</span><div class="footer-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></div>
+      <div><span class="footer-title">Pages</span><div class="footer-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="track.html">Track</a></div></div>
       <div><span class="footer-title">Social</span><div class="footer-links"><a href="https://facebook.com/opareex" target="_blank" rel="noopener noreferrer">Facebook: @opareex</a><a href="https://instagram.com/opareex" target="_blank" rel="noopener noreferrer">Instagram: @opareex</a><a href="mailto:opareexinfo@gmail.com">Gmail: opareexinfo@gmail.com</a></div></div>
     </div>
     <div class="footer-bottom"><span>© 2026 OPAREEX STUDIO. ALL RIGHTS RESERVED.</span><span>HTTPS://OPAREEX.VERCEL.APP</span></div>
@@ -746,7 +746,8 @@
         for (let i = bursts.length - 1; i >= 0; i--) {
           const b = bursts[i];
           b.x += b.vx * dt; b.y += b.vy * dt;
-          b.vx *= Math.pow(0.15, dt); b.vy *= Math.pow(0.15, dt); b.life -= dt * 1.8;
+          b.vx *= Math.pow(0.15, dt); b.vy *= Math.pow(0.15, dt);
+          b.life -= dt * 1.8;
           if (b.life <= 0) { bursts.splice(i, 1); continue; }
           ctx.beginPath(); ctx.arc(b.x, b.y, b.r * b.life, 0, Math.PI * 2);
           ctx.fillStyle = `rgba(201, 243, 0, ${b.life.toFixed(2)})`; ctx.fill();
@@ -797,8 +798,9 @@
       });
     }
 
-    // 5. LIVE BRIEF COMPILER + REAL SCANNABLE QR + 240HZ PRINTER + TEAR & FLY TO DOWNLOADS
+    // 5. LIVE BRIEF COMPILER + REAL SCANNABLE QR + 240HZ PRINTER + TRACKING REGISTRATION
     (function () {
+      const LOCAL_ORDERS_KEY = 'opareex_local_orders_v1';
       const form = document.getElementById('inquiry-form');
       const presetBtns = document.querySelectorAll('.preset-btn');
       const serviceBtns = document.querySelectorAll('#service-picks .pick-pill');
@@ -820,6 +822,7 @@
       const meterHint = document.getElementById('meter-hint');
       const telMods = document.getElementById('tel-mods');
       const telSprints = document.getElementById('tel-sprints');
+      const telTid = document.getElementById('tel-tid');
       const ideGutter = document.getElementById('ide-gutter');
       const ideCode = document.getElementById('ide-code');
       const ideConsole = document.getElementById('ide-console');
@@ -864,12 +867,14 @@
       const btnPrintTrigger = document.getElementById('btn-print-trigger');
       const btnDownloadTrigger = document.getElementById('btn-download-trigger');
       const btnTheaterDownload = document.getElementById('btn-theater-download');
+      const btnTheaterTrack = document.getElementById('btn-theater-track');
       const btnTheaterMail = document.getElementById('btn-theater-mail');
       const btnTheaterReprint = document.getElementById('btn-theater-reprint');
       const submitBtn = document.getElementById('btn-submit');
       const copyBtn = document.getElementById('btn-copy');
       const mailtoBtn = document.getElementById('btn-mailto');
       const copyEmailBtn = document.getElementById('copy-email');
+      const btnOpenTracker = document.getElementById('btn-open-tracker');
       const statusEl = document.getElementById('form-status');
 
       const selectedServices = [];
@@ -881,9 +886,19 @@
       let currentScore = 0;
       let isFlying = false;
 
-      const receiptCode = 'OPX-2026-' + String(Math.floor(1000 + Math.random() * 8999));
+      // Deterministic Tracking ID (Persists for current session if reloaded, or generates fresh)
+      let receiptCode = sessionStorage.getItem('opx_current_tid');
+      if (!receiptCode || !/^OPX-\d{4}-\d{4}$/.test(receiptCode)) {
+        receiptCode = 'OPX-2026-' + String(Math.floor(1000 + Math.random() * 8999));
+        sessionStorage.setItem('opx_current_tid', receiptCode);
+      }
       rcptIdEl.textContent = receiptCode;
       rcptBarTextEl.textContent = `* ${receiptCode} *`;
+      telTid.textContent = receiptCode;
+
+      const liveTrackUrl = `${window.location.origin}/track.html?id=${encodeURIComponent(receiptCode)}`;
+      btnTheaterTrack.href = liveTrackUrl;
+      btnOpenTracker.href = liveTrackUrl;
 
       function resizeSparks() {
         if (!sparksCvs) return;
@@ -936,7 +951,6 @@
         try {
           const ac = new AudioCtx();
           const now = ac.currentTime;
-          // Crisp paper rip burst (filtered white noise)
           const bufSize = Math.floor(ac.sampleRate * 0.22);
           const buf = ac.createBuffer(1, bufSize, ac.sampleRate);
           const data = buf.getChannelData(0);
@@ -947,7 +961,6 @@
           noise.connect(bp); bp.connect(nGain); nGain.connect(ac.destination);
           noise.start(now);
 
-          // Futuristic upward flight chime on arrival
           const osc = ac.createOscillator(), oGain = ac.createGain();
           osc.type = 'sine';
           osc.frequency.setValueAtTime(420, now + 0.24);
@@ -970,40 +983,24 @@
         } catch { return new Date().toLocaleString(); }
       }
 
-      // 100% REAL SCANNABLE ISO/IEC 18004 QR GENERATOR
-      function buildQrPayload() {
-        const srv = selectedServices.join(', ') || 'General Studio Inquiry';
-        const cli = nameEl.value.trim() || 'Guest';
-        const eml = emailEl.value.trim() || 'Not provided';
-        const tim = selectedTimeline || 'Flexible';
-        const bdg = selectedBudget || 'Flexible';
-        const note = (descEl.value.trim() || '').replace(/\s+/g, ' ').slice(0, 85);
-        return [
-          `OPAREEX STUDIO RECEIPT`,
-          `ID: ${receiptCode}`,
-          `Client: ${cli} (${eml})`,
-          `Services: ${srv}`,
-          `Timeline: ${tim} | Budget: ${bdg}`,
-          note ? `Note: ${note}` : '',
-          `Contact: opareexinfo@gmail.com`,
-          `https://opareex.vercel.app/contact.html`
-        ].filter(Boolean).join('\n').slice(0, 260);
-      }
-
+      // Real Scannable ISO/IEC 18004 QR linking directly to live track URL
       function createQrObject() {
         if (typeof window.qrcode !== 'function') return null;
-        let text = buildQrPayload();
-        for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const qr = window.qrcode(0, 'M');
+          qr.addData(liveTrackUrl);
+          qr.make();
+          return qr;
+        } catch {
           try {
-            const qr = window.qrcode(0, 'M');
-            qr.addData(text);
-            qr.make();
-            return qr;
+            const fallbackQr = window.qrcode(0, 'L');
+            fallbackQr.addData(liveTrackUrl);
+            fallbackQr.make();
+            return fallbackQr;
           } catch {
-            text = text.slice(0, Math.floor(text.length * 0.65));
+            return null;
           }
         }
-        return null;
       }
 
       function drawRealQrToCanvas(targetCanvas, qr, bgHex, fgHex) {
@@ -1048,6 +1045,7 @@
         const lines = [
           `<span class="tk-cm">// OPAREEX BRIEF COMPILER · ${receiptCode}</span>`,
           `<span class="tk-kw">const</span> <span class="tk-key">dispatchPayload</span> = {`,
+          `  <span class="tk-key">trackingId</span>: <span class="tk-str">"${receiptCode}"</span>,`,
           `  <span class="tk-key">services</span>: [${svcs}],`,
           `  <span class="tk-key">platforms</span>: [${plats}],`,
           `  <span class="tk-key">timeline</span>: <span class="tk-str">"${esc(selectedTimeline || 'PENDING')}"</span>,`,
@@ -1153,7 +1151,9 @@
 
       function compileBrief() {
         return [
-          `OPAREEX STUDIO DISPATCH // ${receiptCode}`, `ISSUED: ${getBstTimestamp()}`,
+          `OPAREEX STUDIO DISPATCH // ${receiptCode}`,
+          `TRACKING LINK: ${liveTrackUrl}`,
+          `ISSUED: ${getBstTimestamp()}`,
           '----------------------------------------',
           'Services: ' + (selectedServices.join(', ') || 'None selected'),
           'Platforms: ' + (Array.from(selectedPlatforms).join(', ') || 'Not specified'),
@@ -1299,7 +1299,7 @@
           const v = String(val || '-'); ctx.fillText(v.length > 35 ? v.slice(0, 33) + '..' : v, W - padX, py);
         }
 
-        y += 74; drawRow('MERCHANT ID', 'OPX-BD-2026 // ST-01', y); y += 30; drawRow('TXN REF', receiptCode, y); y += 30;
+        y += 74; drawRow('MERCHANT ID', 'OPX-BD-2026 // ST-01', y); y += 30; drawRow('TRACKING ID', receiptCode, y); y += 30;
         drawRow('ISSUED (BST)', getBstTimestamp(), y); y += 22;
         ctx.fillStyle = '#121418'; ctx.fillRect(padX, y, innerW, 3); ctx.fillRect(padX, y + 6, innerW, 1.5);
 
@@ -1340,7 +1340,7 @@
         ctx.fillStyle = isDispatched ? '#1f5c00' : '#121418'; ctx.textAlign = 'center'; ctx.font = '800 19px "JetBrains Mono", monospace';
         ctx.fillText(stampTxt, 0, 6); ctx.restore();
         ctx.fillStyle = '#4f5460'; ctx.textAlign = 'center'; ctx.font = '600 14px "JetBrains Mono", monospace';
-        ctx.fillText('SCAN QR WITH PHONE TO READ BRIEF', W - padX - 200, qrY + 126);
+        ctx.fillText('SCAN QR TO TRACK LIVE PROGRESS', W - padX - 200, qrY + 126);
         y += qrSize + 44;
 
         let bx = (W - 480) / 2;
@@ -1368,13 +1368,11 @@
         dlBeacon.classList.add('active');
         dlBeacon.classList.remove('impact');
 
-        // Phase 1: Laser perforation sweep across top of receipt
         tearLaser.style.opacity = '1';
         tearLaser.style.transition = 'transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease';
         tearLaser.style.transform = 'scaleX(1)';
 
         setTimeout(() => {
-          // Copy rendered receipt visual + real QR canvas into flying clone
           flyingSlip.innerHTML = receiptPaper.innerHTML;
           const srcQr = rcptQrCanvas;
           const flyQr = flyingSlip.querySelector('#rcpt-qr-canvas');
@@ -1387,7 +1385,6 @@
           flyingSlip.style.display = 'block';
           flyingSlip.style.opacity = '1';
 
-          // Hide original slip & reveal jagged torn stub left inside printer mouth
           receiptPaper.style.opacity = '0';
           tornStub.classList.add('show');
           tearLaser.style.opacity = '0';
@@ -1399,7 +1396,6 @@
           const endCx = bRect.left + bRect.width * 0.5;
           const endCy = bRect.top + bRect.height * 0.5;
 
-          // Curved control point lifting upward-left before banking toward top-right Downloads icon
           const ctrlX = startCx - Math.min(140, window.innerWidth * 0.14);
           const ctrlY = Math.min(startCy, endCy) - 90;
 
@@ -1409,10 +1405,8 @@
 
           function stepFly(now) {
             const rawT = Math.min(1, (now - flyStart) / flyDur);
-            // Smooth cubic ease-in-out acceleration into the browser corner
             const t = rawT < 0.5 ? 4 * rawT * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 3) / 2;
 
-            // Quadratic Bezier curve
             const mt = 1 - t;
             const cx = mt * mt * startCx + 2 * mt * t * ctrlX + t * t * endCx;
             const cy = mt * mt * startCy + 2 * mt * t * ctrlY + t * t * endCy;
@@ -1428,7 +1422,6 @@
             flyingSlip.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) perspective(950px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) rotateZ(${rz.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
             flyingSlip.style.opacity = String(alpha);
 
-            // Spawn electric-lime photon sparks trailing behind the flying slip
             if (sparksCtx && rawT < 0.9) {
               for (let s = 0; s < 2; s++) {
                 flyParticles.push({
@@ -1460,10 +1453,8 @@
               dlBeacon.classList.add('impact');
               printerStatus.textContent = 'EXPORTED TO DOWNLOADS ✓';
 
-              // Actual high-res PNG download fires right as the slip enters the Downloads icon!
               downloadThermalSlipPng();
 
-              // Clean shockwave ring fade out on sparks canvas
               let ringR = 12, ringAlpha = 1;
               function waveLoop() {
                 if (!sparksCtx || ringAlpha <= 0) {
@@ -1489,7 +1480,7 @@
         }, 230);
       }
 
-      // 240HZ REAL-TIME PHYSICS SPRING PENDULUM ON HOVERED RECEIPT
+      // 240HZ SPRING PENDULUM ON HOVERED RECEIPT
       let hoverRx = 0, hoverRy = 0, curRx = 0, curRy = 0, isEjected = false;
       receiptPaper.addEventListener('pointermove', (e) => {
         if (!isEjected || isFlying) return;
@@ -1550,7 +1541,7 @@
             const litIdx = Math.floor(prog * (burnBlocks.length + 0.5));
             for (let i = 0; i < burnBlocks.length; i++) {
               const blk = burnBlocks[i];
-              if (i < litIdx) blk.classList.remove('unprinted', 'scorching');
+              if (i < litIdx) { blk.classList.remove('unprinted', 'scorching'); }
               else if (i === litIdx) { blk.classList.remove('unprinted'); blk.classList.add('scorching'); }
             }
             printRaf = requestAnimationFrame(stepPrinter);
@@ -1618,7 +1609,61 @@
 
       function showStatus(msg, ok) { statusEl.textContent = msg; statusEl.className = 'status-banner show ' + (ok ? 'ok' : 'err'); }
 
-      copyBtn.addEventListener('click', (e) => {
+      // Register order with backend tracker API + fallback in localStorage
+      async function registerTrackingOrder() {
+        const payload = {
+          id: receiptCode,
+          name: nameEl.value.trim() || 'Client',
+          email: emailEl.value.trim() || '',
+          org: orgEl.value.trim() || '',
+          link: linkEl.value.trim() || '',
+          services: selectedServices,
+          platforms: Array.from(selectedPlatforms),
+          timeline: selectedTimeline || 'Not specified',
+          budget: selectedBudget || 'Flexible',
+          description: descEl.value.trim() || ''
+        };
+
+        try {
+          const raw = localStorage.getItem(LOCAL_ORDERS_KEY);
+          const list = raw ? JSON.parse(raw) : [];
+          const idx = list.findIndex((o) => o.id === receiptCode);
+          const localOrder = {
+            id: receiptCode,
+            clientLabel: payload.org ? `${payload.name.split(' ')[0]} (${payload.org})` : payload.name.split(' ')[0],
+            services: payload.services,
+            platforms: payload.platforms,
+            timeline: payload.timeline,
+            budget: payload.budget,
+            stage: 0,
+            progress: 10,
+            statusLabel: 'BRIEF RECEIVED',
+            milestones: [
+              { label: 'Brief Received & Logged', done: true },
+              { label: 'Feasibility & Official API Review', done: false },
+              { label: 'Design & Engineering Sprint', done: false },
+              { label: 'Cross-Device QA & Client Review', done: false },
+              { label: 'Final Delivery & 100% IP Handover', done: false }
+            ],
+            publicNote: 'Brief received by Opareex Studio. Builder review in progress.',
+            deliverableUrl: '',
+            updatedAt: new Date().toISOString()
+          };
+          if (idx >= 0) list[idx] = localOrder;
+          else list.unshift(localOrder);
+          localStorage.setItem(LOCAL_ORDERS_KEY, JSON.stringify(list.slice(0, 30)));
+        } catch {}
+
+        try {
+          await fetch('/api/track', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } catch {}
+      }
+
+      copyBtn.addEventListener('click', () => {
         burstFromEvent(e);
         if (navigator.clipboard) {
           navigator.clipboard.writeText(compileBrief()).then(() => {
@@ -1626,6 +1671,8 @@
             setTimeout(() => { copyBtn.textContent = prev; }, 1800);
           }).catch(() => {});
         }
+        registerTrackingOrder();
+        btnOpenTracker.style.display = 'inline-flex';
         launchPrinterTheater(false);
       });
 
@@ -1652,10 +1699,14 @@
         submitBtn.disabled = true; submitBtn.textContent = 'Firing Thermal Printer...';
         isDispatched = true;
         logCompiler(`DISPATCH CONFIRMED -> ${receiptCode}`);
+
         try { if (navigator.clipboard) await navigator.clipboard.writeText(compileBrief()).catch(() => {}); } catch {}
 
+        await registerTrackingOrder();
+        btnOpenTracker.style.display = 'inline-flex';
+
         launchPrinterTheater(false);
-        showStatus(`Ticket ${receiptCode} compiled & printed! Click "✂ Tear & Fly to Downloads" or scan the QR code with your phone.`, true);
+        showStatus(`Project logged as ${receiptCode}! Scan the QR code or click "Track Project Live ↗" to view progress anytime.`, true);
         submitBtn.disabled = false; submitBtn.textContent = 'Compile & Print Dispatch →';
       });
 
