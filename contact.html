@@ -1,4 +1,3 @@
-html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -120,7 +119,6 @@ html
     .field input:focus, .field textarea:focus { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(201, 243, 0, 0.12); outline: none; }
     .field textarea { min-height: 118px; resize: vertical; }
 
-    /* REAL-TIME BRIEF CODE COMPILER IDE */
     .sticky-side { position: sticky; top: 92px; display: flex; flex-direction: column; gap: 18px; }
     .meter-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(244, 243, 238, 0.1); overflow: hidden; margin: 10px 0 6px; }
     .meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #a6cf00, var(--lime)); box-shadow: 0 0 12px var(--lime); transition: width 0.45s var(--ease); }
@@ -154,9 +152,7 @@ html
 
     .slip-actions { display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px; margin-top: 14px; }
 
-    /* ========================================================================
-       FUTURISTIC 240HZ THERMAL PRINTER THEATER + TEAR & FLY TO DOWNLOADS
-       ======================================================================== */
+    /* PRINTER THEATER OVERLAY */
     .printer-theater {
       position: fixed; inset: 0; z-index: 120;
       background: radial-gradient(circle at 50% 22%, rgba(22, 28, 12, 0.94), rgba(3, 4, 6, 0.97) 74%);
@@ -237,7 +233,6 @@ html
 
     .receipt-chute { position: relative; z-index: 2; margin: -10px 16px 0; overflow: hidden; padding: 0 6px 24px; perspective: 950px; }
 
-    /* Torn Stub left behind in cutter mouth after tear-off */
     .torn-stub {
       position: absolute; top: 0; left: 6px; right: 6px; height: 14px; z-index: 1;
       background: #e5e0cf; opacity: 0; pointer-events: none;
@@ -252,7 +247,6 @@ html
       transform: scaleX(0); transform-origin: left center; opacity: 0; pointer-events: none;
     }
 
-    /* HYPER-REALISTIC 80MM CURVED THERMAL RECEIPT PAPER */
     .receipt-paper, .flying-slip {
       position: relative;
       background:
@@ -388,7 +382,10 @@ html
 
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <button class="drawer-close" id="drawer-close" type="button" aria-label="Close menu">✕</button>
-    <a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a>
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="work.html">Work</a>
+    <a href="about.html">About</a>
     <a href="contact.html" aria-current="page">Let’s Work Together</a>
     <a href="track.html">Track Order</a>
   </div>
@@ -746,7 +743,8 @@ html
         for (let i = bursts.length - 1; i >= 0; i--) {
           const b = bursts[i];
           b.x += b.vx * dt; b.y += b.vy * dt;
-          b.vx *= Math.pow(0.15, dt); b.vy *= Math.pow(0.15, dt); b.life -= dt * 1.8;
+          b.vx *= Math.pow(0.15, dt); b.vy *= Math.pow(0.15, dt);
+          b.life -= dt * 1.8;
           if (b.life <= 0) { bursts.splice(i, 1); continue; }
           ctx.beginPath(); ctx.arc(b.x, b.y, b.r * b.life, 0, Math.PI * 2);
           ctx.fillStyle = `rgba(201, 243, 0, ${b.life.toFixed(2)})`; ctx.fill();
@@ -1315,6 +1313,7 @@ html
         descLines.forEach((ln, idx) => ctx.fillText(ln, padX + 18, y + 32 + idx * 28));
         y += boxH + 34;
 
+        // Draw Real Scannable QR Code linking to track.html?id=...
         const qrSize = 156, qrX = padX, qrY = y;
         ctx.strokeStyle = '#121418'; ctx.lineWidth = 3; ctx.strokeRect(qrX, qrY, qrSize, qrSize);
         const qrObj = currentQrObj || createQrObject();
@@ -1655,7 +1654,7 @@ html
         });
       }
 
-      // SUBMIT INTAKE -> DISPATCHES /api/contact (Email + Telegram + orders.json)
+      // SUBMIT INTAKE -> DISPATCHES /api/contact (Email via Resend + Telegram + orders.json)
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         syncBrief();
@@ -1691,7 +1690,7 @@ html
         } catch {}
 
         try {
-          // Send live notification alert to Studio + register order
+          // Direct backend intake alert (Sends Email via Resend & registers order)
           const res = await fetch('/api/contact', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -1703,7 +1702,7 @@ html
           launchPrinterTheater(false);
 
           if (resData.alerted) {
-            showStatus(`✓ Project dispatched & Studio alerted! Ticket ID: ${receiptCode}`, true);
+            showStatus(`✓ Project brief dispatched! Studio notified directly via email. Ticket ID: ${receiptCode}`, true);
           } else {
             showStatus(`✓ Project logged as ${receiptCode}! Live tracker is active.`, true);
           }
