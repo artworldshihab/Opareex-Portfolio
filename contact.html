@@ -1,3 +1,4 @@
+html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -359,7 +360,6 @@
   <canvas id="contact-fx" aria-hidden="true"></canvas>
   <canvas id="flight-sparks" aria-hidden="true"></canvas>
 
-  <!-- QUANTUM DOWNLOAD CORNER BEACON -->
   <div class="dl-target-beacon" id="dl-target-beacon" aria-live="polite">
     <span>↓</span><span id="dl-beacon-text">DOWNLOAD TARGET</span>
   </div>
@@ -682,7 +682,7 @@
 
   <script src="assets/js/opareex-core.js"></script>
   <script>
-    // 1. 240HZ SIGNAL CANVAS (Auto-pauses when Printer Theater is open)
+    // 1. 240HZ SIGNAL CANVAS
     (function () {
       const cvs = document.getElementById('contact-fx');
       if (!cvs) return;
@@ -746,8 +746,7 @@
         for (let i = bursts.length - 1; i >= 0; i--) {
           const b = bursts[i];
           b.x += b.vx * dt; b.y += b.vy * dt;
-          b.vx *= Math.pow(0.15, dt); b.vy *= Math.pow(0.15, dt);
-          b.life -= dt * 1.8;
+          b.vx *= Math.pow(0.15, dt); b.vy *= Math.pow(0.15, dt); b.life -= dt * 1.8;
           if (b.life <= 0) { bursts.splice(i, 1); continue; }
           ctx.beginPath(); ctx.arc(b.x, b.y, b.r * b.life, 0, Math.PI * 2);
           ctx.fillStyle = `rgba(201, 243, 0, ${b.life.toFixed(2)})`; ctx.fill();
@@ -784,19 +783,10 @@
       });
     }
 
-    // 4. Stealth Admin Entry
+    // 4. Keyboard Shortcut
     window.addEventListener('keydown', (e) => {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'o') { e.preventDefault(); window.location.href = 'admin.html'; }
     });
-    let logoClicks = 0;
-    const logoEl = document.getElementById('brand-logo');
-    if (logoEl) {
-      logoEl.addEventListener('click', (e) => {
-        logoClicks++;
-        if (logoClicks >= 3) { e.preventDefault(); window.location.href = 'admin.html'; }
-        setTimeout(() => { logoClicks = 0; }, 1200);
-      });
-    }
 
     // 5. LIVE BRIEF COMPILER + REAL SCANNABLE QR + 240HZ PRINTER + TRACKING REGISTRATION
     (function () {
@@ -886,7 +876,7 @@
       let currentScore = 0;
       let isFlying = false;
 
-      // Deterministic Tracking ID (Persists for current session if reloaded, or generates fresh)
+      // Deterministic Tracking ID
       let receiptCode = sessionStorage.getItem('opx_current_tid');
       if (!receiptCode || !/^OPX-\d{4}-\d{4}$/.test(receiptCode)) {
         receiptCode = 'OPX-2026-' + String(Math.floor(1000 + Math.random() * 8999));
@@ -896,6 +886,7 @@
       rcptBarTextEl.textContent = `* ${receiptCode} *`;
       telTid.textContent = receiptCode;
 
+      // FIXED: Pure, explicit Tracking Link directly to track.html
       const liveTrackUrl = `${window.location.origin}/track.html?id=${encodeURIComponent(receiptCode)}`;
       btnTheaterTrack.href = liveTrackUrl;
       btnOpenTracker.href = liveTrackUrl;
@@ -983,7 +974,7 @@
         } catch { return new Date().toLocaleString(); }
       }
 
-      // Real Scannable ISO/IEC 18004 QR linking directly to live track URL
+      // Real Scannable QR explicitly linking to live track URL
       function createQrObject() {
         if (typeof window.qrcode !== 'function') return null;
         try {
@@ -1324,7 +1315,6 @@
         descLines.forEach((ln, idx) => ctx.fillText(ln, padX + 18, y + 32 + idx * 28));
         y += boxH + 34;
 
-        // Draw 100% REAL Scannable QR Code onto PNG
         const qrSize = 156, qrX = padX, qrY = y;
         ctx.strokeStyle = '#121418'; ctx.lineWidth = 3; ctx.strokeRect(qrX, qrY, qrSize, qrSize);
         const qrObj = currentQrObj || createQrObject();
@@ -1609,21 +1599,8 @@
 
       function showStatus(msg, ok) { statusEl.textContent = msg; statusEl.className = 'status-banner show ' + (ok ? 'ok' : 'err'); }
 
-      // Register order with backend tracker API + fallback in localStorage
-      async function registerTrackingOrder() {
-        const payload = {
-          id: receiptCode,
-          name: nameEl.value.trim() || 'Client',
-          email: emailEl.value.trim() || '',
-          org: orgEl.value.trim() || '',
-          link: linkEl.value.trim() || '',
-          services: selectedServices,
-          platforms: Array.from(selectedPlatforms),
-          timeline: selectedTimeline || 'Not specified',
-          budget: selectedBudget || 'Flexible',
-          description: descEl.value.trim() || ''
-        };
-
+      // Backup local storage copy
+      function saveLocalOrder(payload) {
         try {
           const raw = localStorage.getItem(LOCAL_ORDERS_KEY);
           const list = raw ? JSON.parse(raw) : [];
@@ -1653,25 +1630,17 @@
           else list.unshift(localOrder);
           localStorage.setItem(LOCAL_ORDERS_KEY, JSON.stringify(list.slice(0, 30)));
         } catch {}
-
-        try {
-          await fetch('/api/track', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-        } catch {}
       }
 
-      copyBtn.addEventListener('click', () => {
+      copyBtn.addEventListener('click', async (e) => {
         burstFromEvent(e);
         if (navigator.clipboard) {
-          navigator.clipboard.writeText(compileBrief()).then(() => {
+          try {
+            await navigator.clipboard.writeText(compileBrief());
             const prev = copyBtn.textContent; copyBtn.textContent = 'Copied!';
             setTimeout(() => { copyBtn.textContent = prev; }, 1800);
-          }).catch(() => {});
+          } catch {}
         }
-        registerTrackingOrder();
         btnOpenTracker.style.display = 'inline-flex';
         launchPrinterTheater(false);
       });
@@ -1686,6 +1655,7 @@
         });
       }
 
+      // SUBMIT INTAKE -> DISPATCHES /api/contact (Email + Telegram + orders.json)
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         syncBrief();
@@ -1696,18 +1666,55 @@
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) { showStatus('Please enter a valid email address.', false); emailEl.focus(); return; }
         if (descEl.value.trim().length < 10) { showStatus('Please describe your project (at least 10 characters).', false); descEl.focus(); return; }
 
-        submitBtn.disabled = true; submitBtn.textContent = 'Firing Thermal Printer...';
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Transmitting & Alerting Studio...';
         isDispatched = true;
-        logCompiler(`DISPATCH CONFIRMED -> ${receiptCode}`);
+        logCompiler(`DISPATCH ALERT -> ${receiptCode}`);
 
-        try { if (navigator.clipboard) await navigator.clipboard.writeText(compileBrief()).catch(() => {}); } catch {}
+        const payload = {
+          id: receiptCode,
+          name: nameEl.value.trim(),
+          email: emailEl.value.trim(),
+          org: orgEl.value.trim(),
+          link: linkEl.value.trim(),
+          services: selectedServices,
+          platforms: Array.from(selectedPlatforms),
+          timeline: selectedTimeline,
+          budget: selectedBudget,
+          description: descEl.value.trim()
+        };
 
-        await registerTrackingOrder();
-        btnOpenTracker.style.display = 'inline-flex';
+        saveLocalOrder(payload);
 
-        launchPrinterTheater(false);
-        showStatus(`Project logged as ${receiptCode}! Scan the QR code or click "Track Project Live ↗" to view progress anytime.`, true);
-        submitBtn.disabled = false; submitBtn.textContent = 'Compile & Print Dispatch →';
+        try {
+          if (navigator.clipboard) await navigator.clipboard.writeText(compileBrief()).catch(() => {});
+        } catch {}
+
+        try {
+          // Send live notification alert to Studio + register order
+          const res = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const resData = await res.json();
+
+          btnOpenTracker.style.display = 'inline-flex';
+          launchPrinterTheater(false);
+
+          if (resData.alerted) {
+            showStatus(`✓ Project dispatched & Studio alerted! Ticket ID: ${receiptCode}`, true);
+          } else {
+            showStatus(`✓ Project logged as ${receiptCode}! Live tracker is active.`, true);
+          }
+        } catch (err) {
+          btnOpenTracker.style.display = 'inline-flex';
+          launchPrinterTheater(false);
+          showStatus(`Ticket ${receiptCode} compiled & printed! Click "Send via Email App ↗" to dispatch directly.`, true);
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Compile & Print Dispatch →';
+        }
       });
 
       renderSlots();
