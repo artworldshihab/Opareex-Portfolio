@@ -1,5 +1,45 @@
 [
   {
+    "id": "OPX-2026-6459",
+    "clientName": "New Studio Client",
+    "email": "",
+    "org": "",
+    "services": [
+      "Website & Landing Page Development"
+    ],
+    "platforms": [
+      "Website / Web App"
+    ],
+    "timeline": "1-2 Weeks",
+    "budget": "Flexible",
+    "stage": 0,
+    "progress": 15,
+    "statusLabel": "BRIEF RECEIVED",
+    "milestones": [
+      {
+        "label": "Brief Received & Verified",
+        "done": true
+      },
+      {
+        "label": "Design & Architecture",
+        "done": false
+      },
+      {
+        "label": "Build & QA Polish",
+        "done": false
+      },
+      {
+        "label": "Launch & 100% IP Handover",
+        "done": false
+      }
+    ],
+    "publicNote": "Order initialized. Kickoff in progress.",
+    "privateNotes": "",
+    "deliverableUrl": "",
+    "createdAt": "2026-12-09T07:11:45.154Z",
+    "updatedAt": "2026-12-09T07:11:45.154Z"
+  },
+  {
     "id": "OPX-2026-3683",
     "clientName": "Hello",
     "email": "opareex@gmail.com",
