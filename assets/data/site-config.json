@@ -141,6 +141,21 @@
         "Notion / Airtable structured record sync",
         "Human review step before client follow-up"
       ]
+    },
+    {
+      "id": "05",
+      "cat": "web",
+      "badge": "Client Project",
+      "title": "WTP Demo Platform",
+      "short": "WTP DEMO",
+      "sub": "FULL-STACK // WEB APPLICATION",
+      "img": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_115845_9e7421de-5902-47f8-81a3-d02392c68fb0.png&w=1100&q=85",
+      "desc": "High-performance web platform built and deployed with clean interfaces, responsive design, and seamless user navigation.",
+      "points": [
+        "Live deployed application at wtpdemo.vercel.app",
+        "Optimized for speed and responsive screen layouts",
+        "Clean component architecture and smooth interaction"
+      ]
     }
   ]
 }
